@@ -9,15 +9,40 @@
   <meta name="description" content="Türkiye'de keşfedilecek rotaları, doğa harikalarını ve tarihî durakları keşfet.">
   <meta property="og:title" content="Yol Arkadaşım — Türkiye'yi keşfet">
   <meta property="og:description" content="Türkiye'de keşfedilecek rotaları, doğa harikalarını ve tarihî durakları keşfet.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+  <meta property="og:image" content="https://yolarkadasim.com/assets/kapadokya.svg">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://SITE_ADRESI/">
+  <meta property="og:url" content="https://yolarkadasim.com/">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://SITE_ADRESI/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5945'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='48' font-weight='700' fill='%23d3ec8b'%3Ey.%3C/text%3E%3C/svg%3E" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232f5945'/%3E%3Ctext x='90' y='132' text-anchor='middle' font-family='Georgia,serif' font-size='130' font-weight='700' fill='%23d3ec8b'%3Ey.%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://yolarkadasim.com/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <title>Yol Arkadaşım — Türkiye'yi keşfet</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://yolarkadasim.com/#website",
+        "url": "https://yolarkadasim.com/",
+        "name": "Yol Arkadaşım",
+        "description": "Türkiye'nin 81 ilinde rotaları, doğa harikalarını ve tarihî durakları keşfet.",
+        "inLanguage": ["tr", "en", "ru", "az"]
+      },
+      {
+        "@type": "TouristDestination",
+        "@id": "https://yolarkadasim.com/#turkiye",
+        "name": "Türkiye",
+        "url": "https://yolarkadasim.com/",
+        "description": "Türkiye'nin şehirlerini, doğal güzelliklerini ve tarihî duraklarını keşfedin.",
+        "touristType": ["Kültür turizmi", "Doğa turizmi", "Şehir gezileri"]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +80,7 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="notice-bar" role="note"><strong id="notice-title"><span aria-hidden="true">⚠</span> Güvenlik uyarısı</strong><span id="notice-copy">Sitede asla özel bilgilerinizi girmeyiniz, bu site sizlere tamamen ücretsiz bir şekilde kullanmanız için tasarlanmıştır.</span></div>
+    <div class="notice-bar" role="note"><strong id="notice-title"><span aria-hidden="true">ℹ</span> Bilgi</strong><span id="notice-copy">Daha güvenli paylaşım için formda yalnızca iletişim için gerekli bilgileri girin.</span></div>
     <section class="hero" id="kesfet">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-content">
@@ -69,6 +94,9 @@
           <button type="submit"><span id="search-button-label">Keşfet</span> <span aria-hidden="true">↗</span></button>
         </form>
         <p class="search-hint"><span aria-hidden="true">✦</span> <span id="search-hint">Örnek: Kapadokya, İzmir, Pamukkale</span></p>
+        <button class="nearby-button" id="nearby-cities" type="button"><span aria-hidden="true">⌖</span> <span id="nearby-button-label">Yakınımdaki şehirler</span></button>
+        <p class="nearby-privacy" id="nearby-privacy">Konumunuz yalnızca bu cihazda kullanılır ve kaydedilmez.</p>
+        <p class="nearby-status" id="nearby-status" role="status" aria-live="polite"></p>
       </div>
       <div class="hero-art" role="img" aria-label="Kapadokya'da gün doğumunda balonlar">
         <div class="hero-image"></div>
@@ -139,6 +167,44 @@
         <p class="section-note" id="tools-note">İl seç; hava durumuna, haritaya ve etkinlik aramalarına göz at.</p>
       </div>
       <p class="language-note" id="language-content-note">Şehir adları ve özel adlar özgün yazımıyla gösterilir.</p>
+      <section class="trip-planner tool-card" id="trip-planner" aria-labelledby="trip-title">
+        <div class="trip-heading">
+          <div><p class="eyebrow" id="trip-eyebrow">GEZİ PLANIN</p><h3 id="trip-title">Kaydettiklerinden rota oluştur</h3></div>
+          <div class="trip-actions">
+            <button type="button" class="secondary-button" id="trip-print">Planı yazdır</button>
+            <button type="button" class="action-button" id="trip-share">Plan linkini oluştur</button>
+          </div>
+        </div>
+        <p class="trip-help" id="trip-help">Şehirleri sürükleyerek veya düğmelerle sırala. Gün sayısını belirle; değişiklikler bu cihazda saklanır.</p>
+        <ol class="trip-list" id="trip-list" aria-live="polite"></ol>
+        <p class="trip-empty" id="trip-empty">Planına şehir eklemek için kalp simgesiyle kaydet.</p>
+        <div class="trip-summary">
+          <strong><span id="trip-total-label">Toplam gün</span>: <span id="trip-total-days">0</span></strong>
+          <div id="trip-distances" aria-live="polite"></div>
+        </div>
+        <div class="trip-share-field">
+          <label id="trip-link-label" for="trip-link">Paylaşılabilir plan bağlantısı</label>
+          <input id="trip-link" type="url" readonly>
+          <p id="trip-share-status" aria-live="polite"></p>
+        </div>
+        <section class="trip-compare" aria-labelledby="trip-compare-title">
+          <h4 id="trip-compare-title">İki şehri karşılaştır</h4>
+          <div class="trip-compare-selects">
+            <label id="compare-first-label" for="compare-first">Birinci şehir<select id="compare-first"></select></label>
+            <label id="compare-second-label" for="compare-second">İkinci şehir<select id="compare-second"></select></label>
+          </div>
+          <p id="compare-help" aria-live="polite">Karşılaştırmak için planına en az iki şehir ekle.</p>
+          <div class="compare-table-wrap"><table class="compare-table" id="compare-table" hidden>
+            <thead><tr><th id="compare-aspect-heading">Özellik</th><th id="compare-city-a">Şehir 1</th><th id="compare-city-b">Şehir 2</th></tr></thead>
+            <tbody>
+              <tr><th id="compare-category-label">Kategori</th><td id="compare-category-a"></td><td id="compare-category-b"></td></tr>
+              <tr><th id="compare-region-label">Bölge</th><td id="compare-region-a"></td><td id="compare-region-b"></td></tr>
+              <tr><th id="compare-season-label">En uygun dönem (yaklaşık)</th><td id="compare-season-a"></td><td id="compare-season-b"></td></tr>
+              <tr><th id="compare-distance-label">Aralarındaki mesafe</th><td id="compare-distance" colspan="2"></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </section>
       <div class="tool-grid">
         <article class="tool-card preference-card">
           <p class="eyebrow" id="preference-eyebrow">GEZİ TARZINI SEÇ</p><h3 id="preference-title">Nasıl bir yolculuk istersin?</h3>
@@ -161,7 +227,7 @@
         <article class="tool-card event-card">
           <p class="eyebrow" id="events-eyebrow">ETKİNLİK & KONAKLAMA</p><h3 id="events-title">Planını doğrula</h3>
           <p id="events-copy">Festival tarihleri ve otel iletişim bilgileri değişebilir. Güncel bilgi için seçtiğin ilin resmî kaynaklarını ve harita sonuçlarını kontrol et.</p>
-          <div class="link-actions"><a id="events-link" class="action-button" href="https://www.google.com/search?q=T%C3%BCrkiye+festival+etkinlik+takvimi" target="_blank" rel="noopener noreferrer"><span id="events-link-label">Etkinlikleri ara</span> <span aria-hidden="true">↗</span></a><a id="hotels-link" class="secondary-button" href="https://www.google.com/maps/search/otel+T%C3%BCrkiye" target="_blank" rel="noopener noreferrer"><span id="hotels-link-label">Konaklama bul</span> <span aria-hidden="true">↗</span></a></div>
+          <div class="link-actions"><a id="events-link" class="action-button" href="https://www.google.com/search?q=%C4%B0stanbul+g%C3%BCncel+festival+etkinlik+takvimi" target="_blank" rel="noopener noreferrer"><span id="events-link-label">Etkinlikleri ara</span> <span aria-hidden="true">↗</span></a><a id="hotels-link" class="secondary-button" href="https://www.google.com/maps/search/otel+%C4%B0stanbul+T%C3%BCrkiye" target="_blank" rel="noopener noreferrer"><span id="hotels-link-label">Konaklama bul</span> <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
       <article class="tool-card map-card">
@@ -193,14 +259,11 @@
     </section>
 
     <section class="feedback-section" id="geri-bildirim">
-      <div><p class="eyebrow" id="feedback-eyebrow">BİZE YAZIN</p><h2 id="feedback-title">Bir önerin ya da şikâyetin mi var?</h2><p id="feedback-copy">Mesajın e-posta uygulamanızda hazırlanır; göndermeden önce gözden geçirip onaylayabilirsiniz. Bu form özel bilgi istemez.</p></div>
-      <form class="feedback-form" id="feedback-form">
-        <label id="feedback-type-label" for="feedback-type">Mesaj türü</label>
-        <select id="feedback-type" required><option value="Öneri">Öneri</option><option value="Şikâyet">Şikâyet</option><option value="İstek">İstek</option></select>
-        <label id="feedback-message-label" for="feedback-message">Mesajınız</label>
-        <textarea id="feedback-message" rows="4" maxlength="2000" placeholder="Öneri, şikâyet veya isteğinizi yazın..." required></textarea>
-        <button class="action-button" type="submit"><span id="feedback-submit-label">E-posta taslağı oluştur</span> <span aria-hidden="true">↗</span></button>
-        <small id="feedback-email-note">Alıcı adresi e-posta taslağında görüntülenir.</small>
+      <div><p class="eyebrow" id="feedback-eyebrow">BİZE YAZIN</p><h2 id="feedback-title">Bir önerin ya da şikâyetin mi var?</h2><p id="feedback-copy">Öneri, şikâyet veya isteklerinizi Google Form üzerinden iletebilirsiniz.</p></div>
+      <form class="feedback-form" id="feedback-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdD-fNVnt3xi-S9rL79-A--O5SjMxA1uyWHZG61PNJtlgZ7hw/viewform" target="_blank" rel="noopener noreferrer">
+        <p id="feedback-form-intro">Öneri, şikâyet veya isteklerinizi Google Form üzerinden güvenle gönderebilirsiniz.</p>
+        <button class="action-button" type="submit"><span id="feedback-submit-label">İletişim formunu aç</span> <span aria-hidden="true">↗</span></button>
+        <small id="feedback-email-note">Form yeni sekmede açılır.</small>
       </form>
     </section>
   </main>
@@ -209,8 +272,8 @@
     <a class="brand footer-brand" href="#kesfet"><span class="brand-mark" aria-hidden="true">y.</span><span id="footer-brand-name">Yol Arkadaşım</span></a>
     <p><span id="footer-tagline">Güzel yollar, güzel hikâyeler.</span> <span aria-hidden="true">✦</span></p>
     <span class="footer-location"><span id="developer-label">Geliştirici:</span> <strong>N.MUHAMMED</strong></span>
-    <p class="footer-legal" id="footer-sources">Kaynaklar ve lisanslar: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a>, <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> ve <a href="https://unsplash.com/">Unsplash</a> fotoğrafları.</p>
-    <p class="footer-legal" id="privacy-note">Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap ve Google Fonts ile fotoğraf/harita sağlayıcılarına istek yapılır. Site kişisel veri toplamaz; bu sağlayıcılar bağlantı bilgilerini kendi politikalarına göre işleyebilir.</p>
+    <p class="footer-legal" id="footer-sources">Kaynaklar ve lisanslar: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> ve <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
+    <p class="footer-legal" id="privacy-note">Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap ve Google Fonts ile fotoğraf/harita sağlayıcılarına istek yapılır. Site kişisel veri toplamaz; bu sağlayıcılar bağlantı bilgilerini kendi politikalarına göre işleyebilir. <a href="/hakkinda/">Hakkında</a> · <a href="/gizlilik/">Gizlilik Politikası</a></p>
   </footer>
 
   <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="dialog-title">
@@ -238,7 +301,7 @@
         <h3 id="packing-title">Yanına al</h3>
         <div id="packing-list"></div>
       </section>
-      <div class="stay-links"><a id="city-hotel-link" href="https://www.google.com/maps/search/otel+T%C3%BCrkiye" target="_blank" rel="noopener noreferrer"><span id="city-hotel-label">Bu ilde otel ara</span> <span aria-hidden="true">↗</span></a><a id="city-event-link" href="https://www.google.com/search?q=T%C3%BCrkiye+festival+etkinlik" target="_blank" rel="noopener noreferrer"><span id="city-event-label">Etkinlikleri ara</span> <span aria-hidden="true">↗</span></a></div>
+      <div class="stay-links"><a id="city-hotel-link" href="https://www.google.com/maps/search/otel+%C4%B0stanbul+T%C3%BCrkiye" target="_blank" rel="noopener noreferrer"><span id="city-hotel-label">Bu ilde otel ara</span> <span aria-hidden="true">↗</span></a><a id="city-event-link" href="https://www.google.com/search?q=%C4%B0stanbul+festival+etkinlik+resmi" target="_blank" rel="noopener noreferrer"><span id="city-event-label">Etkinlikleri ara</span> <span aria-hidden="true">↗</span></a></div>
       <h3 id="dialog-spots-title">Buradayken gör</h3>
       <p class="route-note" id="dialog-route-note">Bir durak için yol tarifini aç; Google Haritalar'da başlangıç noktanı ve ulaşım şeklini seçebilirsin.</p>
       <ul class="spot-list" id="spot-list"></ul>

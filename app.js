@@ -274,6 +274,90 @@ destinations.forEach((item) => {
   item.season = item.region;
 });
 
+const cityCoordinates = {
+  "Adana": { latitude: 37.00, longitude: 35.32 },
+  "Adıyaman": { latitude: 37.76, longitude: 38.28 },
+  "Afyonkarahisar": { latitude: 38.75, longitude: 30.54 },
+  "Ağrı": { latitude: 39.72, longitude: 43.05 },
+  "Aksaray": { latitude: 38.37, longitude: 34.03 },
+  "Amasya": { latitude: 40.65, longitude: 35.83 },
+  "Ankara": { latitude: 39.93, longitude: 32.86 },
+  "Antalya": { latitude: 36.90, longitude: 30.71 },
+  "Ardahan": { latitude: 41.11, longitude: 42.70 },
+  "Artvin": { latitude: 41.18, longitude: 41.82 },
+  "Aydın": { latitude: 37.84, longitude: 27.84 },
+  "Balıkesir": { latitude: 39.65, longitude: 27.89 },
+  "Bartın": { latitude: 41.63, longitude: 32.34 },
+  "Batman": { latitude: 37.88, longitude: 41.13 },
+  "Bayburt": { latitude: 40.26, longitude: 40.23 },
+  "Bilecik": { latitude: 40.15, longitude: 29.98 },
+  "Bingöl": { latitude: 38.88, longitude: 40.50 },
+  "Bitlis": { latitude: 38.40, longitude: 42.11 },
+  "Bolu": { latitude: 40.74, longitude: 31.61 },
+  "Burdur": { latitude: 37.72, longitude: 30.29 },
+  "Bursa": { latitude: 40.19, longitude: 29.06 },
+  "Çanakkale": { latitude: 40.15, longitude: 26.41 },
+  "Çankırı": { latitude: 40.60, longitude: 33.62 },
+  "Çorum": { latitude: 40.55, longitude: 34.95 },
+  "Denizli": { latitude: 37.78, longitude: 29.09 },
+  "Diyarbakır": { latitude: 37.91, longitude: 40.23 },
+  "Düzce": { latitude: 40.84, longitude: 31.16 },
+  "Edirne": { latitude: 41.68, longitude: 26.56 },
+  "Elazığ": { latitude: 38.68, longitude: 39.22 },
+  "Erzincan": { latitude: 39.75, longitude: 39.49 },
+  "Erzurum": { latitude: 39.90, longitude: 41.27 },
+  "Eskişehir": { latitude: 39.77, longitude: 30.52 },
+  "Gaziantep": { latitude: 37.07, longitude: 37.38 },
+  "Giresun": { latitude: 40.91, longitude: 38.39 },
+  "Gümüşhane": { latitude: 40.46, longitude: 39.48 },
+  "Hakkari": { latitude: 37.57, longitude: 43.74 },
+  "Hatay": { latitude: 36.20, longitude: 36.16 },
+  "Iğdır": { latitude: 39.92, longitude: 44.04 },
+  "Isparta": { latitude: 37.76, longitude: 30.55 },
+  "İstanbul": { latitude: 41.01, longitude: 28.98 },
+  "İzmir": { latitude: 38.42, longitude: 27.14 },
+  "Kahramanmaraş": { latitude: 37.58, longitude: 36.93 },
+  "Karabük": { latitude: 41.20, longitude: 32.62 },
+  "Karaman": { latitude: 37.18, longitude: 33.22 },
+  "Kars": { latitude: 40.60, longitude: 43.10 },
+  "Kastamonu": { latitude: 41.38, longitude: 33.78 },
+  "Kayseri": { latitude: 38.73, longitude: 35.49 },
+  "Kırıkkale": { latitude: 39.85, longitude: 33.51 },
+  "Kırklareli": { latitude: 41.73, longitude: 27.23 },
+  "Kırşehir": { latitude: 39.14, longitude: 34.16 },
+  "Kilis": { latitude: 36.72, longitude: 37.12 },
+  "Kocaeli": { latitude: 40.77, longitude: 29.94 },
+  "Konya": { latitude: 37.87, longitude: 32.48 },
+  "Kütahya": { latitude: 39.42, longitude: 29.98 },
+  "Malatya": { latitude: 38.35, longitude: 38.31 },
+  "Manisa": { latitude: 38.61, longitude: 27.43 },
+  "Mardin": { latitude: 37.31, longitude: 40.74 },
+  "Mersin": { latitude: 36.80, longitude: 34.63 },
+  "Muğla": { latitude: 37.22, longitude: 28.36 },
+  "Muş": { latitude: 38.73, longitude: 41.49 },
+  "Nevşehir": { latitude: 38.62, longitude: 34.71 },
+  "Niğde": { latitude: 37.97, longitude: 34.68 },
+  "Ordu": { latitude: 40.98, longitude: 37.88 },
+  "Osmaniye": { latitude: 37.07, longitude: 36.25 },
+  "Rize": { latitude: 41.02, longitude: 40.52 },
+  "Sakarya": { latitude: 40.69, longitude: 30.40 },
+  "Samsun": { latitude: 41.29, longitude: 36.33 },
+  "Siirt": { latitude: 37.93, longitude: 41.94 },
+  "Sinop": { latitude: 42.03, longitude: 35.15 },
+  "Sivas": { latitude: 39.75, longitude: 37.02 },
+  "Şanlıurfa": { latitude: 37.16, longitude: 38.79 },
+  "Şırnak": { latitude: 37.52, longitude: 42.46 },
+  "Tekirdağ": { latitude: 40.98, longitude: 27.51 },
+  "Tokat": { latitude: 40.31, longitude: 36.55 },
+  "Trabzon": { latitude: 41.00, longitude: 39.72 },
+  "Tunceli": { latitude: 39.11, longitude: 39.55 },
+  "Uşak": { latitude: 38.68, longitude: 29.41 },
+  "Van": { latitude: 38.50, longitude: 43.38 },
+  "Yalova": { latitude: 40.65, longitude: 29.27 },
+  "Yozgat": { latitude: 39.82, longitude: 34.81 },
+  "Zonguldak": { latitude: 41.46, longitude: 31.80 }
+};
+
 let currentLanguage = "tr";
 let categoryNames = { nature: "Doğa", history: "Tarih", sea: "Deniz", food: "Lezzet" };
 const uiText = {
@@ -290,7 +374,7 @@ const uiText = {
     mapEyebrow:"TÜRKİYE HARİTASI", mapTitle:"İl seçerek haritada keşfet", mapLayer:"Harita görünümü", layers:["Sokak","Arazi","Uydu"], mapUnavailable:"Harita servisi yüklenemedi. İnternet bağlantınızı kontrol edin.", mapNote:"Harita OpenStreetMap, arazi ve uydu katmanlarıyla sunulur. Yerel ilçe ve hava/radar detayları için harita bağlantısını açın.",
     factEyebrow:"BİLİYOR MUYDUNUZ?", factIntro:"Türkiye'den bir şehir bilgisi", factMore:"Başka bir il", factTitle:"Biliyor muydunuz?",
     quoteEyebrow:"BİRAZ MERAK, BOLCA YOL", quoteTitle:"En güzel hikâyeler,<br><span>yola çıkınca başlar.</span>", quoteLink:"Yeni bir yer bul", footerTagline:"Güzel yollar, güzel hikâyeler.",
-    footerSources:'Kaynaklar ve lisanslar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">T.C. Kültür ve Turizm Bakanlığı Kültür Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a>, <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> ve <a href="https://unsplash.com/">Unsplash</a> fotoğrafları.',
+    footerSources:'Kaynaklar ve lisanslar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">T.C. Kültür ve Turizm Bakanlığı Kültür Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> ve <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
     privacyNote:"Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap ve Google Fonts ile fotoğraf/harita sağlayıcılarına istek yapılır. Site kişisel veri toplamaz; bu sağlayıcılar bağlantı bilgilerini kendi politikalarına göre işleyebilir.",
     surprise:"Beni şaşırt", seasonTitle:"Ne zaman gidilmeli?", seasonMonths:"Öne çıkan aylar:", climateLabel:"İklim notu:", seasonDisclaimer:"Bölge geneli için yaklaşık öneri:",
     seasonRegions:{
@@ -309,7 +393,7 @@ const uiText = {
       {id:"mountain",label:"Dağ",items:["Bileği kavrayan yürüyüş ayakkabısı","Katmanlı giysiler ve yağmurluk","Su ve çevrimdışı harita"]},
       {id:"sea",label:"Deniz",items:["Mayo ve yedek giysi","Güneş koruyucu","Su geçirmez çanta"]}
     ],
-    feedbackEyebrow:"BİZE YAZIN", feedbackTitle:"Bir önerin ya da şikâyetin mi var?", feedbackCopy:"Mesajınız e-posta uygulamanızda hazırlanır; göndermeden önce gözden geçirip onaylayabilirsiniz. Bu form özel bilgi istemez.", feedbackType:"Mesaj türü", feedbackTypes:["Öneri","Şikâyet","İstek"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Öneri, şikâyet veya isteğinizi yazın...", feedbackSubmit:"E-posta taslağı oluştur", feedbackEmail:"Alıcı adresi e-posta taslağında görüntülenir.",
+    feedbackEyebrow:"BİZE YAZIN", feedbackTitle:"Bir önerin ya da şikâyetin mi var?", feedbackCopy:"Öneri, şikâyet veya isteğinizi Google Form üzerinden güvenle gönderebilirsiniz.", feedbackFormIntro:"Öneri, şikâyet veya isteklerinizi Google Form üzerinden güvenle gönderebilirsiniz.", feedbackType:"Mesaj türü", feedbackTypes:["Öneri","Şikâyet","İstek"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Öneri, şikâyet veya isteğinizi yazın...", feedbackSubmit:"İletişim formunu aç", feedbackEmail:"Form yeni sekmede açılır.",
     dialogFact:"Şehrin özelliği", dialogSpots:"Buradayken gör", routeNote:"Bir durak için yol tarifini aç; Google Haritalar'da başlangıç noktanı ve ulaşım şeklini seçebilirsin.", cityHotel:"Bu ilde otel ara", cityEvents:"Etkinlikleri ara", close:"Pencereyi kapat", previous:"Önceki fotoğraf", next:"Sonraki fotoğraf",
     weatherCodes:["Açık","Az bulutlu","Kapalı","Sisli","Çisenti","Yağmurlu","Karlı","Gök gürültülü","Değişken"], cardWeatherError:"Hava bilgisi alınamadı", radarLabel:"Canlı yağış radarı", radarPlay:"▶ Oynat", radarPause:"⏸ Durdur", radarLoading:"Radar verisi yükleniyor…", radarNoData:"Radar verisi şu anda alınamıyor.", radarNote:"Kaynak: RainViewer · Radar yaklaşık 10 dakikada bir güncellenir."
   },
@@ -326,7 +410,7 @@ const uiText = {
     mapEyebrow:"MAP OF TÜRKİYE", mapTitle:"Choose a province to explore the map", mapLayer:"Map view", layers:["Street","Terrain","Satellite"], mapUnavailable:"Map service unavailable. Check your internet connection.", mapNote:"Street, terrain and satellite layers are available. Open the map for local district and weather/radar details.",
     factEyebrow:"DID YOU KNOW?", factIntro:"A fact about a city in Türkiye", factMore:"Another city", factTitle:"Did you know?",
     quoteEyebrow:"A LITTLE CURIOSITY, A LOT OF ROAD", quoteTitle:"The best stories<br><span>begin when you set out.</span>", quoteLink:"Find a new place", footerTagline:"Beautiful roads, beautiful stories.",
-    footerSources:'Sources and licenses: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Ministry of Culture and Tourism Culture Portal</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a>, <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> and photos from <a href="https://unsplash.com/">Unsplash</a>.',
+    footerSources:'Sources and licenses: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Ministry of Culture and Tourism Culture Portal</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> and <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
     privacyNote:"Privacy: Requests are made to Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, and photo/map providers. The site does not collect personal data; providers may process connection data under their own policies.",
     surprise:"Surprise me", seasonTitle:"When to visit?", seasonMonths:"Recommended months:", climateLabel:"Climate note:", seasonDisclaimer:"General regional guidance:",
     seasonRegions:{
@@ -345,7 +429,7 @@ const uiText = {
       {id:"mountain",label:"Mountain",items:["Supportive walking shoes","Layers and a rain jacket","Water and an offline map"]},
       {id:"sea",label:"Sea",items:["Swimwear and a change of clothes","Sun protection","Waterproof bag"]}
     ],
-    feedbackEyebrow:"CONTACT US", feedbackTitle:"Have a suggestion or complaint?", feedbackCopy:"Your message is prepared in your email app so you can review it before sending. This form does not ask for private information.", feedbackType:"Message type", feedbackTypes:["Suggestion","Complaint","Request"], feedbackMessage:"Your message", feedbackPlaceholder:"Write your suggestion, complaint or request...", feedbackSubmit:"Create email draft", feedbackEmail:"The recipient address is shown in your email draft.",
+    feedbackEyebrow:"CONTACT US", feedbackTitle:"Have a suggestion or complaint?", feedbackCopy:"Send suggestions, complaints or requests through Google Forms.", feedbackFormIntro:"Send your suggestion, complaint or request through Google Forms.", feedbackType:"Message type", feedbackTypes:["Suggestion","Complaint","Request"], feedbackMessage:"Your message", feedbackPlaceholder:"Write your suggestion, complaint or request...", feedbackSubmit:"Open contact form", feedbackEmail:"The form opens in a new tab.",
     dialogFact:"About this city", dialogSpots:"Places to see", routeNote:"Open directions for a stop, then choose your starting point and travel method in Google Maps.", cityHotel:"Search hotels in this province", cityEvents:"Search events", close:"Close dialog", previous:"Previous photo", next:"Next photo",
     weatherCodes:["Clear","Partly cloudy","Overcast","Foggy","Drizzle","Rainy","Snowy","Thunderstorm","Variable"], cardWeatherError:"Weather unavailable", radarLabel:"Live rain radar", radarPlay:"▶ Play", radarPause:"⏸ Pause", radarLoading:"Loading radar data…", radarNoData:"Radar data is currently unavailable.", radarNote:"Source: RainViewer · Radar updates about every 10 minutes."
   },
@@ -362,7 +446,7 @@ const uiText = {
     mapEyebrow:"КАРТА ТУРЦИИ", mapTitle:"Выберите провинцию на карте", mapLayer:"Вид карты", layers:["Улицы","Рельеф","Спутник"], mapUnavailable:"Карта недоступна. Проверьте подключение к интернету.", mapNote:"Доступны уличный, рельефный и спутниковый слои. Откройте карту для сведений о районах и погодном радаре.",
     factEyebrow:"ЗНАЛИ ЛИ ВЫ?", factIntro:"Факт о городе Турции", factMore:"Другой город", factTitle:"Знали ли вы?",
     quoteEyebrow:"НЕМНОГО ЛЮБОПЫТСТВА, МНОГО ДОРОГ", quoteTitle:"Лучшие истории<br><span>начинаются в пути.</span>", quoteLink:"Найти новое место", footerTagline:"Красивые дороги, красивые истории.",
-    footerSources:'Источники и лицензии: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Культурный портал Министерства культуры и туризма Турции</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a>, <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> и фотографии <a href="https://unsplash.com/">Unsplash</a>.',
+    footerSources:'Источники и лицензии: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Культурный портал Министерства культуры и туризма Турции</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> и <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
     privacyNote:"Конфиденциальность: запросы отправляются Open-Meteo, RainViewer, OpenStreetMap, Google Fonts и поставщикам карт/фотографий. Сайт не собирает персональные данные; поставщики могут обрабатывать данные соединения согласно своим правилам.",
     surprise:"Удивите меня", seasonTitle:"Когда лучше ехать?", seasonMonths:"Подходящие месяцы:", climateLabel:"Примечание о климате:", seasonDisclaimer:"Общая рекомендация для региона:",
     seasonRegions:{
@@ -381,7 +465,7 @@ const uiText = {
       {id:"mountain",label:"Горы",items:["Удобная обувь для ходьбы","Одежда слоями и дождевик","Вода и офлайн-карта"]},
       {id:"sea",label:"Море",items:["Купальник и сменная одежда","Защита от солнца","Водонепроницаемая сумка"]}
     ],
-    feedbackEyebrow:"НАПИШИТЕ НАМ", feedbackTitle:"Есть предложение или жалоба?", feedbackCopy:"Сообщение будет подготовлено в вашем почтовом приложении, чтобы вы могли проверить его перед отправкой. Форма не запрашивает личные данные.", feedbackType:"Тип сообщения", feedbackTypes:["Предложение","Жалоба","Запрос"], feedbackMessage:"Ваше сообщение", feedbackPlaceholder:"Напишите предложение, жалобу или запрос...", feedbackSubmit:"Создать письмо", feedbackEmail:"Адрес получателя будет показан в черновике письма.",
+    feedbackEyebrow:"НАПИШИТЕ НАМ", feedbackTitle:"Есть предложение или жалоба?", feedbackCopy:"Отправляйте предложения, жалобы или запросы через Google Формы.", feedbackFormIntro:"Отправьте предложение, жалобу или запрос через Google Формы.", feedbackType:"Тип сообщения", feedbackTypes:["Предложение","Жалоба","Запрос"], feedbackMessage:"Ваше сообщение", feedbackPlaceholder:"Напишите предложение, жалобу или запрос...", feedbackSubmit:"Открыть форму связи", feedbackEmail:"Форма откроется в новой вкладке.",
     dialogFact:"Об этом городе", dialogSpots:"Что посмотреть", routeNote:"Откройте маршрут до места и выберите начальную точку и способ передвижения в Google Картах.", cityHotel:"Найти отели в этой провинции", cityEvents:"Найти события", close:"Закрыть окно", previous:"Предыдущее фото", next:"Следующее фото",
     weatherCodes:["Ясно","Малооблачно","Пасмурно","Туман","Морось","Дождь","Снег","Гроза","Переменная погода"], cardWeatherError:"Погода недоступна", radarLabel:"Живой радар осадков", radarPlay:"▶ Воспроизвести", radarPause:"⏸ Пауза", radarLoading:"Загрузка данных радара…", radarNoData:"Данные радара сейчас недоступны.", radarNote:"Источник: RainViewer · Радар обновляется примерно каждые 10 минут."
   },
@@ -398,7 +482,7 @@ const uiText = {
     mapEyebrow:"TÜRKİYƏ XƏRİTƏSİ", mapTitle:"Xəritədə araşdırmaq üçün il seçin", mapLayer:"Xəritə görünüşü", layers:["Küçə","Ərazi","Peyk"], mapUnavailable:"Xəritə yüklənmədi. İnternet bağlantınızı yoxlayın.", mapNote:"Küçə, relyef və peyk qatları mövcuddur. Rayon və hava/radar məlumatları üçün xəritəni açın.",
     factEyebrow:"BİLİRDİNİZ?", factIntro:"Türkiyənin bir şəhəri haqqında məlumat", factMore:"Başqa il", factTitle:"Bilirdinizmi?",
     quoteEyebrow:"BİRAZ MARAQ, ÇOX YOL", quoteTitle:"Ən gözəl hekayələr<br><span>yola çıxanda başlayır.</span>", quoteLink:"Yeni yer tap", footerTagline:"Gözəl yollar, gözəl hekayələr.",
-    footerSources:'Mənbələr və lisenziyalar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Türkiyə Mədəniyyət və Turizm Nazirliyinin Mədəniyyət Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a>, <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> və <a href="https://unsplash.com/">Unsplash</a> fotoları.',
+    footerSources:'Mənbələr və lisenziyalar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Türkiyə Mədəniyyət və Turizm Nazirliyinin Mədəniyyət Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> və <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
     privacyNote:"Məxfilik: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, xəritə və foto provayderlərinə sorğular göndərilir. Sayt şəxsi məlumat toplamır; provayderlər bağlantı məlumatlarını öz siyasətlərinə uyğun emal edə bilər.",
     surprise:"Məni təəccübləndir", seasonTitle:"Nə vaxt getmək yaxşıdır?", seasonMonths:"Uyğun aylar:", climateLabel:"İqlim qeydi:", seasonDisclaimer:"Bölgə üçün ümumi tövsiyə:",
     seasonRegions:{
@@ -417,7 +501,7 @@ const uiText = {
       {id:"mountain",label:"Dağ",items:["Rahat yürüş ayaqqabısı","Qat-qat geyim və yağışlıq","Su və oflayn xəritə"]},
       {id:"sea",label:"Dəniz",items:["Çimərlik geyimi və ehtiyat paltar","Günəşdən qoruyucu","Su keçirməyən çanta"]}
     ],
-    feedbackEyebrow:"BİZƏ YAZIN", feedbackTitle:"Təklif və ya şikayətiniz var?", feedbackCopy:"Mesaj e-poçt tətbiqinizdə hazırlanır; göndərməzdən əvvəl yoxlayıb təsdiqləyə bilərsiniz. Bu forma şəxsi məlumat istəmir.", feedbackType:"Mesaj növü", feedbackTypes:["Təklif","Şikayət","İstək"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Təklif, şikayət və ya istəyinizi yazın...", feedbackSubmit:"E-poçt qaralaması yarat", feedbackEmail:"Alıcının ünvanı e-poçt qaralamasında göstərilir.",
+    feedbackEyebrow:"BİZƏ YAZIN", feedbackTitle:"Təklif və ya şikayətiniz var?", feedbackCopy:"Təklif, şikayət və istəklərinizi Google Form vasitəsilə göndərin.", feedbackFormIntro:"Təklif, şikayət və ya istəyinizi Google Form vasitəsilə göndərin.", feedbackType:"Mesaj növü", feedbackTypes:["Təklif","Şikayət","İstək"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Təklif, şikayət və ya istəyinizi yazın...", feedbackSubmit:"Əlaqə formasını aç", feedbackEmail:"Forma yeni pəncərədə açılır.",
     dialogFact:"Şəhər haqqında", dialogSpots:"Görməli yerlər", routeNote:"Məkan üçün marşrutu açın, Google Xəritədə başlanğıc nöqtəsi və nəqliyyat növünü seçin.", cityHotel:"Bu il üçün otel axtar", cityEvents:"Tədbirləri axtar", close:"Pəncərəni bağla", previous:"Əvvəlki şəkil", next:"Növbəti şəkil",
     weatherCodes:["Açıq","Az buludlu","Buludlu","Dumanlı","Çiskin","Yağışlı","Qarlı","Şimşəkli","Dəyişkən"], cardWeatherError:"Hava məlumatı yoxdur", radarLabel:"Canlı yağıntı radarı", radarPlay:"▶ Oynat", radarPause:"⏸ Dayandır", radarLoading:"Radar məlumatları yüklənir…", radarNoData:"Radar məlumatı hazırda əlçatan deyil.", radarNote:"Mənbə: RainViewer · Radar təxminən 10 dəqiqədən bir yenilənir."
   }
@@ -426,6 +510,112 @@ const translatedRegions = {
   en: { Ege: "Aegean", Akdeniz: "Mediterranean", "İç Anadolu": "Central Anatolia", Karadeniz: "Black Sea", "Doğu Anadolu": "Eastern Anatolia", "Güneydoğu Anadolu": "Southeastern Anatolia" },
   ru: { Marmara: "Мраморный", Ege: "Эгейский", Akdeniz: "Средиземноморский", "İç Anadolu": "Центральная Анатолия", Karadeniz: "Черноморский", "Doğu Anadolu": "Восточная Анатолия", "Güneydoğu Anadolu": "Юго-Восточная Анатолия" },
   az: { Marmara: "Mərmərə", Ege: "Egey", Akdeniz: "Aralıq dənizi", "İç Anadolu": "Mərkəzi Anadolu", Karadeniz: "Qara dəniz", "Doğu Anadolu": "Şərqi Anadolu", "Güneydoğu Anadolu": "Cənub-Şərqi Anadolu" }
+};
+const plannerText = {
+  tr: {
+    eyebrow:"GEZİ PLANIN", title:"Kaydettiklerinden rota oluştur", print:"Planı yazdır", share:"Plan linkini oluştur",
+    help:"Şehirleri sürükleyerek veya düğmelerle sırala. Gün sayısını belirle; değişiklikler bu cihazda saklanır.",
+    empty:"Planına şehir eklemek için kalp simgesiyle kaydet.", days:"gün", daysLabel:"Gün sayısı",
+    moveUp:"Yukarı taşı", moveDown:"Aşağı taşı", remove:"Planından çıkar", drag:"Sürükleyerek sırala",
+    total:"Toplam gün", distances:"Ardışık şehirler arası yaklaşık kuş uçuşu mesafe:", distanceLoading:"Mesafeler hesaplanıyor…",
+    distanceUnavailable:"Mesafe hesaplanamadı.", shareLabel:"Paylaşılabilir plan bağlantısı",
+    shareReady:"Bağlantı hazır. Kopyalamak için alanı seçebilirsiniz.", shareCopied:"Plan bağlantısı kopyalandı.",
+    shareFailed:"Bağlantı hazır. Kopyalamak için alanı seçin.", emptyShare:"Önce planınıza şehir ekleyin.",
+    compareTitle:"İki şehri karşılaştır", firstCity:"Birinci şehir", secondCity:"İkinci şehir",
+    compareHelp:"Karşılaştırmak için planına en az iki şehir ekle.", compareSelf:"İki farklı şehir seçin.",
+    category:"Kategori", region:"Bölge", season:"En uygun dönem (yaklaşık)", distance:"Aralarındaki mesafe",
+    aspect:"Özellik", city:"Şehir", approximate:"yaklaşık", seasonDisclaimer:"Bölge geneli için yaklaşık öneri:",
+    noCoordinates:"Konum bilgisi alınamadı; mesafe gösterilemiyor."
+  },
+  en: {
+    eyebrow:"YOUR TRIP PLAN", title:"Build a route from saved cities", print:"Print plan", share:"Create plan link",
+    help:"Drag cities or use the buttons to reorder them. Set the number of days; changes are saved on this device.",
+    empty:"Save a city with the heart icon to add it to your plan.", days:"days", daysLabel:"Number of days",
+    moveUp:"Move up", moveDown:"Move down", remove:"Remove from plan", drag:"Drag to reorder",
+    total:"Total days", distances:"Approximate straight-line distances between consecutive cities:", distanceLoading:"Calculating distances…",
+    distanceUnavailable:"Distance could not be calculated.", shareLabel:"Shareable plan link",
+    shareReady:"Link ready. Select the field to copy it.", shareCopied:"Plan link copied.",
+    shareFailed:"Link ready. Select the field to copy it.", emptyShare:"Add a city to your plan first.",
+    compareTitle:"Compare two cities", firstCity:"First city", secondCity:"Second city",
+    compareHelp:"Add at least two cities to your plan to compare them.", compareSelf:"Choose two different cities.",
+    category:"Category", region:"Region", season:"Best time (approx.)", distance:"Distance between them",
+    aspect:"Feature", city:"City", approximate:"approx.", seasonDisclaimer:"General regional guidance:",
+    noCoordinates:"Location unavailable; distance cannot be shown."
+  },
+  ru: {
+    eyebrow:"ВАШ МАРШРУТ", title:"Составьте маршрут из сохранённых городов", print:"Распечатать план", share:"Создать ссылку",
+    help:"Перетаскивайте города или меняйте порядок кнопками. Укажите число дней; изменения сохраняются на этом устройстве.",
+    empty:"Нажмите на значок сердца, чтобы добавить город в план.", days:"дн.", daysLabel:"Количество дней",
+    moveUp:"Переместить вверх", moveDown:"Переместить вниз", remove:"Убрать из плана", drag:"Перетащить для сортировки",
+    total:"Всего дней", distances:"Примерные расстояния по прямой между соседними городами:", distanceLoading:"Расчёт расстояний…",
+    distanceUnavailable:"Не удалось рассчитать расстояние.", shareLabel:"Ссылка для плана",
+    shareReady:"Ссылка готова. Выберите поле, чтобы скопировать её.", shareCopied:"Ссылка на план скопирована.",
+    shareFailed:"Ссылка готова. Выберите поле, чтобы скопировать её.", emptyShare:"Сначала добавьте город в план.",
+    compareTitle:"Сравнить два города", firstCity:"Первый город", secondCity:"Второй город",
+    compareHelp:"Добавьте в план не менее двух городов для сравнения.", compareSelf:"Выберите два разных города.",
+    category:"Категория", region:"Регион", season:"Лучшее время (примерно)", distance:"Расстояние между ними",
+    aspect:"Параметр", city:"Город", approximate:"примерно", seasonDisclaimer:"Общая рекомендация для региона:",
+    noCoordinates:"Местоположение недоступно; расстояние не показано."
+  },
+  az: {
+    eyebrow:"SƏYAHƏT PLANINIZ", title:"Yadda saxladığınız şəhərlərdən marşrut qurun", print:"Planı çap et", share:"Plan linki yarat",
+    help:"Şəhərləri sürükləyin və ya düymələrlə sıralayın. Gün sayını seçin; dəyişikliklər bu cihazda saxlanılır.",
+    empty:"Plana şəhər əlavə etmək üçün ürək işarəsi ilə yadda saxlayın.", days:"gün", daysLabel:"Gün sayı",
+    moveUp:"Yuxarı daşı", moveDown:"Aşağı daşı", remove:"Plandan çıxar", drag:"Sıralamaq üçün sürükləyin",
+    total:"Ümumi gün", distances:"Ardıcıl şəhərlər arasındakı təxmini düzxətli məsafə:", distanceLoading:"Məsafələr hesablanır…",
+    distanceUnavailable:"Məsafəni hesablamaq mümkün olmadı.", shareLabel:"Paylaşıla bilən plan linki",
+    shareReady:"Link hazırdır. Kopyalamaq üçün sahəni seçin.", shareCopied:"Plan linki kopyalandı.",
+    shareFailed:"Link hazırdır. Kopyalamaq üçün sahəni seçin.", emptyShare:"Əvvəlcə plana şəhər əlavə edin.",
+    compareTitle:"İki şəhəri müqayisə et", firstCity:"Birinci şəhər", secondCity:"İkinci şəhər",
+    compareHelp:"Müqayisə üçün plana ən azı iki şəhər əlavə edin.", compareSelf:"İki fərqli şəhər seçin.",
+    category:"Kateqoriya", region:"Bölgə", season:"Ən uyğun dövr (təxmini)", distance:"Aralarındakı məsafə",
+    aspect:"Xüsusiyyət", city:"Şəhər", approximate:"təxminən", seasonDisclaimer:"Bölgə üzrə ümumi tövsiyə:",
+    noCoordinates:"Məkan məlumatı yoxdur; məsafə göstərilmir."
+  }
+};
+const nearbyText = {
+  tr: {
+    button: "Yakınımdaki şehirler",
+    privacy: "Konumunuz yalnızca bu cihazda kullanılır ve kaydedilmez.",
+    loading: "Konum izni bekleniyor…",
+    results: "Yakın şehirler uzaklığa göre sıralandı.",
+    denied: "Konum izni verilmedi. İsterseniz tarayıcı ayarlarından izin verebilirsiniz.",
+    unavailable: "Konum alınamadı. Cihazınızın konum ayarlarını kontrol edip yeniden deneyin.",
+    unsupported: "Tarayıcınız konum özelliğini desteklemiyor."
+  },
+  en: {
+    button: "Cities near me",
+    privacy: "Your location is used only on this device and is not saved.",
+    loading: "Waiting for location permission…",
+    results: "Nearby cities are sorted by distance.",
+    denied: "Location permission was not granted. You can allow it in your browser settings if you wish.",
+    unavailable: "Could not get your location. Check your device settings and try again.",
+    unsupported: "Your browser does not support location access."
+  },
+  ru: {
+    button: "Города рядом со мной",
+    privacy: "Местоположение используется только на этом устройстве и не сохраняется.",
+    loading: "Ожидание разрешения на доступ к местоположению…",
+    results: "Ближайшие города отсортированы по расстоянию.",
+    denied: "Доступ к местоположению не разрешён. При желании его можно включить в настройках браузера.",
+    unavailable: "Не удалось определить местоположение. Проверьте настройки устройства и попробуйте снова.",
+    unsupported: "Ваш браузер не поддерживает определение местоположения."
+  },
+  az: {
+    button: "Yaxınımdakı şəhərlər",
+    privacy: "Məkanınız yalnız bu cihazda istifadə olunur və saxlanılmır.",
+    loading: "Məkan icazəsi gözlənilir…",
+    results: "Yaxın şəhərlər məsafəyə görə sıralandı.",
+    denied: "Məkan icazəsi verilmədi. İstəsəniz, brauzer ayarlarından icazə verə bilərsiniz.",
+    unavailable: "Məkanı müəyyən etmək mümkün olmadı. Cihaz ayarlarını yoxlayıb yenidən cəhd edin.",
+    unsupported: "Brauzeriniz məkan xüsusiyyətini dəstəkləmir."
+  }
+};
+
+const seasonMonthsByRegion = {
+  Marmara:[4,5,6,9,10], Ege:[4,5,6,9,10], Akdeniz:[4,5,6,9,10],
+  "İç Anadolu":[4,5,9,10], Karadeniz:[5,6,7,8,9], "Doğu Anadolu":[6,7,8,9],
+  "Güneydoğu Anadolu":[4,5,9,10]
 };
 
 function localizedRegion(region) {
@@ -445,6 +635,8 @@ function updateFilterChipState() {
 
 const grid = document.querySelector("#destination-grid");
 const searchInput = document.querySelector("#city-search");
+const nearbyButton = document.querySelector("#nearby-cities");
+const nearbyStatus = document.querySelector("#nearby-status");
 const emptyState = document.querySelector("#empty-state");
 const loadMoreButton = document.querySelector("#load-more");
 const savedCount = document.querySelector("#saved-count");
@@ -470,11 +662,11 @@ let activeRadarLayer = null;
 let activeRadarIndex = -1;
 let radarPlaybackTimer = null;
 const fallbackPhotos = [
-  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80"
+  "/assets/fallback-1.svg",
+  "/assets/fallback-2.svg",
+  "/assets/fallback-3.svg",
+  "/assets/fallback-4.svg",
+  "/assets/fallback-5.svg"
 ];
 const photoCache = new Map();
 const locationCache = new Map();
@@ -483,6 +675,9 @@ let activeHeroIndex = 0;
 let activeMap = null;
 let activeMapMarker = null;
 let mapLayers = null;
+let tripRouteLayer = null;
+let tripRouteRequestId = 0;
+let tripDistanceRequestId = 0;
 let activeWeatherRequest = 0;
 let activeTextTranslationRequest = 0;
 let activeFactTranslationRequest = 0;
@@ -497,6 +692,9 @@ let showAll = false;
 let savedOnly = false;
 let activeDestination = null;
 let savedCities = new Set();
+let tripPlan = [];
+let nearbyCityOrder = null;
+let tripFocusTarget = null;
 let packingState = {};
 
 try {
@@ -505,6 +703,32 @@ try {
 } catch (error) {
   console.warn("Kaydedilen yerler yüklenemedi.", error);
 }
+tripPlan = [...savedCities].map((city) => ({ city, days: 1 }));
+try {
+  const storedPlan = localStorage.getItem("yolarkadasim-trip-plan");
+  if (storedPlan !== null) {
+    const parsedPlan = JSON.parse(storedPlan);
+    if (Array.isArray(parsedPlan)) {
+      const seenCities = new Set();
+      tripPlan = parsedPlan.filter((entry) => {
+        const valid = entry && typeof entry.city === "string"
+          && destinations.some((item) => item.city === entry.city)
+          && Number.isInteger(entry.days) && entry.days >= 1 && entry.days <= 30
+          && !seenCities.has(entry.city);
+        if (valid) seenCities.add(entry.city);
+        return valid;
+      }).map(({ city, days }) => ({ city, days }));
+    } else {
+      console.warn("Saklanan gezi planı geçersiz; kaydedilen şehirlerden plan oluşturuluyor.");
+    }
+  }
+} catch (error) {
+  console.warn("Gezi planı yüklenemedi; kaydedilen şehirlerden plan oluşturuluyor.", error);
+}
+tripPlan = tripPlan.concat([...savedCities]
+  .filter((city) => !tripPlan.some((entry) => entry.city === city))
+  .map((city) => ({ city, days: 1 })));
+tripPlan.forEach(({ city }) => savedCities.add(city));
 try {
   const storedPackingState = JSON.parse(localStorage.getItem("yolarkadasim-packing") || "{}");
   if (storedPackingState && typeof storedPackingState === "object" && !Array.isArray(storedPackingState)) {
@@ -529,6 +753,10 @@ function getFilteredDestinations() {
 
   if (sortMode === "az") {
     return filtered.sort((a, b) => a.city.localeCompare(b.city, "tr"));
+  }
+  if (nearbyCityOrder) {
+    const cityOrder = new Map(nearbyCityOrder.map((city, index) => [city, index]));
+    return filtered.sort((a, b) => cityOrder.get(a.city) - cityOrder.get(b.city));
   }
   if (!normalizedQuery && selectedCategory === "all" && !savedOnly) {
     return filtered.sort((a, b) => Number(b.featured) - Number(a.featured) || a.city.localeCompare(b.city, "tr"));
@@ -589,7 +817,7 @@ function createCard(item, index) {
 function render() {
   updateFilterChipState();
   const filtered = getFilteredDestinations();
-  const isInitialFeatured = !query && selectedCategory === "all" && selectedRegion === "all" && !savedOnly && sortMode === "featured";
+  const isInitialFeatured = !nearbyCityOrder && !query && selectedCategory === "all" && selectedRegion === "all" && !savedOnly && sortMode === "featured";
   const visible = showAll || !isInitialFeatured
     ? filtered.slice(0, showAll ? filtered.length : pageSize)
     : filtered.filter((item) => item.featured).slice(0, pageSize);
@@ -602,6 +830,7 @@ function render() {
   document.querySelector("#results-count").textContent = `${filtered.length} ${uiText[currentLanguage].provinceCount}`;
   document.querySelector("#results-label").textContent = savedOnly
     ? uiText[currentLanguage].savedResults
+    : nearbyCityOrder ? nearbyText[currentLanguage].results
     : query ? `${uiText[currentLanguage].searchResults} "${query}"` : selectedCategory === "all" ? uiText[currentLanguage].results : `${categoryNames[selectedCategory]} ${uiText[currentLanguage].routesSuffix}`;
 
   const showingFeatured = isInitialFeatured && !showAll;
@@ -616,16 +845,24 @@ function persistSaved() {
 }
 
 function toggleSaved(city) {
-  if (savedCities.has(city)) savedCities.delete(city);
-  else savedCities.add(city);
+  if (savedCities.has(city)) {
+    savedCities.delete(city);
+    tripPlan = tripPlan.filter((entry) => entry.city !== city);
+  } else {
+    savedCities.add(city);
+    if (!tripPlan.some((entry) => entry.city === city)) tripPlan.push({ city, days: 1 });
+  }
+  invalidatePlanShareLink();
   try {
     persistSaved();
+    persistTripPlan();
   } catch (error) {
-    console.warn("Kaydedilen yerler saklanamadı.", error);
+    console.warn("Kaydedilen şehirler veya gezi planı saklanamadı.", error);
   }
-  savedCount.textContent = savedCities.size;
+  savedCount.textContent = String(savedCities.size);
   if (activeDestination?.city === city) updateDialogSaveButton();
   render();
+  renderTripPlanner();
 }
 
 function updateDialogSaveButton() {
@@ -646,6 +883,350 @@ function citySlug(city) {
 function cityFromHash() {
   const slug = new URLSearchParams(window.location.hash.slice(1)).get("sehir");
   return destinations.find((item) => citySlug(item.city) === slug);
+}
+
+function getPlanFromHash() {
+  const encoded = new URLSearchParams(window.location.hash.slice(1)).get("plan");
+  if (!encoded) return null;
+  const entries = encoded.split(",").map((part) => {
+    const match = part.match(/^(.+)-(\d{1,2})$/);
+    if (!match) return null;
+    const item = destinations.find((destination) => citySlug(destination.city) === match[1]);
+    const days = Number(match[2]);
+    return item && days >= 1 && days <= 30 ? { city: item.city, days } : null;
+  }).filter(Boolean);
+  return entries.filter((entry, index) => entries.findIndex((candidate) => candidate.city === entry.city) === index);
+}
+
+function persistTripPlan() {
+  localStorage.setItem("yolarkadasim-trip-plan", JSON.stringify(tripPlan));
+}
+
+function persistPlanChanges() {
+  try {
+    persistTripPlan();
+    persistSaved();
+  } catch (error) {
+    console.warn("Gezi planı veya kaydedilen şehirler saklanamadı.", error);
+  }
+}
+
+function invalidatePlanShareLink() {
+  document.querySelector("#trip-link").value = "";
+  const status = document.querySelector("#trip-share-status");
+  status.textContent = "";
+  delete status.dataset.state;
+}
+
+function haversineDistance(first, second) {
+  const radians = (degrees) => degrees * Math.PI / 180;
+  const latitudeDelta = radians(second.latitude - first.latitude);
+  const longitudeDelta = radians(second.longitude - first.longitude);
+  const firstLatitude = radians(first.latitude);
+  const secondLatitude = radians(second.latitude);
+  const value = Math.sin(latitudeDelta / 2) ** 2
+    + Math.cos(firstLatitude) * Math.cos(secondLatitude) * Math.sin(longitudeDelta / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(value), Math.sqrt(1 - value));
+}
+
+function formatApproximateDistance(distance) {
+  const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
+  return `≈ ${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.round(distance))} km`;
+}
+
+function formatBestSeason(item) {
+  const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
+  const formatter = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+  return (seasonMonthsByRegion[item.season] || [])
+    .map((month) => formatter.format(new Date(Date.UTC(2020, month - 1, 1))))
+    .join(", ");
+}
+
+function moveTripCity(city, offset) {
+  const sourceIndex = tripPlan.findIndex((entry) => entry.city === city);
+  const targetIndex = sourceIndex + offset;
+  if (sourceIndex < 0 || targetIndex < 0 || targetIndex >= tripPlan.length) return;
+  const [entry] = tripPlan.splice(sourceIndex, 1);
+  tripPlan.splice(targetIndex, 0, entry);
+  tripFocusTarget = { city, offset };
+  invalidatePlanShareLink();
+  persistPlanChanges();
+  renderTripPlanner();
+}
+
+function setTripCityOrder(sourceCity, targetCity) {
+  const sourceIndex = tripPlan.findIndex((entry) => entry.city === sourceCity);
+  const targetIndex = tripPlan.findIndex((entry) => entry.city === targetCity);
+  if (sourceIndex < 0 || targetIndex < 0 || sourceIndex === targetIndex) return;
+  const [entry] = tripPlan.splice(sourceIndex, 1);
+  tripPlan.splice(targetIndex, 0, entry);
+  invalidatePlanShareLink();
+  persistPlanChanges();
+  renderTripPlanner();
+}
+
+function renderTripPlanner() {
+  const text = plannerText[currentLanguage];
+  const list = document.querySelector("#trip-list");
+  const totalDays = tripPlan.reduce((total, entry) => total + entry.days, 0);
+  document.querySelector("#trip-total-days").textContent = String(totalDays);
+  document.querySelector("#trip-empty").hidden = tripPlan.length > 0;
+  list.replaceChildren(...tripPlan.map((entry, index) => {
+    const item = destinations.find((destination) => destination.city === entry.city);
+    const row = document.createElement("li");
+    row.className = "trip-item";
+    row.dataset.city = entry.city;
+    row.draggable = true;
+    row.addEventListener("dragstart", (event) => {
+      event.dataTransfer.setData("text/plain", entry.city);
+      event.dataTransfer.effectAllowed = "move";
+      row.classList.add("is-dragging");
+    });
+    row.addEventListener("dragend", () => row.classList.remove("is-dragging"));
+    row.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+    });
+    row.addEventListener("drop", (event) => {
+      event.preventDefault();
+      setTripCityOrder(event.dataTransfer.getData("text/plain"), entry.city);
+    });
+
+    const position = document.createElement("span");
+    position.className = "trip-position";
+    position.textContent = String(index + 1);
+    position.setAttribute("aria-hidden", "true");
+    const city = document.createElement("strong");
+    city.className = "trip-city";
+    city.textContent = entry.city;
+
+    const daysLabel = document.createElement("label");
+    daysLabel.className = "trip-days-label";
+    daysLabel.textContent = text.daysLabel;
+    const daysInput = document.createElement("input");
+    daysInput.type = "number";
+    daysInput.min = "1";
+    daysInput.max = "30";
+    daysInput.step = "1";
+    daysInput.value = String(entry.days);
+    daysInput.setAttribute("aria-label", `${text.daysLabel} · ${entry.city}`);
+    daysInput.addEventListener("input", () => {
+      const days = Number(daysInput.value);
+      if (!Number.isInteger(days) || days < 1 || days > 30) return;
+      entry.days = days;
+      invalidatePlanShareLink();
+      document.querySelector("#trip-total-days").textContent = String(tripPlan.reduce((sum, cityEntry) => sum + cityEntry.days, 0));
+      persistPlanChanges();
+    });
+    daysInput.addEventListener("change", () => {
+      if (!Number.isInteger(Number(daysInput.value)) || Number(daysInput.value) < 1 || Number(daysInput.value) > 30) {
+        daysInput.value = String(entry.days);
+      }
+    });
+    daysLabel.append(daysInput, document.createTextNode(` ${text.days}`));
+
+    const controls = document.createElement("div");
+    controls.className = "trip-item-controls";
+    const moveUp = document.createElement("button");
+    moveUp.type = "button";
+    moveUp.className = "trip-order-button";
+    moveUp.textContent = "↑";
+    moveUp.setAttribute("aria-label", `${text.moveUp} · ${entry.city}`);
+    moveUp.disabled = index === 0;
+    moveUp.addEventListener("click", () => moveTripCity(entry.city, -1));
+    const moveDown = document.createElement("button");
+    moveDown.type = "button";
+    moveDown.className = "trip-order-button";
+    moveDown.textContent = "↓";
+    moveDown.setAttribute("aria-label", `${text.moveDown} · ${entry.city}`);
+    moveDown.disabled = index === tripPlan.length - 1;
+    moveDown.addEventListener("click", () => moveTripCity(entry.city, 1));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "trip-remove-button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", `${text.remove} · ${entry.city}`);
+    remove.addEventListener("click", () => toggleSaved(entry.city));
+    controls.append(moveUp, moveDown, remove);
+    row.append(position, city, daysLabel, controls);
+    row.setAttribute("aria-label", `${index + 1}. ${entry.city}, ${entry.days} ${text.days}. ${text.drag}`);
+    return row;
+  }));
+  if (tripFocusTarget) {
+    const target = tripFocusTarget;
+    tripFocusTarget = null;
+    const index = tripPlan.findIndex((entry) => entry.city === target.city);
+    const buttonIndex = target.offset < 0 && index > 0 ? 0 : target.offset > 0 && index < tripPlan.length - 1 ? 1 : index > 0 ? 0 : 1;
+    const row = [...list.children].find((item) => item.dataset.city === target.city);
+    row?.querySelectorAll(".trip-order-button")[buttonIndex]?.focus();
+  }
+  renderTripComparison();
+  updateTripDistances();
+  updateTripRouteOnMap();
+}
+
+async function updateTripDistances() {
+  const container = document.querySelector("#trip-distances");
+  const text = plannerText[currentLanguage];
+  container.replaceChildren();
+  if (tripPlan.length < 2) return;
+  const heading = document.createElement("strong");
+  heading.textContent = text.distances;
+  const list = document.createElement("ul");
+  list.className = "trip-distance-list";
+  const pendingItems = tripPlan.slice(0, -1).map((entry, index) => {
+    const row = document.createElement("li");
+    row.textContent = `${entry.city} → ${tripPlan[index + 1].city}: ${text.distanceLoading}`;
+    list.append(row);
+    return row;
+  });
+  container.append(heading, list);
+  const requestId = ++tripDistanceRequestId;
+  const coordinates = await Promise.all(tripPlan.map(async (entry) => {
+    try {
+      return await getCityCoordinates(entry.city);
+    } catch (error) {
+      console.warn(`Gezi rotası için ${entry.city} konumu alınamadı.`, error);
+      return null;
+    }
+  }));
+  if (requestId !== tripDistanceRequestId) return;
+  pendingItems.forEach((row, index) => {
+    const first = coordinates[index];
+    const second = coordinates[index + 1];
+    row.textContent = `${tripPlan[index].city} → ${tripPlan[index + 1].city}: ${first && second
+      ? formatApproximateDistance(haversineDistance(first, second))
+      : text.distanceUnavailable}`;
+  });
+}
+
+let compareRequestId = 0;
+function renderTripComparison() {
+  const text = plannerText[currentLanguage];
+  const firstSelect = document.querySelector("#compare-first");
+  const secondSelect = document.querySelector("#compare-second");
+  const previousFirst = firstSelect.value;
+  const previousSecond = secondSelect.value;
+  const options = tripPlan.map((entry) => new Option(entry.city, entry.city));
+  firstSelect.replaceChildren(...options.map((option) => option.cloneNode(true)));
+  secondSelect.replaceChildren(...options.map((option) => option.cloneNode(true)));
+  if (tripPlan.some((entry) => entry.city === previousFirst)) firstSelect.value = previousFirst;
+  else if (tripPlan[0]) firstSelect.value = tripPlan[0].city;
+  if (tripPlan.some((entry) => entry.city === previousSecond)) secondSelect.value = previousSecond;
+  else if (tripPlan[1]) secondSelect.value = tripPlan[1].city;
+  if (tripPlan.length > 1 && firstSelect.value === secondSelect.value) {
+    secondSelect.value = tripPlan.find((entry) => entry.city !== firstSelect.value).city;
+  }
+  const table = document.querySelector("#compare-table");
+  const help = document.querySelector("#compare-help");
+  if (tripPlan.length < 2) {
+    table.hidden = true;
+    help.hidden = false;
+    help.textContent = text.compareHelp;
+    firstSelect.disabled = true;
+    secondSelect.disabled = true;
+    return;
+  }
+  firstSelect.disabled = false;
+  secondSelect.disabled = false;
+  const first = destinations.find((item) => item.city === firstSelect.value);
+  const second = destinations.find((item) => item.city === secondSelect.value);
+  if (!first || !second || first.city === second.city) {
+    table.hidden = true;
+    help.hidden = false;
+    help.textContent = text.compareSelf;
+    return;
+  }
+  table.hidden = false;
+  help.hidden = true;
+  document.querySelector("#compare-city-a").textContent = first.city;
+  document.querySelector("#compare-city-b").textContent = second.city;
+  document.querySelector("#compare-category-a").textContent = first.tags.map((tag) => categoryNames[tag]).join(", ");
+  document.querySelector("#compare-category-b").textContent = second.tags.map((tag) => categoryNames[tag]).join(", ");
+  document.querySelector("#compare-region-a").textContent = localizedRegion(first.region);
+  document.querySelector("#compare-region-b").textContent = localizedRegion(second.region);
+  document.querySelector("#compare-season-a").textContent = `${text.seasonDisclaimer} ${formatBestSeason(first)}`;
+  document.querySelector("#compare-season-b").textContent = `${text.seasonDisclaimer} ${formatBestSeason(second)}`;
+  const distanceCell = document.querySelector("#compare-distance");
+  distanceCell.textContent = text.distanceLoading;
+  const requestId = ++compareRequestId;
+  Promise.all([getCityCoordinates(first.city), getCityCoordinates(second.city)])
+    .then(([firstCoords, secondCoords]) => {
+      if (requestId !== compareRequestId) return;
+      distanceCell.textContent = formatApproximateDistance(haversineDistance(firstCoords, secondCoords));
+    })
+    .catch((error) => {
+      if (requestId !== compareRequestId) return;
+      console.warn("Şehir karşılaştırması için konum alınamadı.", error);
+      distanceCell.textContent = text.noCoordinates;
+    });
+}
+
+async function updateTripRouteOnMap() {
+  const requestId = ++tripRouteRequestId;
+  if (!activeMap || !tripRouteLayer) return;
+  tripRouteLayer.clearLayers();
+  if (tripPlan.length < 2) return;
+  const coordinates = await Promise.all(tripPlan.map(async (entry) => {
+    try {
+      return await getCityCoordinates(entry.city);
+    } catch (error) {
+      console.warn(`Harita rotası için ${entry.city} konumu alınamadı.`, error);
+      return null;
+    }
+  }));
+  if (requestId !== tripRouteRequestId || coordinates.some((coords) => !coords)) return;
+  const points = coordinates.map((coords) => [coords.latitude, coords.longitude]);
+  L.polyline(points, { color: "#2f5945", weight: 4, opacity: 0.85, dashArray: "8 7" }).addTo(tripRouteLayer);
+  points.forEach((point, index) => {
+    L.circleMarker(point, {
+      radius: 8, color: "#fffefa", weight: 2, fillColor: "#2f5945", fillOpacity: 1
+    }).bindTooltip(`${index + 1}. ${tripPlan[index].city}`).addTo(tripRouteLayer);
+  });
+  activeMap.fitBounds(L.latLngBounds(points), { padding: [28, 28], maxZoom: 7 });
+}
+
+function createPlanShareLink() {
+  if (!tripPlan.length) {
+    const status = document.querySelector("#trip-share-status");
+    status.dataset.state = "emptyShare";
+    status.textContent = plannerText[currentLanguage].emptyShare;
+    return;
+  }
+  const url = new URL(window.location.href);
+  url.hash = `plan=${tripPlan.map(({ city, days }) => `${citySlug(city)}-${days}`).join(",")}`;
+  const linkField = document.querySelector("#trip-link");
+  linkField.value = url.href;
+  const status = document.querySelector("#trip-share-status");
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(url.href).then(() => {
+      status.dataset.state = "shareCopied";
+      status.textContent = plannerText[currentLanguage].shareCopied;
+    }).catch((error) => {
+      console.warn("Plan bağlantısı panoya kopyalanamadı.", error);
+      status.dataset.state = "shareFailed";
+      status.textContent = plannerText[currentLanguage].shareFailed;
+      linkField.focus();
+      linkField.select();
+    });
+  } else {
+    status.dataset.state = "shareReady";
+    status.textContent = plannerText[currentLanguage].shareReady;
+    linkField.focus();
+    linkField.select();
+  }
+}
+
+function loadPlanFromAddress() {
+  const sharedPlan = getPlanFromHash();
+  if (!sharedPlan) return false;
+  tripPlan = sharedPlan;
+  savedCities = new Set(sharedPlan.map((entry) => entry.city));
+  savedCount.textContent = String(savedCities.size);
+  persistPlanChanges();
+  render();
+  renderTripPlanner();
+  return true;
 }
 
 function renderPackingList() {
@@ -688,6 +1269,7 @@ function openDetails(item, updateAddress = true) {
     if (window.location.hash !== cityHash) window.location.hash = cityHash;
   }
   activeDestination = item;
+  updateCityLinks(item);
   document.querySelector("#dialog-emoji").hidden = false;
   document.querySelector("#dialog-visual").style.backgroundImage = "";
   document.querySelector("#dialog-region").textContent = `${localizedRegion(item.region)} · ${uiText[currentLanguage].country}`;
@@ -698,8 +1280,7 @@ function openDetails(item, updateAddress = true) {
   const season = uiText[currentLanguage].seasonRegions[item.season];
   const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
   const monthNames = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
-  const months = { Marmara: [4, 5, 6, 9, 10], Ege: [4, 5, 6, 9, 10], Akdeniz: [4, 5, 6, 9, 10], "İç Anadolu": [4, 5, 9, 10], Karadeniz: [5, 6, 7, 8, 9], "Doğu Anadolu": [6, 7, 8, 9], "Güneydoğu Anadolu": [4, 5, 9, 10] }[item.season];
-  document.querySelector("#season-months").textContent = months
+  document.querySelector("#season-months").textContent = seasonMonthsByRegion[item.season]
     .map((month) => monthNames.format(new Date(Date.UTC(2020, month - 1, 1))))
     .join(", ");
   document.querySelector("#season-climate").textContent = `${uiText[currentLanguage].seasonDisclaimer} ${season}`;
@@ -748,6 +1329,7 @@ function openDetails(item, updateAddress = true) {
 }
 
 function syncDetailsWithAddress() {
+  if (getPlanFromHash()) loadPlanFromAddress();
   const item = cityFromHash();
   if (item) {
     if (!dialog.open || activeDestination !== item) openDetails(item, false);
@@ -1116,6 +1698,7 @@ function initializeMap() {
   mapLayers = { street, terrain, satellite };
   street.addTo(activeMap);
   activeMapMarker = L.marker([39.0, 35.2]).addTo(activeMap).bindPopup(uiText[currentLanguage].country);
+  tripRouteLayer = L.layerGroup().addTo(activeMap);
   const radarPane = activeMap.createPane("radarPane");
   radarPane.style.zIndex = "350";
   radarPane.style.pointerEvents = "none";
@@ -1292,6 +1875,12 @@ function applyLanguage(language) {
   setText("#language-label", text.language);
   document.querySelector("#theme-toggle").setAttribute("aria-label", text.theme);
   document.querySelector("#city-search").setAttribute("aria-label", text.search);
+  setText("#nearby-button-label", nearbyText[currentLanguage].button);
+  nearbyButton.setAttribute("aria-label", nearbyText[currentLanguage].button);
+  setText("#nearby-privacy", nearbyText[currentLanguage].privacy);
+  if (nearbyStatus.dataset.state) {
+    setText("#nearby-status", nearbyText[currentLanguage][nearbyStatus.dataset.state]);
+  }
   setHtml("#notice-title", `<span aria-hidden="true">⚠</span> ${text.warningTitle}`);
   setText("#notice-copy", text.warning);
 
@@ -1333,6 +1922,26 @@ function applyLanguage(language) {
   setHtml("#tools-title", text.toolsTitle);
   setText("#tools-note", text.toolsNote);
   setText("#language-content-note", text.contentNote);
+  const planText = plannerText[currentLanguage];
+  setText("#trip-eyebrow", planText.eyebrow);
+  setText("#trip-title", planText.title);
+  setText("#trip-print", planText.print);
+  setText("#trip-share", planText.share);
+  setText("#trip-help", planText.help);
+  setText("#trip-empty", planText.empty);
+  setText("#trip-total-label", planText.total);
+  setText("#trip-link-label", planText.shareLabel);
+  setText("#trip-compare-title", planText.compareTitle);
+  document.querySelector("#compare-first-label").firstChild.textContent = `${planText.firstCity} `;
+  document.querySelector("#compare-second-label").firstChild.textContent = `${planText.secondCity} `;
+  setText("#compare-help", planText.compareHelp);
+  setText("#compare-aspect-heading", planText.aspect);
+  setText("#compare-category-label", planText.category);
+  setText("#compare-region-label", planText.region);
+  setText("#compare-season-label", planText.season);
+  setText("#compare-distance-label", planText.distance);
+  const shareStatus = document.querySelector("#trip-share-status");
+  if (shareStatus.dataset.state) shareStatus.textContent = planText[shareStatus.dataset.state];
   setText("#preference-eyebrow", text.preferenceEyebrow);
   setText("#preference-title", text.preferenceTitle);
   setText("#preference-label", text.preferenceLabel);
@@ -1380,10 +1989,7 @@ function applyLanguage(language) {
   setText("#feedback-eyebrow", text.feedbackEyebrow);
   setText("#feedback-title", text.feedbackTitle);
   setText("#feedback-copy", text.feedbackCopy);
-  setText("#feedback-type-label", text.feedbackType);
-  setText("#feedback-message-label", text.feedbackMessage);
-  document.querySelectorAll("#feedback-type option").forEach((option, index) => { option.textContent = text.feedbackTypes[index]; });
-  document.querySelector("#feedback-message").placeholder = text.feedbackPlaceholder;
+  setText("#feedback-form-intro", text.feedbackFormIntro);
   setText("#feedback-submit-label", text.feedbackSubmit);
   setText("#feedback-email-note", text.feedbackEmail);
 
@@ -1405,6 +2011,7 @@ function applyLanguage(language) {
 
   categoryNames = { nature: text.filters[1], history: text.filters[2], sea: text.filters[3], food: text.filters[4] };
   render();
+  renderTripPlanner();
   updateHeroImage(activeHeroIndex);
   if (weatherCitySelect.value) {
     const item = destinations.find((destination) => destination.city === weatherCitySelect.value);
@@ -1424,7 +2031,69 @@ document.querySelector("#language-select").addEventListener("change", (event) =>
   }
 });
 
+function setNearbyStatus(state) {
+  nearbyStatus.dataset.state = state;
+  nearbyStatus.textContent = nearbyText[currentLanguage][state];
+}
+
+function clearNearbyMode() {
+  nearbyCityOrder = null;
+  nearbyStatus.textContent = "";
+  delete nearbyStatus.dataset.state;
+}
+
+nearbyButton.addEventListener("click", () => {
+  if (!navigator.geolocation) {
+    setNearbyStatus("unsupported");
+    return;
+  }
+
+  nearbyButton.disabled = true;
+  setNearbyStatus("loading");
+  navigator.geolocation.getCurrentPosition((position) => {
+    nearbyButton.disabled = false;
+    const userPosition = {
+      latitude: position.coords.latitude,
+      longitude: position.coords.longitude
+    };
+    if (!Number.isFinite(userPosition.latitude) || !Number.isFinite(userPosition.longitude)
+      || Math.abs(userPosition.latitude) > 90 || Math.abs(userPosition.longitude) > 180) {
+      setNearbyStatus("unavailable");
+      return;
+    }
+
+    nearbyCityOrder = destinations
+      .map((item) => ({
+        city: item.city,
+        distance: haversineDistance(userPosition, cityCoordinates[item.city])
+      }))
+      .sort((first, second) => first.distance - second.distance)
+      .map(({ city }) => city);
+    query = "";
+    searchInput.value = "";
+    selectedCategory = "all";
+    selectedRegion = "all";
+    regionSelect.value = "all";
+    document.querySelector("#sort-select").value = "featured";
+    sortMode = "featured";
+    savedOnly = false;
+    savedToggle.setAttribute("aria-pressed", "false");
+    savedToggle.classList.remove("is-active");
+    showAll = true;
+    setNearbyStatus("results");
+    render();
+    document.querySelector("#rotalar").scrollIntoView({ behavior: "smooth" });
+  }, (error) => {
+    nearbyButton.disabled = false;
+    nearbyCityOrder = null;
+    showAll = false;
+    setNearbyStatus(error.code === 1 ? "denied" : "unavailable");
+    render();
+  }, { enableHighAccuracy: false, maximumAge: 0, timeout: 10000 });
+});
+
 searchInput.addEventListener("input", () => {
+  clearNearbyMode();
   query = searchInput.value;
   showAll = false;
   if (query) {
@@ -1442,6 +2111,7 @@ document.querySelector("#search-form").addEventListener("submit", (event) => {
 
 document.querySelectorAll(".filter-chip").forEach((button) => {
   button.addEventListener("click", () => {
+    clearNearbyMode();
     selectedCategory = button.dataset.category;
     showAll = false;
     document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("selected", chip === button));
@@ -1450,12 +2120,14 @@ document.querySelectorAll(".filter-chip").forEach((button) => {
 });
 
 regionSelect.addEventListener("change", () => {
+  clearNearbyMode();
   selectedRegion = regionSelect.value;
   showAll = false;
   render();
 });
 
 document.querySelector("#sort-select").addEventListener("change", (event) => {
+  clearNearbyMode();
   sortMode = event.target.value;
   render();
 });
@@ -1466,6 +2138,7 @@ loadMoreButton.addEventListener("click", () => {
 });
 
 savedToggle.addEventListener("click", () => {
+  clearNearbyMode();
   savedOnly = !savedOnly;
   query = "";
   searchInput.value = "";
@@ -1473,9 +2146,14 @@ savedToggle.addEventListener("click", () => {
   savedToggle.setAttribute("aria-pressed", String(savedOnly));
   savedToggle.classList.toggle("is-active", savedOnly);
   render();
-  document.querySelector("#rotalar").scrollIntoView({ behavior: "smooth" });
+  document.querySelector("#trip-planner").scrollIntoView({ behavior: "smooth" });
 });
 
+document.querySelector("#trip-print").addEventListener("click", () => window.print());
+document.querySelector("#trip-share").addEventListener("click", createPlanShareLink);
+document.querySelector("#trip-link").addEventListener("click", (event) => event.target.select());
+document.querySelector("#compare-first").addEventListener("change", renderTripComparison);
+document.querySelector("#compare-second").addEventListener("change", renderTripComparison);
 document.querySelector("#dialog-save").addEventListener("click", () => {
   if (activeDestination) toggleSaved(activeDestination.city);
 });
@@ -1523,16 +2201,6 @@ document.querySelector("#hero-next").addEventListener("click", () => updateHeroI
 document.querySelector("#theme-toggle").addEventListener("click", () => {
   applyTheme(document.body.dataset.theme === "night" ? "day" : "night");
 });
-document.querySelector("#feedback-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const typeSelect = document.querySelector("#feedback-type");
-  const type = uiText[currentLanguage].feedbackTypes[typeSelect.selectedIndex];
-  const message = document.querySelector("#feedback-message").value.trim();
-  if (!message) return;
-  const subject = encodeURIComponent(`${uiText[currentLanguage].brand} - ${type}`);
-  const body = encodeURIComponent(`${uiText[currentLanguage].feedbackType}: ${type}\n\n${message}`);
-  window.location.href = `mailto:${feedbackAddress}?subject=${subject}&body=${body}`;
-});
 try {
   const storedTheme = localStorage.getItem("yolarkadasim-theme");
   if (storedTheme === "day" || storedTheme === "night") applyTheme(storedTheme);
@@ -1553,6 +2221,7 @@ applyLanguage(initialLanguage);
 fillCitySelectors();
 weatherCitySelect.value = "İstanbul";
 initializeMap();
+renderTripPlanner();
 updateHeroImage(Math.floor(Math.random() * destinations.length));
 updateClockAndTheme();
 setInterval(updateClockAndTheme, 1000);
@@ -1565,3 +2234,10 @@ showNextFact();
 setInterval(showNextFact, 10000);
 render();
 syncDetailsWithAddress();
+
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .catch((error) => console.warn("Service worker registration failed.", error));
+  });
+}
