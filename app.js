@@ -59,7 +59,7 @@ const destinations = [
   { city:"Mersin", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/K%C4%B1zkalesi_%28Korykos%29%2C_Mersin%2CTurkey_1.jpg/960px-K%C4%B1zkalesi_%28Korykos%29%2C_Mersin%2CTurkey_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Akdeniz", emoji:"🐚", color:"#a9d8d2", tags:["sea","history","nature"], places:["Kızkalesi","Cennet-Cehennem Obrukları","Tarsus Şelalesi"], blurb:"Sahil kasabaları, antik kentler ve Akdeniz'in berrak suları.", featured:true },
   { city:"Muğla", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Dead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg/960px-Dead_Sea_salt_formation_%28Aerial_view%2C_2007%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Ege", emoji:"⛵", color:"#acd6d2", tags:["sea","nature","history"], places:["Ölüdeniz","Knidos Antik Kenti","Akyaka"], blurb:"Koyların mavisi, çam ormanları ve antik limanlarda gün batımı.", featured:true },
   { city:"Muş", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Msho_Dasht_001.jpg/960px-Msho_Dasht_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Doğu Anadolu", emoji:"🌷", color:"#ced8b4", tags:["nature","history"], places:["Muş Ovası","Murat Nehri","Malazgirt Tarihî Alanı"], blurb:"Bahar aylarında çiçeklenen geniş ova ve tarihe yön veren topraklar.", featured:false },
-  { city:"Nevşehir", image:"https://upload.wikimedia.org/wikipedia/commons/7/72/NevsehirAirport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", region:"İç Anadolu", emoji:"🎈", color:"#e8c8a4", tags:["nature","history"], places:["Kapadokya","Göreme Açık Hava Müzesi","Uçhisar Kalesi"], blurb:"Peribacaları arasında gün doğumu, yeraltı şehirleri ve vadilerde yürüyüş.", featured:true },
+  { city:"Nevşehir", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Kapadokya_air_balloons.jpg/1280px-Kapadokya_air_balloons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"İç Anadolu", emoji:"🎈", color:"#e8c8a4", tags:["nature","history"], places:["Kapadokya","Göreme Açık Hava Müzesi","Uçhisar Kalesi"], blurb:"Peribacaları arasında gün doğumu, yeraltı şehirleri ve vadilerde yürüyüş.", featured:true },
   { city:"Niğde", image:"https://upload.wikimedia.org/wikipedia/commons/0/06/Chazara_persephone_-_Dark_Rockbrown_butterfly.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", region:"İç Anadolu", emoji:"🏔️", color:"#d6d4c5", tags:["nature","history"], places:["Aladağlar Millî Parkı","Gümüşler Manastırı","Tyana Antik Kenti"], blurb:"Aladağlar'da dağ rotaları, kaya manastırları ve tarihî su kemerleri.", featured:false },
   { city:"Ordu", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ordu_Boztepe_Ropeway%2C_%E2%80%9EBatumi%E2%80%9C_cabin.JPG/960px-Ordu_Boztepe_Ropeway%2C_%E2%80%9EBatumi%E2%80%9C_cabin.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Karadeniz", emoji:"🌊", color:"#b8d6c7", tags:["nature","sea","food"], places:["Boztepe","Perşembe Yaylası","Yason Burnu"], blurb:"Teleferikle Boztepe'ye çık, yaylalarda serinle ve kıyı manzarasının tadını çıkar.", featured:true },
   { city:"Osmaniye", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Saxicola_rubicola%2C_K%C4%B1rm%C4%B1tl%C4%B1%2C_Osmaniye%2C_Turkey_03.jpg/960px-Saxicola_rubicola%2C_K%C4%B1rm%C4%B1tl%C4%B1%2C_Osmaniye%2C_Turkey_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Akdeniz", emoji:"🏰", color:"#d7c4a6", tags:["history","nature"], places:["Karatepe-Aslantaş Açık Hava Müzesi","Zorkun Yaylası","Kastabala Antik Kenti"], blurb:"Hitit izleri, orman içi yaylalar ve antik kent kalıntıları bir arada.", featured:false },
@@ -375,7 +375,7 @@ const uiText = {
     factEyebrow:"BİLİYOR MUYDUNUZ?", factIntro:"Türkiye'den bir şehir bilgisi", factMore:"Başka bir il", factTitle:"Biliyor muydunuz?",
     quoteEyebrow:"BİRAZ MERAK, BOLCA YOL", quoteTitle:"En güzel hikâyeler,<br><span>yola çıkınca başlar.</span>", quoteLink:"Yeni bir yer bul", footerTagline:"Güzel yollar, güzel hikâyeler.",
     footerSources:'Kaynaklar ve lisanslar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">T.C. Kültür ve Turizm Bakanlığı Kültür Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> ve <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap ve Google Fonts ile fotoğraf/harita sağlayıcılarına istek yapılır. Site kişisel veri toplamaz; bu sağlayıcılar bağlantı bilgilerini kendi politikalarına göre işleyebilir.",
+    privacyNote:"Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts ve fotoğraf/harita sağlayıcılarına istek yapılır. Geri bildirim türü ve mesajı Google Forms'a iletilir; Google verileri kendi politikasına göre işler. Hassas bilgi paylaşmayın.",
     surprise:"Beni şaşırt", seasonTitle:"Ne zaman gidilmeli?", seasonMonths:"Öne çıkan aylar:", climateLabel:"İklim notu:", seasonDisclaimer:"Bölge geneli için yaklaşık öneri:",
     seasonRegions:{
       "Marmara":"Bölge geneli için ilkbahar ve sonbahar daha ılıman olabilir; hava kısa sürede değişebilir.",
@@ -393,7 +393,7 @@ const uiText = {
       {id:"mountain",label:"Dağ",items:["Bileği kavrayan yürüyüş ayakkabısı","Katmanlı giysiler ve yağmurluk","Su ve çevrimdışı harita"]},
       {id:"sea",label:"Deniz",items:["Mayo ve yedek giysi","Güneş koruyucu","Su geçirmez çanta"]}
     ],
-    feedbackEyebrow:"BİZE YAZIN", feedbackTitle:"Bir önerin ya da şikâyetin mi var?", feedbackCopy:"Öneri, şikâyet veya isteğinizi Google Form üzerinden güvenle gönderebilirsiniz.", feedbackFormIntro:"Öneri, şikâyet veya isteklerinizi Google Form üzerinden güvenle gönderebilirsiniz.", feedbackType:"Mesaj türü", feedbackTypes:["Öneri","Şikâyet","İstek"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Öneri, şikâyet veya isteğinizi yazın...", feedbackSubmit:"İletişim formunu aç", feedbackEmail:"Form yeni sekmede açılır.",
+    feedbackEyebrow:"BİZE YAZIN", feedbackTitle:"Bir önerin ya da şikâyetin mi var?", feedbackCopy:"Öneri, şikâyet veya isteğini bu sayfadan doğrudan ilet.", feedbackFormIntro:"Mesajın doğrudan iletilir; kişisel veya özel bilgilerini ekleme.", feedbackType:"Mesaj türü", feedbackTypes:["Öneri","Şikâyet","İstek"], feedbackMessage:"Mesajın", feedbackPlaceholder:"Öneri, şikâyet veya isteğini yaz...", feedbackSubmit:"Mesajı gönder", feedbackEmail:"Mesaj Google Forms üzerinden iletilir; bu sayfadan ayrılmazsın.", feedbackSending:"Mesajın gönderiliyor…", feedbackSent:"Mesajın iletildi. Teşekkür ederiz.", feedbackError:"Mesaj gönderilemedi. Bağlantını kontrol edip yeniden dene.", feedbackRequired:"Lütfen mesajını yaz.",
     dialogFact:"Şehrin özelliği", dialogSpots:"Buradayken gör", routeNote:"Bir durak için yol tarifini aç; Google Haritalar'da başlangıç noktanı ve ulaşım şeklini seçebilirsin.", cityHotel:"Bu ilde otel ara", cityEvents:"Etkinlikleri ara", close:"Pencereyi kapat", previous:"Önceki fotoğraf", next:"Sonraki fotoğraf",
     weatherCodes:["Açık","Az bulutlu","Kapalı","Sisli","Çisenti","Yağmurlu","Karlı","Gök gürültülü","Değişken"], cardWeatherError:"Hava bilgisi alınamadı", radarLabel:"Canlı yağış radarı", radarPlay:"▶ Oynat", radarPause:"⏸ Durdur", radarLoading:"Radar verisi yükleniyor…", radarNoData:"Radar verisi şu anda alınamıyor.", radarNote:"Kaynak: RainViewer · Radar yaklaşık 10 dakikada bir güncellenir."
   },
@@ -411,7 +411,7 @@ const uiText = {
     factEyebrow:"DID YOU KNOW?", factIntro:"A fact about a city in Türkiye", factMore:"Another city", factTitle:"Did you know?",
     quoteEyebrow:"A LITTLE CURIOSITY, A LOT OF ROAD", quoteTitle:"The best stories<br><span>begin when you set out.</span>", quoteLink:"Find a new place", footerTagline:"Beautiful roads, beautiful stories.",
     footerSources:'Sources and licenses: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Ministry of Culture and Tourism Culture Portal</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> and <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Privacy: Requests are made to Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, and photo/map providers. The site does not collect personal data; providers may process connection data under their own policies.",
+    privacyNote:"Privacy: Requests go to Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, and photo/map providers. Feedback type and message are sent to Google Forms and handled under Google's privacy policy. Do not include sensitive information.",
     surprise:"Surprise me", seasonTitle:"When to visit?", seasonMonths:"Recommended months:", climateLabel:"Climate note:", seasonDisclaimer:"General regional guidance:",
     seasonRegions:{
       "Marmara":"Spring and autumn are generally milder across the region; weather can change quickly.",
@@ -429,7 +429,7 @@ const uiText = {
       {id:"mountain",label:"Mountain",items:["Supportive walking shoes","Layers and a rain jacket","Water and an offline map"]},
       {id:"sea",label:"Sea",items:["Swimwear and a change of clothes","Sun protection","Waterproof bag"]}
     ],
-    feedbackEyebrow:"CONTACT US", feedbackTitle:"Have a suggestion or complaint?", feedbackCopy:"Send suggestions, complaints or requests through Google Forms.", feedbackFormIntro:"Send your suggestion, complaint or request through Google Forms.", feedbackType:"Message type", feedbackTypes:["Suggestion","Complaint","Request"], feedbackMessage:"Your message", feedbackPlaceholder:"Write your suggestion, complaint or request...", feedbackSubmit:"Open contact form", feedbackEmail:"The form opens in a new tab.",
+    feedbackEyebrow:"CONTACT US", feedbackTitle:"Have a suggestion or complaint?", feedbackCopy:"Send a suggestion, complaint or request directly from this page.", feedbackFormIntro:"Your message is sent directly. Do not include private or sensitive information.", feedbackType:"Message type", feedbackTypes:["Suggestion","Complaint","Request"], feedbackMessage:"Your message", feedbackPlaceholder:"Write your suggestion, complaint or request...", feedbackSubmit:"Send message", feedbackEmail:"Your message is sent through Google Forms; you will stay on this page.", feedbackSending:"Sending your message…", feedbackSent:"Your message was sent. Thank you.", feedbackError:"Your message could not be sent. Check your connection and try again.", feedbackRequired:"Please write a message.",
     dialogFact:"About this city", dialogSpots:"Places to see", routeNote:"Open directions for a stop, then choose your starting point and travel method in Google Maps.", cityHotel:"Search hotels in this province", cityEvents:"Search events", close:"Close dialog", previous:"Previous photo", next:"Next photo",
     weatherCodes:["Clear","Partly cloudy","Overcast","Foggy","Drizzle","Rainy","Snowy","Thunderstorm","Variable"], cardWeatherError:"Weather unavailable", radarLabel:"Live rain radar", radarPlay:"▶ Play", radarPause:"⏸ Pause", radarLoading:"Loading radar data…", radarNoData:"Radar data is currently unavailable.", radarNote:"Source: RainViewer · Radar updates about every 10 minutes."
   },
@@ -447,7 +447,7 @@ const uiText = {
     factEyebrow:"ЗНАЛИ ЛИ ВЫ?", factIntro:"Факт о городе Турции", factMore:"Другой город", factTitle:"Знали ли вы?",
     quoteEyebrow:"НЕМНОГО ЛЮБОПЫТСТВА, МНОГО ДОРОГ", quoteTitle:"Лучшие истории<br><span>начинаются в пути.</span>", quoteLink:"Найти новое место", footerTagline:"Красивые дороги, красивые истории.",
     footerSources:'Источники и лицензии: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Культурный портал Министерства культуры и туризма Турции</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> и <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Конфиденциальность: запросы отправляются Open-Meteo, RainViewer, OpenStreetMap, Google Fonts и поставщикам карт/фотографий. Сайт не собирает персональные данные; поставщики могут обрабатывать данные соединения согласно своим правилам.",
+    privacyNote:"Конфиденциальность: запросы отправляются Open-Meteo, RainViewer, OpenStreetMap, Google Fonts и поставщикам карт/фотографий. Тип и текст отзыва передаются Google Forms и обрабатываются по политике Google. Не указывайте конфиденциальные данные.",
     surprise:"Удивите меня", seasonTitle:"Когда лучше ехать?", seasonMonths:"Подходящие месяцы:", climateLabel:"Примечание о климате:", seasonDisclaimer:"Общая рекомендация для региона:",
     seasonRegions:{
       "Marmara":"В целом весной и осенью в регионе мягче; погода может быстро меняться.",
@@ -465,7 +465,7 @@ const uiText = {
       {id:"mountain",label:"Горы",items:["Удобная обувь для ходьбы","Одежда слоями и дождевик","Вода и офлайн-карта"]},
       {id:"sea",label:"Море",items:["Купальник и сменная одежда","Защита от солнца","Водонепроницаемая сумка"]}
     ],
-    feedbackEyebrow:"НАПИШИТЕ НАМ", feedbackTitle:"Есть предложение или жалоба?", feedbackCopy:"Отправляйте предложения, жалобы или запросы через Google Формы.", feedbackFormIntro:"Отправьте предложение, жалобу или запрос через Google Формы.", feedbackType:"Тип сообщения", feedbackTypes:["Предложение","Жалоба","Запрос"], feedbackMessage:"Ваше сообщение", feedbackPlaceholder:"Напишите предложение, жалобу или запрос...", feedbackSubmit:"Открыть форму связи", feedbackEmail:"Форма откроется в новой вкладке.",
+    feedbackEyebrow:"НАПИШИТЕ НАМ", feedbackTitle:"Есть предложение или жалоба?", feedbackCopy:"Отправьте предложение, жалобу или запрос прямо с этой страницы.", feedbackFormIntro:"Сообщение отправляется напрямую. Не указывайте личные или конфиденциальные данные.", feedbackType:"Тип сообщения", feedbackTypes:["Предложение","Жалоба","Запрос"], feedbackMessage:"Ваше сообщение", feedbackPlaceholder:"Напишите предложение, жалобу или запрос...", feedbackSubmit:"Отправить сообщение", feedbackEmail:"Сообщение отправляется через Google Forms; страница не закрывается.", feedbackSending:"Отправка сообщения…", feedbackSent:"Сообщение отправлено. Спасибо.", feedbackError:"Не удалось отправить сообщение. Проверьте подключение и повторите попытку.", feedbackRequired:"Напишите сообщение.",
     dialogFact:"Об этом городе", dialogSpots:"Что посмотреть", routeNote:"Откройте маршрут до места и выберите начальную точку и способ передвижения в Google Картах.", cityHotel:"Найти отели в этой провинции", cityEvents:"Найти события", close:"Закрыть окно", previous:"Предыдущее фото", next:"Следующее фото",
     weatherCodes:["Ясно","Малооблачно","Пасмурно","Туман","Морось","Дождь","Снег","Гроза","Переменная погода"], cardWeatherError:"Погода недоступна", radarLabel:"Живой радар осадков", radarPlay:"▶ Воспроизвести", radarPause:"⏸ Пауза", radarLoading:"Загрузка данных радара…", radarNoData:"Данные радара сейчас недоступны.", radarNote:"Источник: RainViewer · Радар обновляется примерно каждые 10 минут."
   },
@@ -483,7 +483,7 @@ const uiText = {
     factEyebrow:"BİLİRDİNİZ?", factIntro:"Türkiyənin bir şəhəri haqqında məlumat", factMore:"Başqa il", factTitle:"Bilirdinizmi?",
     quoteEyebrow:"BİRAZ MARAQ, ÇOX YOL", quoteTitle:"Ən gözəl hekayələr<br><span>yola çıxanda başlayır.</span>", quoteLink:"Yeni yer tap", footerTagline:"Gözəl yollar, gözəl hekayələr.",
     footerSources:'Mənbələr və lisenziyalar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Türkiyə Mədəniyyət və Turizm Nazirliyinin Mədəniyyət Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> və <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Məxfilik: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, xəritə və foto provayderlərinə sorğular göndərilir. Sayt şəxsi məlumat toplamır; provayderlər bağlantı məlumatlarını öz siyasətlərinə uyğun emal edə bilər.",
+    privacyNote:"Məxfilik: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, xəritə və foto provayderlərinə sorğular göndərilir. Rəy növü və mətni Google Forms-a ötürülür və Google-un siyasətinə əsasən emal edilir. Həssas məlumat yazmayın.",
     surprise:"Məni təəccübləndir", seasonTitle:"Nə vaxt getmək yaxşıdır?", seasonMonths:"Uyğun aylar:", climateLabel:"İqlim qeydi:", seasonDisclaimer:"Bölgə üçün ümumi tövsiyə:",
     seasonRegions:{
       "Marmara":"Ümumilikdə yaz və payız bölgədə daha mülayim keçir; hava tez dəyişə bilər.",
@@ -501,7 +501,7 @@ const uiText = {
       {id:"mountain",label:"Dağ",items:["Rahat yürüş ayaqqabısı","Qat-qat geyim və yağışlıq","Su və oflayn xəritə"]},
       {id:"sea",label:"Dəniz",items:["Çimərlik geyimi və ehtiyat paltar","Günəşdən qoruyucu","Su keçirməyən çanta"]}
     ],
-    feedbackEyebrow:"BİZƏ YAZIN", feedbackTitle:"Təklif və ya şikayətiniz var?", feedbackCopy:"Təklif, şikayət və istəklərinizi Google Form vasitəsilə göndərin.", feedbackFormIntro:"Təklif, şikayət və ya istəyinizi Google Form vasitəsilə göndərin.", feedbackType:"Mesaj növü", feedbackTypes:["Təklif","Şikayət","İstək"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Təklif, şikayət və ya istəyinizi yazın...", feedbackSubmit:"Əlaqə formasını aç", feedbackEmail:"Forma yeni pəncərədə açılır.",
+    feedbackEyebrow:"BİZƏ YAZIN", feedbackTitle:"Təklif və ya şikayətiniz var?", feedbackCopy:"Təklif, şikayət və ya istəyinizi birbaşa bu səhifədən göndərin.", feedbackFormIntro:"Mesajınız birbaşa göndərilir. Şəxsi və ya həssas məlumat yazmayın.", feedbackType:"Mesaj növü", feedbackTypes:["Təklif","Şikayət","İstək"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Təklif, şikayət və ya istəyinizi yazın...", feedbackSubmit:"Mesajı göndər", feedbackEmail:"Mesaj Google Forms vasitəsilə göndərilir; bu səhifədə qalacaqsınız.", feedbackSending:"Mesaj göndərilir…", feedbackSent:"Mesajınız göndərildi. Təşəkkür edirik.", feedbackError:"Mesaj göndərilmədi. Bağlantını yoxlayıb yenidən cəhd edin.", feedbackRequired:"Zəhmət olmasa mesaj yazın.",
     dialogFact:"Şəhər haqqında", dialogSpots:"Görməli yerlər", routeNote:"Məkan üçün marşrutu açın, Google Xəritədə başlanğıc nöqtəsi və nəqliyyat növünü seçin.", cityHotel:"Bu il üçün otel axtar", cityEvents:"Tədbirləri axtar", close:"Pəncərəni bağla", previous:"Əvvəlki şəkil", next:"Növbəti şəkil",
     weatherCodes:["Açıq","Az buludlu","Buludlu","Dumanlı","Çiskin","Yağışlı","Qarlı","Şimşəkli","Dəyişkən"], cardWeatherError:"Hava məlumatı yoxdur", radarLabel:"Canlı yağıntı radarı", radarPlay:"▶ Oynat", radarPause:"⏸ Dayandır", radarLoading:"Radar məlumatları yüklənir…", radarNoData:"Radar məlumatı hazırda əlçatan deyil.", radarNote:"Mənbə: RainViewer · Radar təxminən 10 dəqiqədən bir yenilənir."
   }
@@ -625,6 +625,31 @@ function localizedRegion(region) {
 const feedbackAddress = ["n.muhammed.2006", "gmail.com"].join("@");
 const localizeCount = (value) => value.replace(/\b81\b/g, String(destinations.length));
 
+function setFeedbackStatus(state) {
+  const key = `feedback${state[0].toUpperCase()}${state.slice(1)}`;
+  feedbackStatus.dataset.state = state;
+  feedbackStatus.textContent = uiText[currentLanguage][key];
+  feedbackStatus.hidden = false;
+}
+
+function clearFeedbackStatus() {
+  feedbackStatus.hidden = true;
+  feedbackStatus.textContent = "";
+  delete feedbackStatus.dataset.state;
+}
+
+function finishFeedbackSubmission(requestId, state) {
+  if (requestId !== feedbackSubmissionId) return;
+  if (feedbackSubmissionTimer) clearTimeout(feedbackSubmissionTimer);
+  feedbackSubmissionTimer = null;
+  feedbackSubmitting = false;
+  feedbackSubmitButton.disabled = false;
+  feedbackTypeSelect.disabled = false;
+  feedbackMessageField.disabled = false;
+  if (state === "sent") feedbackForm.reset();
+  setFeedbackStatus(state);
+}
+
 function updateFilterChipState() {
   document.querySelectorAll(".filter-chip").forEach((chip) => {
     const isSelected = chip.dataset.category === selectedCategory;
@@ -647,6 +672,12 @@ const regionSelect = document.querySelector("#region-select");
 const weatherCitySelect = document.querySelector("#weather-city");
 const weatherResult = document.querySelector("#weather-result");
 const mapLayerSelect = document.querySelector("#map-layer");
+const feedbackForm = document.querySelector("#feedback-form");
+const feedbackTypeSelect = document.querySelector("#feedback-type");
+const feedbackMessageField = document.querySelector("#feedback-message");
+const feedbackResponse = document.querySelector("#feedback-response");
+const feedbackStatus = document.querySelector("#feedback-status");
+const feedbackSubmitButton = feedbackForm.querySelector('button[type="submit"]');
 const detailGallery = [];
 const translationCache = new Map();
 const weatherCache = new Map();
@@ -661,13 +692,6 @@ let radarFrameLayers = [];
 let activeRadarLayer = null;
 let activeRadarIndex = -1;
 let radarPlaybackTimer = null;
-const fallbackPhotos = [
-  "/assets/fallback-1.svg",
-  "/assets/fallback-2.svg",
-  "/assets/fallback-3.svg",
-  "/assets/fallback-4.svg",
-  "/assets/fallback-5.svg"
-];
 const photoCache = new Map();
 const locationCache = new Map();
 let activeGalleryIndex = 0;
@@ -683,6 +707,9 @@ let activeTextTranslationRequest = 0;
 let activeFactTranslationRequest = 0;
 let userTheme = null;
 let activeFactItem = null;
+let feedbackSubmitting = false;
+let feedbackSubmissionTimer = null;
+let feedbackSubmissionId = 0;
 
 let selectedCategory = "all";
 let query = "";
@@ -767,6 +794,11 @@ function getFilteredDestinations() {
 function getDirectionsUrl(item, place) {
   const destination = `${place}, ${item.city}, ${item.region}, Türkiye`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+}
+
+function getWikipediaSearchUrl(subject, city) {
+  const query = city ? `${subject}, ${city} Vikipedi` : `${subject} Vikipedi`;
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}&udm=14`;
 }
 
 function createCard(item, index) {
@@ -1276,7 +1308,15 @@ function openDetails(item, updateAddress = true) {
   document.querySelector("#dialog-visual").style.backgroundImage = "";
   document.querySelector("#dialog-region").textContent = `${localizedRegion(item.region)} · ${uiText[currentLanguage].country}`;
   document.querySelector("#dialog-location").textContent = `${uiText[currentLanguage].location}: ${item.city}, ${localizedRegion(item.region)}`;
-  document.querySelector("#dialog-title").textContent = item.city;
+  const dialogTitle = document.querySelector("#dialog-title");
+  dialogTitle.replaceChildren();
+  const cityWikiLink = document.createElement("a");
+  cityWikiLink.className = "dialog-title-wiki";
+  cityWikiLink.href = getWikipediaSearchUrl(item.city);
+  cityWikiLink.target = "_blank";
+  cityWikiLink.rel = "noopener noreferrer";
+  cityWikiLink.textContent = item.city;
+  dialogTitle.append(cityWikiLink);
   document.querySelector("#dialog-fact").textContent = item.fact;
   document.querySelector("#dialog-description").textContent = item.blurb;
   const season = uiText[currentLanguage].seasonRegions[item.season];
@@ -1302,7 +1342,6 @@ function openDetails(item, updateAddress = true) {
   document.querySelector("#dialog-visual").style.setProperty("--card-color", item.color);
   document.querySelector("#city-hotel-link").href = `https://www.google.com/maps/search/${encodeURIComponent(`otel ${item.city} Türkiye`)}`;
   document.querySelector("#city-event-link").href = `https://www.google.com/search?q=${encodeURIComponent(`${item.city} festival etkinlik resmi`)}`;
-  document.querySelector("#gallery-credit").textContent = "Görseller: Wikimedia Commons (temsili görsel kullanılırsa belirtilir)";
   loadCityGallery(item);
   if ([...weatherCitySelect.options].some((option) => option.value === item.city)) {
     weatherCitySelect.value = item.city;
@@ -1315,6 +1354,13 @@ function openDetails(item, updateAddress = true) {
     const name = document.createElement("span");
     name.className = "spot-name";
     name.textContent = place;
+    const wiki = document.createElement("a");
+    wiki.className = "spot-wiki";
+    wiki.href = getWikipediaSearchUrl(place, item.city);
+    wiki.target = "_blank";
+    wiki.rel = "noopener noreferrer";
+    wiki.textContent = "Viki";
+    wiki.setAttribute("aria-label", `${place} · Wikimedia / Vikipedi`);
     const directions = document.createElement("a");
     directions.className = "spot-directions";
     directions.href = getDirectionsUrl(item, place);
@@ -1322,7 +1368,7 @@ function openDetails(item, updateAddress = true) {
     directions.rel = "noopener noreferrer";
     directions.setAttribute("aria-label", `${place} · ${uiText[currentLanguage].directions}`);
     directions.innerHTML = `${uiText[currentLanguage].directions} <span aria-hidden="true">↗</span>`;
-    li.append(name, directions);
+    li.append(name, wiki, directions);
     return li;
   }));
   updateDialogSaveButton();
@@ -1404,7 +1450,7 @@ async function translateFactOfDay(item) {
   }
 }
 
-function getCommonsPhotos(term) {
+function getCommonsPhotos(term, subjectTitle = "") {
   if (photoCache.has(term)) return photoCache.get(term);
   const request = fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`)
     .then((response) => {
@@ -1415,7 +1461,7 @@ function getCommonsPhotos(term) {
       .filter((page) => page.imageinfo?.[0]?.thumburl)
       .map((page) => ({
         url: page.imageinfo[0].thumburl,
-        title: page.title.replace(/^File:/, ""),
+        title: subjectTitle || page.title.replace(/^File:/, ""),
         source: page.imageinfo[0].descriptionurl
       })))
     .catch((error) => {
@@ -1445,37 +1491,42 @@ function showGalleryPhoto(index) {
   }
 }
 
+function getCommonsFileUrl(imageUrl) {
+  const fileName = decodeURIComponent(new URL(imageUrl).pathname.split("/").slice(-2, -1)[0]);
+  return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(fileName).replace(/%20/g, "_")}`;
+}
+
 async function loadCityGallery(item) {
-  detailGallery.splice(0, detailGallery.length);
-  let photos = await getCommonsPhotos(`${item.city} ${item.places[0]}`);
-  if (!photos.length) photos = await getCommonsPhotos(`${item.city} Türkiye`);
+  detailGallery.splice(0, detailGallery.length, {
+    url: item.image,
+    title: item.city,
+    source: getCommonsFileUrl(item.image)
+  });
+  showGalleryPhoto(0);
+  const galleryPlaces = item.places.slice(0, 8);
+  const placePhotoRequests = galleryPlaces.map((place) => getCommonsPhotos(`${place} ${item.city}`, place));
+  const placePhotos = await Promise.all(placePhotoRequests);
   if (activeDestination !== item) return;
-  if (photos.length) {
-    detailGallery.push(...photos);
-  } else {
-    detailGallery.push(...fallbackPhotos.slice(0, 3).map((url, index) => ({
-      url,
-      title: `Temsili Türkiye manzarası ${index + 1}`,
-      source: ""
-    })));
-  }
+  const subjectPhotos = placePhotos
+    .map((photos) => photos[0])
+    .filter((photo) => photo?.url);
+  subjectPhotos.forEach((photo) => {
+    const image = new Image();
+    image.src = photo.url;
+  });
+  if (subjectPhotos.length) detailGallery.push(...subjectPhotos);
   showGalleryPhoto(0);
 }
 
-async function updateHeroImage(index) {
+function updateHeroImage(index) {
   activeHeroIndex = (index + destinations.length) % destinations.length;
   const item = destinations[activeHeroIndex];
   const heroImage = document.querySelector(".hero-image");
   document.querySelector("#hero-city").textContent = item.city;
   document.querySelector(".hero-art").setAttribute("aria-label", `${uiText[currentLanguage].photoCaption}: ${item.city}`);
-  document.querySelector("#hero-region").textContent = `${uiText[currentLanguage].photoCaption} · ${localizedRegion(item.region)}`;
+  document.querySelector("#hero-region").textContent = `Wikimedia Commons · ${localizedRegion(item.region)}`;
   document.querySelector("#hero-slide-count").textContent = `${String(activeHeroIndex + 1).padStart(2, "0")} / ${destinations.length}`;
-  heroImage.style.backgroundImage = `url("${fallbackPhotos[activeHeroIndex % fallbackPhotos.length]}")`;
-  const photos = await getCommonsPhotos(`${item.city} Türkiye`);
-  if (activeHeroIndex === index && photos.length) {
-    heroImage.style.backgroundImage = `url("${photos[0].url}")`;
-    document.querySelector("#hero-region").textContent = `Wikimedia Commons · ${localizedRegion(item.region)}`;
-  }
+  heroImage.style.backgroundImage = `url("${item.image}")`;
 }
 
 function fillCitySelectors() {
@@ -1992,8 +2043,13 @@ function applyLanguage(language) {
   setText("#feedback-title", text.feedbackTitle);
   setText("#feedback-copy", text.feedbackCopy);
   setText("#feedback-form-intro", text.feedbackFormIntro);
+  setText("#feedback-type-label", text.feedbackType);
+  Array.from(feedbackTypeSelect.options).forEach((option, index) => { option.textContent = text.feedbackTypes[index]; });
+  setText("#feedback-message-label", text.feedbackMessage);
+  feedbackMessageField.placeholder = text.feedbackPlaceholder;
   setText("#feedback-submit-label", text.feedbackSubmit);
   setText("#feedback-email-note", text.feedbackEmail);
+  if (feedbackStatus.dataset.state) setFeedbackStatus(feedbackStatus.dataset.state);
 
   setText("#dialog-fact-title", text.dialogFact);
   setText("#dialog-spots-title", text.dialogSpots);
@@ -2109,6 +2165,50 @@ searchInput.addEventListener("input", () => {
 document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   document.querySelector("#rotalar").scrollIntoView({ behavior: "smooth" });
+});
+
+feedbackMessageField.addEventListener("input", () => {
+  feedbackMessageField.setCustomValidity("");
+  clearFeedbackStatus();
+});
+feedbackTypeSelect.addEventListener("change", clearFeedbackStatus);
+feedbackForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (feedbackSubmitting) return;
+  if (!feedbackMessageField.value.trim()) {
+    feedbackMessageField.setCustomValidity(uiText[currentLanguage].feedbackRequired);
+    feedbackMessageField.reportValidity();
+    return;
+  }
+  feedbackMessageField.setCustomValidity("");
+  if (!feedbackForm.reportValidity()) return;
+
+  feedbackSubmitting = true;
+  feedbackSubmitButton.disabled = true;
+  feedbackTypeSelect.disabled = true;
+  feedbackMessageField.disabled = true;
+  feedbackResponse.value = `${feedbackTypeSelect.selectedOptions[0].textContent}\n\n${feedbackMessageField.value.trim()}`;
+  setFeedbackStatus("sending");
+
+  const requestId = ++feedbackSubmissionId;
+  const controller = new AbortController();
+  const payload = new URLSearchParams();
+  payload.set(feedbackResponse.name, feedbackResponse.value);
+  payload.set("fvv", "1");
+  payload.set("pageHistory", "0");
+  feedbackSubmissionTimer = setTimeout(() => controller.abort(), 20000);
+  fetch(feedbackForm.action, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: payload.toString(),
+    signal: controller.signal
+  }).then(() => {
+    finishFeedbackSubmission(requestId, "sent");
+  }).catch((error) => {
+    console.error("Geri bildirim Google Forms'a gönderilemedi.", error);
+    finishFeedbackSubmission(requestId, "error");
+  });
 });
 
 document.querySelectorAll(".filter-chip").forEach((button) => {

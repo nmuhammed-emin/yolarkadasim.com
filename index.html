@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -9,7 +9,7 @@
   <meta name="description" content="Türkiye'de keşfedilecek rotaları, doğa harikalarını ve tarihî durakları keşfet.">
   <meta property="og:title" content="Yol Arkadaşım — Türkiye'yi keşfet">
   <meta property="og:description" content="Türkiye'de keşfedilecek rotaları, doğa harikalarını ve tarihî durakları keşfet.">
-  <meta property="og:image" content="https://yolarkadasim.com/assets/kapadokya.svg">
+  <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Kapadokya_air_balloons.jpg/1280px-Kapadokya_air_balloons.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yolarkadasim.com/">
   <meta property="og:locale" content="tr_TR">
@@ -45,6 +45,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
@@ -259,11 +261,19 @@
     </section>
 
     <section class="feedback-section" id="geri-bildirim">
-      <div><p class="eyebrow" id="feedback-eyebrow">BİZE YAZIN</p><h2 id="feedback-title">Bir önerin ya da şikâyetin mi var?</h2><p id="feedback-copy">Öneri, şikâyet veya isteklerinizi Google Form üzerinden iletebilirsiniz.</p></div>
-      <form class="feedback-form" id="feedback-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdD-fNVnt3xi-S9rL79-A--O5SjMxA1uyWHZG61PNJtlgZ7hw/viewform" target="_blank" rel="noopener noreferrer">
-        <p id="feedback-form-intro">Öneri, şikâyet veya isteklerinizi Google Form üzerinden güvenle gönderebilirsiniz.</p>
-        <button class="action-button" type="submit"><span id="feedback-submit-label">İletişim formunu aç</span> <span aria-hidden="true">↗</span></button>
-        <small id="feedback-email-note">Form yeni sekmede açılır.</small>
+      <div><p class="eyebrow" id="feedback-eyebrow">BİZE YAZIN</p><h2 id="feedback-title">Bir önerin ya da şikâyetin mi var?</h2><p id="feedback-copy">Öneri, şikâyet veya isteğini bu sayfadan doğrudan ilet.</p></div>
+      <form class="feedback-form" id="feedback-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdD-fNVnt3xi-S9rL79-A--O5SjMxA1uyWHZG61PNJtlgZ7hw/formResponse" method="post" accept-charset="UTF-8">
+        <p id="feedback-form-intro">Mesajın doğrudan iletilir; kişisel veya özel bilgilerini ekleme.</p>
+        <label id="feedback-type-label" for="feedback-type">Mesaj türü</label>
+        <select id="feedback-type" required>
+          <option value="suggestion">Öneri</option><option value="complaint">Şikâyet</option><option value="request">İstek</option>
+        </select>
+        <label id="feedback-message-label" for="feedback-message">Mesajınız</label>
+        <textarea id="feedback-message" rows="5" maxlength="3000" placeholder="Öneri, şikâyet veya isteğini yaz..." required></textarea>
+        <input id="feedback-response" type="hidden" name="entry.1512052782">
+        <button class="action-button" type="submit"><span id="feedback-submit-label">Mesajı gönder</span></button>
+        <small id="feedback-email-note">Mesaj Google Forms üzerinden iletilir; bu sayfadan ayrılmazsın.</small>
+        <p class="feedback-status" id="feedback-status" role="status" aria-live="polite" hidden></p>
       </form>
     </section>
   </main>
@@ -273,7 +283,7 @@
     <p><span id="footer-tagline">Güzel yollar, güzel hikâyeler.</span> <span aria-hidden="true">✦</span></p>
     <span class="footer-location"><span id="developer-label">Geliştirici:</span> <strong>N.MUHAMMED</strong></span>
     <p class="footer-legal" id="footer-sources">Kaynaklar ve lisanslar: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> ve <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
-    <p class="footer-legal" id="privacy-note">Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap ve Google Fonts ile fotoğraf/harita sağlayıcılarına istek yapılır. Site kişisel veri toplamaz; bu sağlayıcılar bağlantı bilgilerini kendi politikalarına göre işleyebilir. <a href="/hakkinda/">Hakkında</a> · <a href="/gizlilik/">Gizlilik Politikası</a></p>
+    <p class="footer-legal" id="privacy-note">Gizlilik/KVKK: Geri bildirim türü ve mesajı Google Forms'a iletilir; Google verileri kendi politikasına göre işler. Hassas bilgi paylaşmayın. <a href="/hakkinda/">Hakkında</a> · <a href="/gizlilik/">Gizlilik Politikası</a></p>
   </footer>
 
   <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="dialog-title">
