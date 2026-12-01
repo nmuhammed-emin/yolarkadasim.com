@@ -1,3 +1,6 @@
+import { readStorage, writeStorage } from "./utils.js";
+import { createSharedRouteUrl, readSharedRoute } from "./routes.js";
+
 const destinations = [
   { city:"Adana", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Ta%C5%9Fk%C3%B6pr%C3%BC%27n%C3%BCn_Panoramik_Foto%C4%9Fraf%C4%B1.jpg/960px-Ta%C5%9Fk%C3%B6pr%C3%BC%27n%C3%BCn_Panoramik_Foto%C4%9Fraf%C4%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Akdeniz", emoji:"🍊", color:"#f2d89e", tags:["food","nature"], places:["Taşköprü","Varda Köprüsü","Kapıkaya Kanyonu"], blurb:"Taşköprü'nün gölgesinden kanyon manzaralarına, Adana'nın enerjisi her köşede hissedilir.", featured:true },
   { city:"Adıyaman", image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Nemrut_Da%C4%9F%C4%B1_01.jpg/960px-Nemrut_Da%C4%9F%C4%B1_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", region:"Güneydoğu Anadolu", emoji:"⛰️", color:"#e4c69f", tags:["history","nature"], places:["Nemrut Dağı","Cendere Köprüsü","Arsemia Antik Kenti"], blurb:"Güneşin doğuşunu dev heykeller arasında izleyebileceğin, tarihle gökyüzünün buluştuğu şehir.", featured:true },
@@ -364,12 +367,12 @@ const uiText = {
   tr: {
     brand:"Yol Arkadaşım", nav:["Keşfet","Rotalar","Hava & harita","İletişim"], saved:"Kaydettiklerim", clock:"TÜRKİYE SAATİ", developer:"Geliştirici:",
     language:"Dil seçin", theme:"Temayı değiştir", warningTitle:"Güvenlik uyarısı", warning:"Sitede asla özel bilgilerinizi girmeyiniz, bu site sizlere tamamen ücretsiz bir şekilde kullanmanız için tasarlanmıştır.",
-    metaDescription:"Türkiye'nin 81 ilinde rotaları, doğa harikalarını ve tarihî durakları keşfet.", heroKicker:"81 şehir, binlerce hikâye", heroTitle:"Yolun nereye<br>çıkarsa, <span>güzeldir.</span>", heroCopy:"Türkiye'nin saklı kalmış köşelerini, unutulmaz manzaralarını ve kendine özgü hikâyelerini keşfet.", search:"Bir şehir ya da yer ara...", explore:"Keşfet", searchHint:"Örnek: Kapadokya, İzmir, Pamukkale", sticker:"Her şehir<br>bir keşif.", scroll:"Aşağı kaydır", photoCaption:"İlham fotoğrafı",
+    metaDescription:"Türkiye'nin keşfedilebilir şehirleri, rotalar ve travel planlama uygulaması", heroKicker:"81 şehir, binlerce hikâye", heroTitle:"Yol Arkadaşım - Türkiye'yi Keşfet", heroCopy:"Türkiye'nin saklı kalmış köşelerini, unutulmaz manzaralarını ve kendine özgü hikâyelerini keşfet.", search:"Bir şehir ya da yer ara...", explore:"Keşfet", searchHint:"Örnek: Kapadokya, İzmir, Pamukkale", sticker:"Her şehir<br>bir keşif.", scroll:"Aşağı kaydır", photoCaption:"İlham fotoğrafı",
     routesEyebrow:"KENDİ ROTANI BUL", routesTitle:"Türkiye seni <span>çağırıyor.</span>", routesNote:"İster hafta sonu kaçamağı, ister uzun bir yolculuk...<br>Bir sonraki güzel anın burada olabilir.",
     filters:["Tümü","Doğa","Tarih","Deniz","Lezzet"], sort:"Sırala", sortOptions:["Öne çıkanlar","İsim (A–Z)"], region:"Bölge", allRegions:"Tüm bölgeler", results:"İlham veren duraklar", noResults:"Bu aramayla eşleşen bir yer bulamadık.", noResultsHelp:"Başka bir şehir ya da gezi türü deneyebilirsin.", showAll:"81 ilin tamamını keşfet", showLess:"Daha az göster", showResults:"sonucun tamamını göster", featured:"Öne çıkan", save:"Kaydet", unsave:"Kaydedilenlerden çıkar", discover:"Keşfet", directions:"Yol tarifi", provinceCount:"il", savedResults:"Kaydettiğin duraklar", searchResults:"Arama sonuçları:", routesSuffix:"rotaları", country:"TÜRKİYE", location:"Konum", checkConnection:"İnternet bağlantınızı kontrol edip yeniden deneyin.",
     toolsEyebrow:"YOLCULUĞUNU PLANLA", toolsTitle:"Sana göre <span>keşif.</span>", toolsNote:"İl seç; hava durumuna, haritaya ve etkinlik aramalarına göz at.", contentNote:"Seçilen şehrin tanıtım metinleri çevrilir; özel adlar özgün yazımıyla korunur.", translationLoading:"Şehir bilgileri çevriliyor…", translationFallback:"Çeviri hizmeti kullanılamadı; şehir bilgisi Türkçe gösteriliyor.",
     preferenceEyebrow:"GEZİ TARZINI SEÇ", preferenceTitle:"Nasıl bir yolculuk istersin?", preferenceLabel:"İlgi alanın", preferences:["Doğa ve yaylalar","Deniz ve sahil","Tarih ve kültür","Yöresel lezzetler","Kış ve kayak"], recommend:"Şehir öner", recommendations:"Önerilen şehirler: ",
-    weatherEyebrow:"CANLI HAVA DURUMU", weatherTitle:"Şehir hava durumu", weatherSelect:"Hava durumu için il seçin", weatherEmpty:"Bir il seçerek güncel hava durumunu yükle.", weatherLoading:"için hava durumu yükleniyor…", weatherSource:"Veri: Open-Meteo · İnternet bağlantısı gerekir.", weatherError:"Güncel veri alınamadı", feelsLike:"Hissedilen", rain:"Yağış", humidity:"Nem", wind:"Rüzgâr", sunrise:"Gün doğumu", sunset:"Gün batımı",
+    weatherEyebrow:"CANLI HAVA DURUMU", weatherTitle:"Şehir hava durumu", weatherSelect:"Hava durumu için il seçin", weatherEmpty:"Bir il seçerek güncel hava durumunu yükle.", weatherLoading:"için hava durumu yükleniyor…", weatherSource:"Veri: Open-Meteo · İnternet bağlantısı gerekir.", weatherError:"Güncel veri alınamadı", weatherRateLimit:"Hava durumu servisi yoğun. Biraz sonra yeniden deneyin.", weatherRetry:"Yeniden dene", weatherUpdated:"Veri", weatherMinutes:"dakika önce güncellendi", weatherStale:"Önceki veri gösteriliyor", weatherHours:"saat önce güncellendi", mapLoading:"Harita yükleniyor…", feelsLike:"Hissedilen", rain:"Yağış", humidity:"Nem", wind:"Rüzgâr", sunrise:"Gün doğumu", sunset:"Gün batımı",
     eventsEyebrow:"ETKİNLİK & KONAKLAMA", eventsTitle:"Planını doğrula", eventsCopy:"Festival tarihleri ve otel iletişim bilgileri değişebilir. Güncel bilgi için seçtiğin ilin resmî kaynaklarını ve harita sonuçlarını kontrol et.", events:"Etkinlikleri ara", hotels:"Konaklama bul",
     mapEyebrow:"TÜRKİYE HARİTASI", mapTitle:"İl seçerek haritada keşfet", mapLayer:"Harita görünümü", layers:["Sokak","Arazi","Uydu"], mapUnavailable:"Harita servisi yüklenemedi. İnternet bağlantınızı kontrol edin.", mapNote:"Harita OpenStreetMap, arazi ve uydu katmanlarıyla sunulur. Yerel ilçe ve hava/radar detayları için harita bağlantısını açın.",
     factEyebrow:"BİLİYOR MUYDUNUZ?", factIntro:"Türkiye'den bir şehir bilgisi", factMore:"Başka bir il", factTitle:"Biliyor muydunuz?",
@@ -405,7 +408,7 @@ const uiText = {
     filters:["All","Nature","History","Sea","Food"], sort:"Sort", sortOptions:["Featured","Name (A–Z)"], region:"Region", allRegions:"All regions", results:"Inspiring destinations", noResults:"We couldn't find a matching place.", noResultsHelp:"Try another city or travel style.", showAll:"Explore all 81 provinces", showLess:"Show less", showResults:"show all results", featured:"Featured", save:"Save", unsave:"Remove saved place", discover:"Discover", directions:"Directions", provinceCount:"provinces", savedResults:"Saved destinations", searchResults:"Search results for:", routesSuffix:"routes", country:"TÜRKIYE", location:"Location", checkConnection:"Check your internet connection and try again.",
     toolsEyebrow:"PLAN YOUR JOURNEY", toolsTitle:"Discover <span>your way.</span>", toolsNote:"Choose a province to explore weather, maps and event searches.", contentNote:"Selected city descriptions are translated; proper names keep their original spelling.", translationLoading:"Translating city information…", translationFallback:"Translation is unavailable; city information is shown in Turkish.",
     preferenceEyebrow:"CHOOSE YOUR TRAVEL STYLE", preferenceTitle:"What kind of trip would you like?", preferenceLabel:"Your interests", preferences:["Nature & highlands","Sea & beaches","History & culture","Local food","Winter & skiing"], recommend:"Suggest cities", recommendations:"Suggested cities: ",
-    weatherEyebrow:"LIVE WEATHER", weatherTitle:"City weather", weatherSelect:"Choose a province for weather", weatherEmpty:"Choose a province to load current weather.", weatherLoading:"weather is loading for", weatherSource:"Data: Open-Meteo · Internet connection required.", weatherError:"Current data unavailable", feelsLike:"Feels like", rain:"Precipitation", humidity:"Humidity", wind:"Wind", sunrise:"Sunrise", sunset:"Sunset",
+    weatherEyebrow:"LIVE WEATHER", weatherTitle:"City weather", weatherSelect:"Choose a province for weather", weatherEmpty:"Choose a province to load current weather.", weatherLoading:"weather is loading for", weatherSource:"Data: Open-Meteo · Internet connection required.", weatherError:"Current data unavailable", weatherRateLimit:"The weather service is busy. Please try again shortly.", weatherRetry:"Try again", weatherUpdated:"Updated", weatherMinutes:"minutes ago", weatherStale:"Showing saved weather", weatherHours:"hours ago", mapLoading:"Loading map…", feelsLike:"Feels like", rain:"Precipitation", humidity:"Humidity", wind:"Wind", sunrise:"Sunrise", sunset:"Sunset",
     eventsEyebrow:"EVENTS & STAYS", eventsTitle:"Verify your plans", eventsCopy:"Festival dates and hotel contact details can change. Check official provincial sources and map results for current information.", events:"Search events", hotels:"Find accommodation",
     mapEyebrow:"MAP OF TÜRKİYE", mapTitle:"Choose a province to explore the map", mapLayer:"Map view", layers:["Street","Terrain","Satellite"], mapUnavailable:"Map service unavailable. Check your internet connection.", mapNote:"Street, terrain and satellite layers are available. Open the map for local district and weather/radar details.",
     factEyebrow:"DID YOU KNOW?", factIntro:"A fact about a city in Türkiye", factMore:"Another city", factTitle:"Did you know?",
@@ -441,7 +444,7 @@ const uiText = {
     filters:["Все","Природа","История","Море","Еда"], sort:"Сортировка", sortOptions:["Рекомендуемые","По названию (А–Я)"], region:"Регион", allRegions:"Все регионы", results:"Интересные места", noResults:"Подходящих мест не найдено.", noResultsHelp:"Попробуйте другой город или тип поездки.", showAll:"Открыть все 81 провинцию", showLess:"Показать меньше", showResults:"показать все результаты", featured:"Рекомендуем", save:"Сохранить", unsave:"Удалить из сохранённого", discover:"Открыть", directions:"Маршрут", provinceCount:"провинций", savedResults:"Сохранённые места", searchResults:"Результаты поиска:", routesSuffix:"маршруты", country:"ТУРЦИЯ", location:"Место", checkConnection:"Проверьте интернет-подключение и попробуйте снова.",
     toolsEyebrow:"ПЛАНИРУЙТЕ ПОЕЗДКУ", toolsTitle:"Открывайте <span>по-своему.</span>", toolsNote:"Выберите провинцию, чтобы узнать погоду, посмотреть карту и найти события.", contentNote:"Описания выбранного города переводятся; имена собственные сохраняются в оригинальном написании.", translationLoading:"Перевод информации о городе…", translationFallback:"Перевод недоступен; сведения о городе показаны на турецком.",
     preferenceEyebrow:"ВЫБЕРИТЕ СТИЛЬ ПОЕЗДКИ", preferenceTitle:"Какое путешествие вам нравится?", preferenceLabel:"Ваши интересы", preferences:["Природа и плато","Море и побережье","История и культура","Местная кухня","Зима и лыжи"], recommend:"Подобрать города", recommendations:"Рекомендуемые города: ",
-    weatherEyebrow:"ПОГОДА СЕЙЧАС", weatherTitle:"Погода в городе", weatherSelect:"Выберите провинцию для прогноза", weatherEmpty:"Выберите провинцию, чтобы загрузить текущую погоду.", weatherLoading:"загружается погода для", weatherSource:"Данные: Open-Meteo · Требуется интернет.", weatherError:"Не удалось получить текущие данные", feelsLike:"Ощущается как", rain:"Осадки", humidity:"Влажность", wind:"Ветер", sunrise:"Восход", sunset:"Закат",
+    weatherEyebrow:"ПОГОДА СЕЙЧАС", weatherTitle:"Погода в городе", weatherSelect:"Выберите провинцию для прогноза", weatherEmpty:"Выберите провинцию, чтобы загрузить текущую погоду.", weatherLoading:"загружается погода для", weatherSource:"Данные: Open-Meteo · Требуется интернет.", weatherError:"Не удалось получить текущие данные", weatherRateLimit:"Сервис погоды перегружен. Повторите попытку позже.", weatherRetry:"Повторить", weatherUpdated:"Обновлено", weatherMinutes:"мин. назад", weatherStale:"Показаны сохранённые данные", weatherHours:"ч. назад", mapLoading:"Загрузка карты…", feelsLike:"Ощущается как", rain:"Осадки", humidity:"Влажность", wind:"Ветер", sunrise:"Восход", sunset:"Закат",
     eventsEyebrow:"СОБЫТИЯ И ПРОЖИВАНИЕ", eventsTitle:"Проверьте планы", eventsCopy:"Даты фестивалей и контакты отелей могут меняться. Проверяйте актуальную информацию на официальных сайтах и картах.", events:"Найти события", hotels:"Найти жильё",
     mapEyebrow:"КАРТА ТУРЦИИ", mapTitle:"Выберите провинцию на карте", mapLayer:"Вид карты", layers:["Улицы","Рельеф","Спутник"], mapUnavailable:"Карта недоступна. Проверьте подключение к интернету.", mapNote:"Доступны уличный, рельефный и спутниковый слои. Откройте карту для сведений о районах и погодном радаре.",
     factEyebrow:"ЗНАЛИ ЛИ ВЫ?", factIntro:"Факт о городе Турции", factMore:"Другой город", factTitle:"Знали ли вы?",
@@ -477,7 +480,7 @@ const uiText = {
     filters:["Hamısı","Təbiət","Tarix","Dəniz","Dadlar"], sort:"Sırala", sortOptions:["Seçilənlər","Ad (A–Z)"], region:"Bölgə", allRegions:"Bütün bölgələr", results:"Maraqlı məkanlar", noResults:"Uyğun məkan tapılmadı.", noResultsHelp:"Başqa şəhər və ya səyahət növü seçin.", showAll:"81 ilin hamısını kəşf et", showLess:"Daha az göstər", showResults:"nəticənin hamısını göstər", featured:"Seçilən", save:"Yadda saxla", unsave:"Yadda saxlanılanlardan çıxar", discover:"Kəşf et", directions:"Marşrut", provinceCount:"il", savedResults:"Yadda saxlanılan məkanlar", searchResults:"Axtarış nəticələri:", routesSuffix:"marşrutları", country:"TÜRKİYƏ", location:"Məkan", checkConnection:"İnternet bağlantınızı yoxlayıb yenidən cəhd edin.",
     toolsEyebrow:"SƏYAHƏTİNİ PLANLA", toolsTitle:"Zövqünə uyğun <span>kəşf et.</span>", toolsNote:"Hava, xəritə və tədbirləri araşdırmaq üçün il seçin.", contentNote:"Seçilmiş şəhərin təsvirləri tərcümə olunur; xüsusi adlar orijinal yazılışında saxlanılır.", translationLoading:"Şəhər məlumatları tərcümə olunur…", translationFallback:"Tərcümə xidməti əlçatan deyil; şəhər məlumatı türkcə göstərilir.",
     preferenceEyebrow:"SƏYAHƏT TƏRZİNİ SEÇ", preferenceTitle:"Necə səyahət etmək istəyirsən?", preferenceLabel:"Maraqların", preferences:["Təbiət və yaylalar","Dəniz və sahil","Tarix və mədəniyyət","Yerli dadlar","Qış və xizək"], recommend:"Şəhər tövsiyə et", recommendations:"Tövsiyə edilən şəhərlər: ",
-    weatherEyebrow:"CANLI HAVA", weatherTitle:"Şəhər havası", weatherSelect:"Hava üçün il seçin", weatherEmpty:"Cari hava məlumatı üçün il seçin.", weatherLoading:"üçün hava yüklənir", weatherSource:"Mənbə: Open-Meteo · İnternet bağlantısı tələb olunur.", weatherError:"Cari məlumat alınmadı", feelsLike:"Hiss edilən", rain:"Yağıntı", humidity:"Rütubət", wind:"Külək", sunrise:"Gün çıxımı", sunset:"Gün batımı",
+    weatherEyebrow:"CANLI HAVA", weatherTitle:"Şəhər havası", weatherSelect:"Hava üçün il seçin", weatherEmpty:"Cari hava məlumatı üçün il seçin.", weatherLoading:"üçün hava yüklənir", weatherSource:"Mənbə: Open-Meteo · İnternet bağlantısı tələb olunur.", weatherError:"Cari məlumat alınmadı", weatherRateLimit:"Hava xidməti hazırda yüklənib. Bir az sonra yenidən sınayın.", weatherRetry:"Yenidən sına", weatherUpdated:"Yenilənib", weatherMinutes:"dəqiqə əvvəl", weatherStale:"Əvvəlki məlumat göstərilir", weatherHours:"saat əvvəl yenilənib", mapLoading:"Xəritə yüklənir…", feelsLike:"Hiss edilən", rain:"Yağıntı", humidity:"Rütubət", wind:"Külək", sunrise:"Gün çıxımı", sunset:"Gün batımı",
     eventsEyebrow:"TƏDBİRLƏR VƏ QALACAQ YER", eventsTitle:"Planı dəqiqləşdir", eventsCopy:"Festival tarixləri və otel əlaqə məlumatları dəyişə bilər. Yenilənmiş məlumatı rəsmi mənbələrdən və xəritələrdən yoxlayın.", events:"Tədbirləri axtar", hotels:"Qalacaq yer tap",
     mapEyebrow:"TÜRKİYƏ XƏRİTƏSİ", mapTitle:"Xəritədə araşdırmaq üçün il seçin", mapLayer:"Xəritə görünüşü", layers:["Küçə","Ərazi","Peyk"], mapUnavailable:"Xəritə yüklənmədi. İnternet bağlantınızı yoxlayın.", mapNote:"Küçə, relyef və peyk qatları mövcuddur. Rayon və hava/radar məlumatları üçün xəritəni açın.",
     factEyebrow:"BİLİRDİNİZ?", factIntro:"Türkiyənin bir şəhəri haqqında məlumat", factMore:"Başqa il", factTitle:"Bilirdinizmi?",
@@ -646,7 +649,9 @@ function finishFeedbackSubmission(requestId, state) {
   feedbackSubmitButton.disabled = false;
   feedbackTypeSelect.disabled = false;
   feedbackMessageField.disabled = false;
+  document.querySelector("#feedback-submit-label").textContent = uiText[currentLanguage].feedbackSubmit;
   if (state === "sent") feedbackForm.reset();
+  document.querySelector("#feedback-inline-error").hidden = true;
   setFeedbackStatus(state);
 }
 
@@ -660,6 +665,8 @@ function updateFilterChipState() {
 
 const grid = document.querySelector("#destination-grid");
 const searchInput = document.querySelector("#city-search");
+const mobileMenuButton = document.querySelector("#menu-toggle");
+const mobileMenu = document.querySelector("#main-nav");
 const nearbyButton = document.querySelector("#nearby-cities");
 const nearbyStatus = document.querySelector("#nearby-status");
 const emptyState = document.querySelector("#empty-state");
@@ -682,7 +689,6 @@ const detailGallery = [];
 const translationCache = new Map();
 const weatherCache = new Map();
 const weatherRequests = new Map();
-const locationRequests = new Map();
 const weatherQueue = [];
 const queuedWeatherCities = new Set();
 const weatherMapMarkers = new Map();
@@ -693,7 +699,6 @@ let activeRadarLayer = null;
 let activeRadarIndex = -1;
 let radarPlaybackTimer = null;
 const photoCache = new Map();
-const locationCache = new Map();
 let activeGalleryIndex = 0;
 let activeHeroIndex = 0;
 let activeMap = null;
@@ -725,14 +730,14 @@ let tripFocusTarget = null;
 let packingState = {};
 
 try {
-  const stored = JSON.parse(localStorage.getItem("yolarkadasim-saved") || "[]");
+  const stored = JSON.parse(readStorage("yolarkadasim-saved") || "[]");
   if (Array.isArray(stored)) savedCities = new Set(stored.filter((city) => destinations.some((item) => item.city === city)));
 } catch (error) {
   console.warn("Kaydedilen yerler yüklenemedi.", error);
 }
 tripPlan = [...savedCities].map((city) => ({ city, days: 1 }));
 try {
-  const storedPlan = localStorage.getItem("yolarkadasim-trip-plan");
+  const storedPlan = readStorage("yolarkadasim-trip-plan");
   if (storedPlan !== null) {
     const parsedPlan = JSON.parse(storedPlan);
     if (Array.isArray(parsedPlan)) {
@@ -757,7 +762,7 @@ tripPlan = tripPlan.concat([...savedCities]
   .map((city) => ({ city, days: 1 })));
 tripPlan.forEach(({ city }) => savedCities.add(city));
 try {
-  const storedPackingState = JSON.parse(localStorage.getItem("yolarkadasim-packing") || "{}");
+  const storedPackingState = JSON.parse(readStorage("yolarkadasim-packing") || "{}");
   if (storedPackingState && typeof storedPackingState === "object" && !Array.isArray(storedPackingState)) {
     packingState = Object.fromEntries(Object.entries(storedPackingState).filter(([, checked]) => typeof checked === "boolean"));
   }
@@ -766,12 +771,20 @@ try {
 }
 
 function getFilteredDestinations() {
-  const normalizedQuery = query.trim().toLocaleLowerCase("tr-TR").replace(/[.,!?]+/g, " ");
+  const normalizedQuery = query.trim().toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[ıI]/g, "i").replace(/[.,!?]+/g, " ").trim();
   const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
-  const filtered = destinations.filter((item) => {
-    const searchableText = [item.city, item.region, item.fact, item.blurb, ...item.places]
-      .join(" ").toLocaleLowerCase("tr-TR");
-    const matchesQuery = queryTokens.every((token) => searchableText.includes(token));
+  const exactCityMatches = normalizedQuery
+    ? destinations.filter((item) => item.city.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i") === normalizedQuery)
+    : [];
+  const citySearchPool = exactCityMatches.length ? exactCityMatches : destinations;
+  const filtered = citySearchPool.filter((item) => {
+    const searchableCity = item.city.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+    const searchablePlaces = item.places.map((place) => place.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i"));
+    const exactCityMatch = normalizedQuery && searchableCity === normalizedQuery;
+    const placeMatch = normalizedQuery && searchablePlaces.some((place) => place === normalizedQuery || place.includes(` ${normalizedQuery}`) || place.includes(`${normalizedQuery} `));
+    const searchableRegion = item.region.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+    const tokenMatch = queryTokens.every((token) => [searchableCity, searchableRegion, ...searchablePlaces].join(" ").includes(token));
+    const matchesQuery = !normalizedQuery || exactCityMatch || placeMatch || tokenMatch;
     const matchesCategory = selectedCategory === "all" || item.tags.includes(selectedCategory);
     const matchesRegion = selectedRegion === "all" || item.region === selectedRegion;
     const matchesSaved = !savedOnly || savedCities.has(item.city);
@@ -822,7 +835,7 @@ function createCard(item, index) {
       ${item.featured ? `<span class="popular-badge">${uiText[currentLanguage].featured}</span>` : ""}
       <button class="save-button${savedCities.has(item.city) ? " saved" : ""}" type="button" data-save="${item.city}" aria-label="${savedCities.has(item.city) ? uiText[currentLanguage].unsave : uiText[currentLanguage].save}" aria-pressed="${savedCities.has(item.city)}"><span aria-hidden="true">${savedCities.has(item.city) ? "♥" : "♡"}</span></button>
       <span class="card-emoji" aria-hidden="true">${item.emoji}</span>
-      <img class="card-image" src="${item.image}" alt="${item.city} fotoğrafı" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=true">
+      <img class="card-image" src="${item.image}" alt="${item.city} gezi fotoğrafı - ${item.places[0]}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=true">
       <span class="card-image-overlay" aria-hidden="true"></span>
     </div>
     <div class="card-body">
@@ -875,7 +888,7 @@ function render() {
 }
 
 function persistSaved() {
-  localStorage.setItem("yolarkadasim-saved", JSON.stringify([...savedCities]));
+  writeStorage("yolarkadasim-saved", JSON.stringify([...savedCities]));
 }
 
 function toggleSaved(city) {
@@ -933,7 +946,7 @@ function getPlanFromHash() {
 }
 
 function persistTripPlan() {
-  localStorage.setItem("yolarkadasim-trip-plan", JSON.stringify(tripPlan));
+  writeStorage("yolarkadasim-trip-plan", JSON.stringify(tripPlan));
 }
 
 function persistPlanChanges() {
@@ -1227,8 +1240,7 @@ function createPlanShareLink() {
     status.textContent = plannerText[currentLanguage].emptyShare;
     return;
   }
-  const url = new URL(window.location.href);
-  url.hash = `plan=${tripPlan.map(({ city, days }) => `${citySlug(city)}-${days}`).join(",")}`;
+  const url = createSharedRouteUrl(window.location.href, tripPlan);
   const linkField = document.querySelector("#trip-link");
   linkField.value = url.href;
   const status = document.querySelector("#trip-share-status");
@@ -1263,17 +1275,64 @@ function loadPlanFromAddress() {
   return true;
 }
 
-function renderPackingList() {
+function getCityPacking(item) {
+  const coldCities = new Set(["Ağrı","Ardahan","Erzurum","Kars","Erzincan","Bayburt","Gümüşhane","Tunceli","Bitlis","Bingöl","Elazığ","Bolu","Sivas","Çankırı","Kastamonu"]);
+  const coastalCities = new Set(["Antalya","Muğla","İzmir","Aydın","Balıkesir","Çanakkale","Mersin","Hatay","Adana","Bartın","Sinop","Ordu","Giresun","Rize","Artvin","Samsun","Trabzon","Tekirdağ","Kırklareli","İstanbul","Kocaeli","Yalova","Sakarya"]);
+  const hotCities = new Set(["Şanlıurfa","Gaziantep","Adıyaman","Mardin","Batman","Siirt","Diyarbakır","Kilis","Hatay","Adana","Osmaniye"]);
+  const mountainCities = new Set(["Iğdır","Van","Hakkari","Ağrı","Ardahan","Kars","Erzurum","Erzincan","Bolu","Afyonkarahisar","Kayseri","Nevşehir","Nigde","Niğde","Burdur","Isparta","Antalya"]);
+
+  const profile = {
+    "İlkbahar": ["Su geçirmez ince mont", "Katmanlı t-shirt / hırka", "Rahat yürüyüş ayakkabısı"],
+    "Yaz": ["Hafif nefes alan kıyafetler", "Güneş kremi, şapka ve gözlük", "Su matarası"],
+    "Sonbahar": ["Rüzgarlık", "Katmanlı giysiler", "Yağmura karşı ayakkabı"],
+    "Kış": ["Kalın mont ve bere", "Eldiven ve atkı", "Kaymaz tabanlı su geçirmez bot"]
+  };
+  if (coldCities.has(item.city)) profile["Kış"].push("Termal içlik ve sıcak çorap");
+  if (coastalCities.has(item.city)) {
+    profile["Yaz"].push("Mayo / deniz ayakkabısı");
+    profile["Sonbahar"].push("İnce rüzgarlık");
+  }
+  if (hotCities.has(item.city)) {
+    profile["Yaz"] = ["Hafif açık renkli giysiler", "Geniş şapka ve yüksek korumalı güneş kremi", "Yanında 1-2 L su"];
+  }
+  if (mountainCities.has(item.city)) {
+    ["İlkbahar","Yaz","Sonbahar","Kış"].forEach((season) => profile[season].push("Bileği destekleyen yürüyüş ayakkabısı"));
+  }
+  return profile;
+}
+
+function getCityFood(item) {
+  const localDishes = {
+    Adana:["Adana kebabı","Şalgam suyu","Bici bici"], Gaziantep:["Katmer","Baklava","Beyran"], Hatay:["Tepsi kebabı","Humus","Künefe"],
+    Kilis:["Kilis tava","Kilis katmeri","Kilis bademli helvası"], Şanlıurfa:["Çiğ köfte","Urfa kebabı","Sıra gecesi kebabı"],
+    Diyarbakır:["Ciğer kebabı","Kaburga dolması","Meftune"], Antalya:["Piyaz","Yanık dondurma","Hibeş"], Muğla:["Çökertme kebabı","Seferihisar kabak tatlısı","Zeytinyağlılar"],
+    İzmir:["Boyoz","Kumru","Enginar"], Bursa:["İskender","Kemalpaşa tatlısı","Pideli köfte"], İstanbul:["Balık ekmek","Boza","Saray tatlıları"],
+    Erzurum:["Cağ kebabı","Kadayıf dolması","Lavaş"], Trabzon:["Hamsi tava","Kuymak","Akçaabat köftesi"], Van:["Van kahvaltısı","Otlu peynir","Kavut"],
+    Urfa:["Urfa kebabı","Çiğ köfte","Künefe"], Konya:["Etli ekmek","Bamya çorbası","Mevlana şekerlemesi"], Amasya:["Amasya elması","Toyga çorbası","Amasya çöreği"]
+  };
+  const regionDishes = {
+    Marmara:["Mantı","Börek","Müsellim / zeytinyağlı mezeler"], Ege:["Zeytinyağlılar","İrmik helvası","Lokma"],
+    Akdeniz:["Girit usulü mezeler","Taze balık","Deniz börülcesi"], "İç Anadolu":["Tarhana çorbası","Mantı","Güveç"],
+    Karadeniz:["Mısır ekmeği","Karalahana çorbası","Taze balık"], "Doğu Anadolu":["Ayranlı çorba","Kavurma","Çörek"],
+    "Güneydoğu Anadolu":["Şıllık","Kebap","Ayran"]
+  };
+  return localDishes[item.city] || regionDishes[item.region] || ["Yöresel çorba","Mevsimlik sebze mezesi","Şehirdeki yerel tatlı"];
+}
+
+function renderPackingList(item = activeDestination) {
   const container = document.querySelector("#packing-list");
   const fragment = document.createDocumentFragment();
-  uiText[currentLanguage].packingGroups.forEach((group) => {
+  if (!item) return;
+  const profile = getCityPacking(item);
+  container.className = "season-packing-grid";
+  Object.entries(profile).forEach(([season, items]) => {
     const section = document.createElement("section");
     section.className = "packing-group";
     const heading = document.createElement("h4");
-    heading.textContent = group.label;
+    heading.textContent = season;
     section.append(heading);
-    group.items.forEach((item, index) => {
-      const key = `${group.id}-${index}`;
+    items.forEach((textValue, index) => {
+      const key = `${item.city}-${season}-${index}`;
       const label = document.createElement("label");
       label.className = "packing-check";
       const checkbox = document.createElement("input");
@@ -1282,13 +1341,13 @@ function renderPackingList() {
       checkbox.addEventListener("change", () => {
         packingState[key] = checkbox.checked;
         try {
-          localStorage.setItem("yolarkadasim-packing", JSON.stringify(packingState));
+          writeStorage("yolarkadasim-packing", JSON.stringify(packingState));
         } catch (error) {
           console.warn("Hazırlık listesi saklanamadı.", error);
         }
       });
       const text = document.createElement("span");
-      text.textContent = item;
+      text.textContent = textValue;
       label.append(checkbox, text);
       section.append(label);
     });
@@ -1303,6 +1362,7 @@ function openDetails(item, updateAddress = true) {
     if (window.location.hash !== cityHash) window.location.hash = cityHash;
   }
   activeDestination = item;
+  document.querySelector("#breadcrumb-city").textContent = item.city;
   updateCityLinks(item);
   document.querySelector("#dialog-emoji").hidden = false;
   document.querySelector("#dialog-visual").style.backgroundImage = "";
@@ -1337,7 +1397,20 @@ function openDetails(item, updateAddress = true) {
     itemElement.append(link, detail);
     return itemElement;
   }));
-  renderPackingList();
+  renderPackingList(item);
+  const foodList = document.querySelector("#food-list");
+  foodList.className = "food-list";
+  foodList.replaceChildren(...getCityFood(item).map((dish, index) => {
+    const row = document.createElement("div");
+    row.className = "food-item";
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = ["🍽️","🥤","🍯"][index % 3];
+    const text = document.createElement("strong");
+    text.textContent = dish;
+    row.append(icon, text);
+    return row;
+  }));
   document.querySelector("#dialog-emoji").textContent = item.emoji;
   document.querySelector("#dialog-visual").style.setProperty("--card-color", item.color);
   document.querySelector("#city-hotel-link").href = `https://www.google.com/maps/search/${encodeURIComponent(`otel ${item.city} Türkiye`)}`;
@@ -1536,25 +1609,9 @@ function fillCitySelectors() {
 }
 
 async function getCityCoordinates(city) {
-  if (locationCache.has(city)) return locationCache.get(city);
-  if (locationRequests.has(city)) return locationRequests.get(city);
-  const request = (async () => {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=tr&format=json`;
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Konum servisi yanıt vermedi (${response.status}).`);
-    const data = await response.json();
-    const location = (data.results || []).find((result) => result.country_code === "TR");
-    if (!location) throw new Error(`${city} için konum bulunamadı.`);
-    const coords = { latitude: location.latitude, longitude: location.longitude, name: location.name };
-    locationCache.set(city, coords);
-    return coords;
-  })();
-  locationRequests.set(city, request);
-  try {
-    return await request;
-  } finally {
-    locationRequests.delete(city);
-  }
+  const coords = cityCoordinates[city];
+  if (!coords) throw new Error("Şehir konumu bulunamadı.");
+  return { ...coords, name: city };
 }
 
 function weatherDescription(code) {
@@ -1582,27 +1639,24 @@ function weatherIcon(code) {
   return "🌡️";
 }
 
-async function getCurrentWeather(item) {
+let weatherServicePromise;
+
+async function getCurrentWeather(item, { force = false } = {}) {
   const cached = weatherCache.get(item.city);
-  if (cached && Date.now() - cached.fetchedAt < 5 * 60 * 1000) return cached;
-  if (weatherRequests.has(item.city)) return weatherRequests.get(item.city);
+  if (!force && cached && Date.now() - cached.fetchedAt < 60 * 60 * 1000) return cached;
+  if (!force && weatherRequests.has(item.city)) return weatherRequests.get(item.city);
 
   const request = (async () => {
     const coords = await getCityCoordinates(item.city);
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.latitude}&longitude=${coords.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=sunrise,sunset&forecast_days=1&timezone=auto`;
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Hava durumu servisi yanıt vermedi (${response.status}).`);
-    const data = await response.json();
-    const result = { coords, data, fetchedAt: Date.now() };
+    weatherServicePromise ||= import("./weather.js").then(({ createWeatherService }) => createWeatherService());
+    const service = await weatherServicePromise;
+    const result = await service.getWeather(item.city, coords, { force });
     weatherCache.set(item.city, result);
     return result;
   })();
-  weatherRequests.set(item.city, request);
-  try {
-    return await request;
-  } finally {
-    weatherRequests.delete(item.city);
-  }
+  if (!force) weatherRequests.set(item.city, request);
+  try { return await request; }
+  finally { weatherRequests.delete(item.city); }
 }
 
 function updateWeatherCard(item, weather) {
@@ -1625,7 +1679,21 @@ function updateWeatherCard(item, weather) {
 function updateWeatherCardError(item, error) {
   document.querySelectorAll(".card-weather").forEach((element) => {
     if (element.dataset.weatherCity !== item.city) return;
-    element.textContent = uiText[currentLanguage].cardWeatherError;
+    const message = document.createElement("span");
+    message.textContent = uiText[currentLanguage].cardWeatherError;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "weather-card-retry";
+    retry.setAttribute("aria-label", `${item.city}: ${uiText[currentLanguage].weatherRetry}`);
+    retry.textContent = uiText[currentLanguage].weatherRetry;
+    retry.addEventListener("click", (event) => {
+      event.stopPropagation();
+      retry.disabled = true;
+      getCurrentWeather(item, { force: true })
+        .then((weather) => updateWeatherCard(item, weather))
+        .catch((retryError) => updateWeatherCardError(item, retryError));
+    });
+    element.replaceChildren(message, retry);
     element.classList.remove("is-loading");
     element.classList.add("has-error");
     element.setAttribute("aria-label", `${item.city}: ${uiText[currentLanguage].cardWeatherError}`);
@@ -1690,11 +1758,11 @@ function processWeatherQueue() {
   }
 }
 
-async function loadCityWeather(item) {
+async function loadCityWeather(item, { force = false } = {}) {
   const requestId = ++activeWeatherRequest;
   weatherResult.textContent = `${item.city} ${uiText[currentLanguage].weatherLoading}…`;
   try {
-    const weather = await getCurrentWeather(item);
+    const weather = await getCurrentWeather(item, { force });
     if (requestId !== activeWeatherRequest) return;
     const current = weather.data.current;
     const sunrise = weather.data.daily?.sunrise?.[0]?.slice(11, 16) || "—";
@@ -1705,12 +1773,26 @@ async function loadCityWeather(item) {
     const details = document.createElement("span");
     details.textContent = `${uiText[currentLanguage].feelsLike} ${Math.round(current.apparent_temperature)}° · ${uiText[currentLanguage].rain} ${current.precipitation} mm · ${uiText[currentLanguage].humidity} ${current.relative_humidity_2m}% · ${uiText[currentLanguage].wind} ${Math.round(current.wind_speed_10m)} km/h · ${uiText[currentLanguage].sunrise} ${sunrise} / ${uiText[currentLanguage].sunset} ${sunset}`;
     weatherResult.append(summary, details);
+    const updated = document.createElement("small");
+    const ageMinutes = Math.max(0, Math.floor((Date.now() - weather.fetchedAt) / 60000));
+    updated.textContent = weather.stale
+      ? `${uiText[currentLanguage].weatherStale} · ${uiText[currentLanguage].weatherUpdated} ${Math.floor(ageMinutes / 60)} ${uiText[currentLanguage].weatherHours}`
+      : `${uiText[currentLanguage].weatherUpdated} ${Math.max(1, ageMinutes)} ${uiText[currentLanguage].weatherMinutes}`;
+    weatherResult.append(updated);
     updateWeatherCard(item, weather);
     updateWeatherMapMarker(item, weather);
     updateMap(item, weather.coords);
   } catch (error) {
     if (requestId !== activeWeatherRequest) return;
-    weatherResult.textContent = `${uiText[currentLanguage].weatherError}: ${error.message} ${uiText[currentLanguage].checkConnection}`;
+    const message = document.createElement("span");
+    message.textContent = error?.code === "rate-limit"
+      ? uiText[currentLanguage].weatherRateLimit
+      : `${uiText[currentLanguage].weatherError}. ${uiText[currentLanguage].checkConnection}`;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "secondary-button weather-retry";
+    retry.textContent = uiText[currentLanguage].weatherRetry;
+    weatherResult.replaceChildren(message, retry);
     console.warn("Hava durumu yüklenemedi.", error);
   }
 }
@@ -1720,42 +1802,59 @@ function updateCityLinks(item) {
   document.querySelector("#hotels-link").href = `https://www.google.com/maps/search/${encodeURIComponent(`otel ${item.city} Türkiye`)}`;
 }
 
-function initializeMap() {
+let mapLoadingTimer = null;
+
+function showMapMessage(state) {
+  const overlay = document.querySelector("#map-overlay");
+  const message = document.querySelector("#map-overlay-message");
+  const retry = document.querySelector("#map-retry");
+  overlay.hidden = state === "ready";
+  overlay.classList.toggle("is-error", state === "error");
+  retry.hidden = state !== "error";
+  if (state === "loading") message.textContent = uiText[currentLanguage].mapLoading;
+  if (state === "error") message.textContent = uiText[currentLanguage].mapUnavailable;
+}
+
+async function initializeMap() {
+  const googleMap = document.querySelector("#google-map");
+  googleMap.src = "https://maps.google.com/maps?q=T%C3%BCrkiye&z=6&output=embed";
+  document.querySelector("#map-note").textContent = "Harita: Google Haritalar. İl seçtiğinde Google Haritalar ilgili şehrin konumuna odaklanır.";
+  document.querySelector("#map-layer").disabled = true;
+  document.querySelector("#map-layer-label").style.opacity = ".55";
+  return;
   const mapElement = document.querySelector("#turkey-map");
-  if (!window.L) {
-    mapElement.textContent = uiText[currentLanguage].mapUnavailable;
-    return;
+  showMapMessage("loading");
+  window.clearTimeout(mapLoadingTimer);
+  if (activeMap) {
+    activeMap.remove();
+    activeMap = null;
   }
-  activeMap = L.map(mapElement).setView([39.0, 35.2], 5);
-  const street = L.layerGroup();
-  const cartoStreet = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-  });
-  const osmFallback = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  });
-  let streetFallbackActive = false;
-  cartoStreet.on("tileerror", () => {
-    if (streetFallbackActive || !activeMap.hasLayer(street)) return;
-    streetFallbackActive = true;
-    street.clearLayers();
-    street.addLayer(osmFallback);
-  });
-  street.addLayer(cartoStreet);
-  const terrain = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-    maxZoom: 17, attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'
-  });
-  const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 19, attribution: 'Tiles &copy; Esri'
-  });
-  mapLayers = { street, terrain, satellite };
-  street.addTo(activeMap);
-  activeMapMarker = L.marker([39.0, 35.2]).addTo(activeMap).bindPopup(uiText[currentLanguage].country);
-  tripRouteLayer = L.layerGroup().addTo(activeMap);
-  const radarPane = activeMap.createPane("radarPane");
-  radarPane.style.zIndex = "350";
-  radarPane.style.pointerEvents = "none";
-  loadRadarFrames();
+  try {
+    const { createTravelMap, loadLeaflet } = await import("./map.js");
+    await loadLeaflet();
+    const result = createTravelMap(mapElement, {
+      onTilesReady: () => {
+        window.clearTimeout(mapLoadingTimer);
+        showMapMessage("ready");
+      },
+      onTilesError: () => showMapMessage("error")
+    });
+    activeMap = result.map;
+    mapLayers = result.layers;
+    activeMapMarker = result.marker.bindPopup(uiText[currentLanguage].country);
+    tripRouteLayer = result.routeLayer;
+    mapLoadingTimer = window.setTimeout(() => {
+      showMapMessage("error");
+    }, 12000);
+    activeMap.on("load", () => {
+      window.clearTimeout(mapLoadingTimer);
+      showMapMessage("ready");
+    });
+    loadRadarFrames();
+  } catch (error) {
+    console.warn("Harita başlatılamadı.", error);
+    showMapMessage("error");
+  }
 }
 
 function updateRadarFrame(index) {
@@ -1796,6 +1895,8 @@ function setRadarPlayback(playing) {
 
 async function loadRadarFrames() {
   const timeLabel = document.querySelector("#radar-time");
+  const retryButton = document.querySelector("#radar-retry");
+  retryButton.hidden = true;
   timeLabel.textContent = uiText[currentLanguage].radarLoading;
   try {
     const response = await fetch("https://api.rainviewer.com/public/weather-maps.json", { cache: "no-store" });
@@ -1810,18 +1911,26 @@ async function loadRadarFrames() {
       .map((frame) => ({ host: payload.host, path: frame.path, time: frame.time }));
     if (!frames.length) throw new Error("Kullanılabilir radar karesi bulunamadı.");
     radarFrames = frames;
+    retryButton.hidden = true;
     updateRadarFrame(radarFrames.length - 1);
-    setRadarPlayback(true);
+    setRadarPlayback(false);
   } catch (error) {
     timeLabel.textContent = uiText[currentLanguage].radarNoData;
+    retryButton.hidden = false;
+    retryButton.textContent = uiText[currentLanguage].weatherRetry;
     console.warn("Canlı yağış radarı yüklenemedi.", error);
   }
 }
 
 function updateMap(item, coords) {
+  const googleMap = document.querySelector("#google-map");
+  if (googleMap) {
+    googleMap.src = `https://maps.google.com/maps?q=${encodeURIComponent(`${item.city}, Türkiye`) }&z=10&output=embed`;
+  }
+  document.querySelector("#map-title").textContent = `${item.city} · Google Haritalar`;
   if (!activeMap || !coords) return;
   const point = [coords.latitude, coords.longitude];
-  activeMap.setView(point, 9);
+  activeMap.setView(point, 8);
   activeMapMarker.setLatLng(point).setPopupContent(`${item.city}, ${localizedRegion(item.region)}`).openPopup();
   document.querySelector("#map-title").textContent = `${item.city} · ${localizedRegion(item.region)}`;
 }
@@ -1853,7 +1962,7 @@ function applyTheme(theme) {
   document.body.dataset.time = "";
   updateThemeButton(theme === "night");
   try {
-    localStorage.setItem("yolarkadasim-theme", theme);
+    writeStorage("yolarkadasim-theme", theme);
   } catch (error) {
     console.warn("Tema tercihi saklanamadı.", error);
   }
@@ -1909,9 +2018,17 @@ function applyLanguage(language) {
     const element = document.querySelector(selector);
     if (element) element.innerHTML = value;
   };
+  const menuLabels = {
+    tr: ["Menüyü aç", "Menüyü kapat"],
+    en: ["Open menu", "Close menu"],
+    ru: ["Открыть меню", "Закрыть меню"],
+    az: ["Menyunu aç", "Menyunu bağla"]
+  };
 
   document.documentElement.lang = currentLanguage;
-  document.title = `${text.brand} — ${text.nav[0]}`;
+  document.title = currentLanguage === "tr"
+    ? "Yol Arkadaşım - Türkiye'yi Keşfedelim ve Rotalasınığız"
+    : `${text.brand} — ${text.nav[0]}`;
   document.querySelector('meta[name="description"]').content = localizeCount(text.metaDescription);
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = localizeCount(text.metaDescription);
@@ -1927,6 +2044,10 @@ function applyLanguage(language) {
   setText("#developer-label", text.developer);
   setText("#language-label", text.language);
   document.querySelector("#theme-toggle").setAttribute("aria-label", text.theme);
+  mobileMenuButton.setAttribute("aria-label", menuLabels[currentLanguage][Number(mobileMenuButton.getAttribute("aria-expanded") === "true")]);
+  document.querySelector("#install-app").textContent = ({
+    tr: "Uygulamayı yükle", en: "Install app", ru: "Установить приложение", az: "Tətbiqi quraşdır"
+  })[currentLanguage];
   document.querySelector("#city-search").setAttribute("aria-label", text.search);
   setText("#nearby-button-label", nearbyText[currentLanguage].button);
   nearbyButton.setAttribute("aria-label", nearbyText[currentLanguage].button);
@@ -2027,9 +2148,10 @@ function applyLanguage(language) {
   document.querySelector("#radar-play-icon").textContent = radarPlaybackTimer ? "⏸" : "▶";
   document.querySelector("#radar-play").setAttribute("aria-pressed", String(Boolean(radarPlaybackTimer)));
   setText("#radar-note", text.radarNote);
-  document.querySelector("#turkey-map").setAttribute("aria-label", text.mapEyebrow);
-  if (!window.L) setText("#turkey-map", text.mapUnavailable);
-  setText("#map-note", text.mapNote);
+  setText("#radar-retry", text.weatherRetry);
+  const turkeyMapElement = document.querySelector("#turkey-map");
+  if (turkeyMapElement) turkeyMapElement.setAttribute("aria-label", text.mapEyebrow);
+  setText("#map-note", "Harita: Google Haritalar. İl seçtiğinde ilgili şehir Google Haritalar üzerinde açılır.");
   setText("#fact-eyebrow", text.factEyebrow);
   setText("#fact-city", activeFactItem ? `${text.factTitle} ${activeFactItem.city}` : text.factIntro);
 
@@ -2083,7 +2205,7 @@ function applyLanguage(language) {
 document.querySelector("#language-select").addEventListener("change", (event) => {
   applyLanguage(event.target.value);
   try {
-    localStorage.setItem("yolarkadasim-language", currentLanguage);
+    writeStorage("yolarkadasim-language", currentLanguage);
   } catch (error) {
     console.warn("Dil tercihi saklanamadı.", error);
   }
@@ -2164,11 +2286,18 @@ searchInput.addEventListener("input", () => {
 
 document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  document.querySelector("#rotalar").scrollIntoView({ behavior: "smooth" });
+  const matches = getFilteredDestinations();
+  if (matches.length === 1) {
+    openDetails(matches[0]);
+  } else {
+    document.querySelector("#rotalar").scrollIntoView({ behavior: "smooth" });
+  }
 });
 
 feedbackMessageField.addEventListener("input", () => {
   feedbackMessageField.setCustomValidity("");
+  document.querySelector("#feedback-inline-error").hidden = true;
+  feedbackMessageField.removeAttribute("aria-invalid");
   clearFeedbackStatus();
 });
 feedbackTypeSelect.addEventListener("change", clearFeedbackStatus);
@@ -2176,14 +2305,21 @@ feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (feedbackSubmitting) return;
   if (!feedbackMessageField.value.trim()) {
+    const inlineError = document.querySelector("#feedback-inline-error");
+    inlineError.textContent = uiText[currentLanguage].feedbackRequired;
+    inlineError.hidden = false;
+    feedbackMessageField.setAttribute("aria-invalid", "true");
     feedbackMessageField.setCustomValidity(uiText[currentLanguage].feedbackRequired);
     feedbackMessageField.reportValidity();
     return;
   }
   feedbackMessageField.setCustomValidity("");
+  document.querySelector("#feedback-inline-error").hidden = true;
+  feedbackMessageField.removeAttribute("aria-invalid");
   if (!feedbackForm.reportValidity()) return;
 
   feedbackSubmitting = true;
+  document.querySelector("#feedback-submit-label").textContent = uiText[currentLanguage].feedbackSending;
   feedbackSubmitButton.disabled = true;
   feedbackTypeSelect.disabled = true;
   feedbackMessageField.disabled = true;
@@ -2303,8 +2439,103 @@ document.querySelector("#hero-next").addEventListener("click", () => updateHeroI
 document.querySelector("#theme-toggle").addEventListener("click", () => {
   applyTheme(document.body.dataset.theme === "night" ? "day" : "night");
 });
+
+function setMobileMenuOpen(open, returnFocus = false) {
+  mobileMenuButton.setAttribute("aria-expanded", String(open));
+  const menuLabels = {
+    tr: ["Menüyü aç", "Menüyü kapat"],
+    en: ["Open menu", "Close menu"],
+    ru: ["Открыть меню", "Закрыть меню"],
+    az: ["Menyunu aç", "Menyunu bağla"]
+  };
+  mobileMenuButton.setAttribute("aria-label", menuLabels[currentLanguage][Number(open)]);
+  mobileMenu.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
+  if (open) {
+    window.setTimeout(() => {
+      if (mobileMenuButton.getAttribute("aria-expanded") === "true") mobileMenu.querySelector("a")?.focus();
+    }, 0);
+  }
+  else if (returnFocus) mobileMenuButton.focus();
+}
+
+mobileMenuButton.addEventListener("click", () => {
+  setMobileMenuOpen(mobileMenuButton.getAttribute("aria-expanded") !== "true");
+});
+mobileMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMobileMenuOpen(false));
+});
+document.addEventListener("keydown", (event) => {
+  if (mobileMenuButton.getAttribute("aria-expanded") !== "true") return;
+  if (event.key === "Escape") {
+    setMobileMenuOpen(false, true);
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const focusable = [...mobileMenu.querySelectorAll('a[href], button:not([hidden])')];
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+let heroTouchStart = null;
+const heroArt = document.querySelector(".hero-art");
+heroArt.addEventListener("touchstart", (event) => {
+  if (event.touches.length === 1) heroTouchStart = event.touches[0].clientX;
+}, { passive: true });
+heroArt.addEventListener("touchend", (event) => {
+  if (heroTouchStart === null || event.changedTouches.length !== 1) return;
+  const delta = event.changedTouches[0].clientX - heroTouchStart;
+  heroTouchStart = null;
+  if (Math.abs(delta) < 48 || event.target.closest("button")) return;
+  updateHeroImage(activeHeroIndex + (delta < 0 ? 1 : -1));
+}, { passive: true });
+
+const mapRetryButton = document.querySelector("#map-retry");
+if (mapRetryButton) mapRetryButton.addEventListener("click", initializeMap);
+document.querySelector("#radar-retry").addEventListener("click", loadRadarFrames);
+document.querySelector("#weather-result").addEventListener("click", (event) => {
+  if (!event.target.closest(".weather-retry")) return;
+  const item = destinations.find((destination) => destination.city === weatherCitySelect.value);
+  if (item) loadCityWeather(item, { force: true });
+});
+
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  document.querySelector("#install-app").hidden = false;
+});
+document.querySelector("#install-app").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  try {
+    await installPrompt.prompt();
+    installPrompt = null;
+    document.querySelector("#install-app").hidden = true;
+  } catch (error) {
+    console.warn("App installation prompt failed.", error);
+  }
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  document.querySelector("#install-app").hidden = true;
+});
+
+const sharedRoute = !getPlanFromHash() ? readSharedRoute(window.location.href, destinations) : null;
+if (sharedRoute) {
+  tripPlan = sharedRoute;
+  savedCities = new Set(sharedRoute.map(({ city }) => city));
+}
+
 try {
-  const storedTheme = localStorage.getItem("yolarkadasim-theme");
+  const storedTheme = readStorage("yolarkadasim-theme");
   if (storedTheme === "day" || storedTheme === "night") applyTheme(storedTheme);
 } catch (error) {
   console.warn("Tema tercihi yüklenemedi.", error);
@@ -2313,7 +2544,7 @@ try {
 savedCount.textContent = savedCities.size;
 let initialLanguage = "tr";
 try {
-  const storedLanguage = localStorage.getItem("yolarkadasim-language");
+  const storedLanguage = readStorage("yolarkadasim-language");
   if (uiText[storedLanguage]) initialLanguage = storedLanguage;
 } catch (error) {
   console.warn("Dil tercihi yüklenemedi.", error);
@@ -2321,7 +2552,7 @@ try {
 document.querySelector("#language-select").value = initialLanguage;
 applyLanguage(initialLanguage);
 fillCitySelectors();
-weatherCitySelect.value = "İstanbul";
+weatherCitySelect.value = sharedRoute?.[0]?.city || "İstanbul";
 initializeMap();
 renderTripPlanner();
 updateHeroImage(Math.floor(Math.random() * destinations.length));
@@ -2336,10 +2567,14 @@ showNextFact();
 setInterval(showNextFact, 10000);
 render();
 syncDetailsWithAddress();
+if (sharedRoute?.length === 1) {
+  const sharedDestination = destinations.find((item) => item.city === sharedRoute[0].city);
+  if (sharedDestination) openDetails(sharedDestination, false);
+}
 
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
+    navigator.serviceWorker.register(new URL("sw.js", document.baseURI))
       .catch((error) => console.warn("Service worker registration failed.", error));
   });
 }

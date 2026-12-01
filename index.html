@@ -1,46 +1,32 @@
  <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#18221d" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Türkiye'de keşfedilecek rotaları, doğa harikalarını ve tarihî durakları keşfet.">
-  <meta property="og:title" content="Yol Arkadaşım — Türkiye'yi keşfet">
-  <meta property="og:description" content="Türkiye'de keşfedilecek rotaları, doğa harikalarını ve tarihî durakları keşfet.">
+  <meta name="description" content="Türkiye'nin keşfedilebilir şehirleri, rotalar ve travel planlama uygulaması">
+  <meta property="og:title" content="Yol Arkadaşım - Türkiye'yi Keşfedelim ve Rotalasınığız">
+  <meta property="og:description" content="Türkiye'nin keşfedilebilir şehirleri, rotalar ve travel planlama uygulaması">
   <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Kapadokya_air_balloons.jpg/1280px-Kapadokya_air_balloons.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yolarkadasim.com/">
+  <meta property="og:url" content="https://nmuhammed-emin.github.io/yolarkadasim.com/">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://yolarkadasim.com/">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/icon-192.png">
-  <title>Yol Arkadaşım — Türkiye'yi keşfet</title>
+  <link rel="canonical" href="https://nmuhammed-emin.github.io/yolarkadasim.com/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <title>Yol Arkadaşım - Türkiye'yi Keşfedelim ve Rotalasınığız</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://yolarkadasim.com/#website",
-        "url": "https://yolarkadasim.com/",
-        "name": "Yol Arkadaşım",
-        "description": "Türkiye'nin 81 ilinde rotaları, doğa harikalarını ve tarihî durakları keşfet.",
-        "inLanguage": ["tr", "en", "ru", "az"]
-      },
-      {
-        "@type": "TouristDestination",
-        "@id": "https://yolarkadasim.com/#turkiye",
-        "name": "Türkiye",
-        "url": "https://yolarkadasim.com/",
-        "description": "Türkiye'nin şehirlerini, doğal güzelliklerini ve tarihî duraklarını keşfedin.",
-        "touristType": ["Kültür turizmi", "Doğa turizmi", "Şehir gezileri"]
-      }
-    ]
+    "@type": "TravelGuide",
+    "name": "Yol Arkadaşım",
+    "description": "Türkiye keşfetme ve rota planlama rehberi",
+    "url": "https://nmuhammed-emin.github.io/yolarkadasim.com/"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,21 +38,25 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="official-attractions.js" defer></script>
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <a class="skip-link" href="#main">Ana içeriğe atla</a>
   <noscript><p class="noscript-message">Bu site için JavaScript gerekli.</p></noscript>
   <header class="site-header">
     <a class="brand" href="#kesfet" aria-label="Yol Arkadaşım ana sayfa">
       <span class="brand-mark" aria-hidden="true">y.</span>
       <span id="brand-name">Yol Arkadaşım</span>
     </a>
-    <nav class="main-nav" aria-label="Ana menü">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Ana menü">
       <a class="nav-link active" href="#kesfet">Keşfet</a>
       <a class="nav-link" href="#rotalar">Rotalar</a>
       <a class="nav-link" href="#kesif-araclari">Hava & harita</a>
       <a class="nav-link" href="#geri-bildirim">İletişim</a>
+      <button class="install-app" id="install-app" type="button" hidden>Uygulamayı yükle</button>
     </nav>
     <div class="header-tools">
       <label class="sr-only" id="language-label" for="language-select">Dil seçin</label>
@@ -81,13 +71,13 @@
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="main" role="main" tabindex="-1">
     <div class="notice-bar" role="note"><strong id="notice-title"><span aria-hidden="true">ℹ</span> Bilgi</strong><span id="notice-copy">Daha güvenli paylaşım için formda yalnızca iletişim için gerekli bilgileri girin.</span></div>
     <section class="hero" id="kesfet">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-content">
         <p class="eyebrow hero-kicker"><span class="eyebrow-dot" aria-hidden="true"></span><span id="hero-kicker">Şehirler, binlerce hikâye</span></p>
-        <h1 id="hero-title">Yolun nereye<br>çıkarsa, <span>güzeldir.</span></h1>
+        <h1 id="hero-title">Yol Arkadaşım - Türkiye'yi Keşfet</h1>
         <p class="hero-copy" id="hero-copy">Türkiye'nin saklı kalmış köşelerini, unutulmaz manzaralarını ve kendine özgü hikâyelerini keşfet.</p>
         <form class="search-box" id="search-form" role="search">
           <span class="search-icon" aria-hidden="true">⌕</span>
@@ -110,12 +100,13 @@
       <a class="scroll-cue" href="#rotalar"><span></span> <span id="scroll-label">Aşağı kaydır</span></a>
     </section>
 
-    <section class="explore-section" id="rotalar">
+    <section class="explore-section" id="rotalar" role="region" aria-labelledby="routes-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow section-eyebrow" id="routes-eyebrow">KENDİ ROTANI BUL</p>
           <h2 id="routes-title">Türkiye seni <span>çağırıyor.</span></h2>
         </div>
+        <p class="route-seo-copy">Türkiye rota planlama fikirleri, Kapadokya gezisi önerileri ve şehirleri karşılaştırma araçlarıyla kendi yolculuğunu oluştur.</p>
         <p class="section-note" id="routes-note">İster hafta sonu kaçamağı, ister uzun bir yolculuk...<br>Bir sonraki güzel anın burada olabilir.</p>
       </div>
 
@@ -163,7 +154,7 @@
       <p id="fact-text">Her ilin kendine özgü bir hikâyesi var.</p>
     </section>
 
-    <section class="travel-tools" id="kesif-araclari">
+    <section class="travel-tools" id="kesif-araclari" role="region" aria-labelledby="tools-title">
       <div class="section-heading">
         <div><p class="eyebrow section-eyebrow" id="tools-eyebrow">YOLCULUĞUNU PLANLA</p><h2 id="tools-title">Sana göre <span>keşif.</span></h2></div>
         <p class="section-note" id="tools-note">İl seç; hava durumuna, haritaya ve etkinlik aramalarına göz at.</p>
@@ -223,7 +214,7 @@
           <p class="eyebrow" id="weather-eyebrow">CANLI HAVA DURUMU</p><h3 id="weather-title">Şehir hava durumu</h3>
           <label class="sr-only" for="weather-city">Hava durumu için il seçin</label>
           <select id="weather-city"><option value="" selected disabled>Yükleniyor…</option></select>
-          <div class="weather-result" id="weather-result" aria-live="polite">Bir il seçerek güncel hava durumunu yükle.</div>
+          <div class="weather-result" id="weather-result" role="status" aria-live="polite">Bir il seçerek güncel hava durumunu yükle.</div>
           <small id="weather-source">Veri: Open-Meteo · İnternet bağlantısı gerekir.</small>
         </article>
         <article class="tool-card event-card">
@@ -242,10 +233,12 @@
           <label class="radar-toggle" for="rain-radar-toggle"><input id="rain-radar-toggle" type="checkbox" checked> <span id="radar-label">Canlı yağış radarı</span></label>
           <button type="button" class="secondary-button" id="radar-play" aria-pressed="false"><span id="radar-play-icon" aria-hidden="true">⏸</span> <span id="radar-play-label">Durdur</span></button>
           <input id="radar-timeline" type="range" min="0" max="0" value="0" step="1" aria-label="Radar zaman çizelgesi">
-          <output id="radar-time">Radar bekleniyor…</output>
+          <div class="radar-time-wrap"><output id="radar-time">Radar bekleniyor…</output><button type="button" class="radar-retry" id="radar-retry" hidden>Yeniden dene</button></div>
         </div>
         <p class="radar-note" id="radar-note">Kaynak: RainViewer · Radar yaklaşık 10 dakikada bir güncellenir.</p>
-        <div id="turkey-map" role="region" aria-label="İnteraktif Türkiye haritası"></div>
+        <div class="map-frame">
+          <iframe id="google-map" title="Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Türkiye&z=6&output=embed"></iframe>
+        </div>
         <p class="map-note" id="map-note">Harita OpenStreetMap, arazi ve uydu katmanlarıyla sunulur. Yerel ilçe ve hava/radar detayları için harita bağlantısını açın.</p>
       </article>
     </section>
@@ -260,7 +253,7 @@
       <div class="banner-scribble" aria-hidden="true">↗</div>
     </section>
 
-    <section class="feedback-section" id="geri-bildirim">
+    <section class="feedback-section" id="geri-bildirim" role="region" aria-labelledby="feedback-title">
       <div><p class="eyebrow" id="feedback-eyebrow">BİZE YAZIN</p><h2 id="feedback-title">Bir önerin ya da şikâyetin mi var?</h2><p id="feedback-copy">Öneri, şikâyet veya isteğini bu sayfadan doğrudan ilet.</p></div>
       <form class="feedback-form" id="feedback-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdD-fNVnt3xi-S9rL79-A--O5SjMxA1uyWHZG61PNJtlgZ7hw/formResponse" method="post" accept-charset="UTF-8">
         <p id="feedback-form-intro">Mesajın doğrudan iletilir; kişisel veya özel bilgilerini ekleme.</p>
@@ -269,7 +262,8 @@
           <option value="suggestion">Öneri</option><option value="complaint">Şikâyet</option><option value="request">İstek</option>
         </select>
         <label id="feedback-message-label" for="feedback-message">Mesajınız</label>
-        <textarea id="feedback-message" rows="5" maxlength="3000" placeholder="Öneri, şikâyet veya isteğini yaz..." required></textarea>
+        <textarea id="feedback-message" rows="5" maxlength="3000" placeholder="Öneri, şikâyet veya isteğini yaz..." aria-describedby="feedback-inline-error" required></textarea>
+        <p class="feedback-inline-error" id="feedback-inline-error" role="alert" hidden></p>
         <input id="feedback-response" type="hidden" name="entry.1512052782">
         <button class="action-button" type="submit"><span id="feedback-submit-label">Mesajı gönder</span></button>
         <small id="feedback-email-note">Mesaj Google Forms üzerinden iletilir; bu sayfadan ayrılmazsın.</small>
@@ -290,6 +284,11 @@
     <button class="dialog-close" type="button" aria-label="Pencereyi kapat"><span aria-hidden="true">×</span></button>
     <div class="dialog-visual" id="dialog-visual"><span id="dialog-emoji" aria-hidden="true"></span><button type="button" class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="Önceki fotoğraf"><span aria-hidden="true">‹</span></button><button type="button" class="gallery-arrow gallery-next" id="gallery-next" aria-label="Sonraki fotoğraf"><span aria-hidden="true">›</span></button><span class="gallery-credit" id="gallery-credit"></span></div>
     <div class="dialog-content">
+      <nav class="breadcrumbs" aria-label="Gezinme yolu">
+        <a id="breadcrumb-home" href="#kesfet">Ana sayfa</a><span aria-hidden="true">/</span>
+        <a id="breadcrumb-discover" href="#rotalar">Keşfet</a><span aria-hidden="true">/</span>
+        <span id="breadcrumb-city"></span>
+      </nav>
       <p class="eyebrow" id="dialog-region"></p>
       <p class="dialog-location" id="dialog-location"></p>
       <h2 id="dialog-title"></h2>
@@ -310,6 +309,10 @@
       <section class="city-fact packing-card">
         <h3 id="packing-title">Yanına al</h3>
         <div id="packing-list"></div>
+      </section>
+      <section class="city-fact food-card">
+        <h3 id="food-title">Yeme - İçme önerileri</h3>
+        <div id="food-list"></div>
       </section>
       <div class="stay-links"><a id="city-hotel-link" href="https://www.google.com/maps/search/otel+%C4%B0stanbul+T%C3%BCrkiye" target="_blank" rel="noopener noreferrer"><span id="city-hotel-label">Bu ilde otel ara</span> <span aria-hidden="true">↗</span></a><a id="city-event-link" href="https://www.google.com/search?q=%C4%B0stanbul+festival+etkinlik+resmi" target="_blank" rel="noopener noreferrer"><span id="city-event-label">Etkinlikleri ara</span> <span aria-hidden="true">↗</span></a></div>
       <h3 id="dialog-spots-title">Buradayken gör</h3>
