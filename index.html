@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="official-attractions.js" defer></script>
+  <script src="city-foods.js" defer></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -62,6 +63,7 @@
       <label class="sr-only" id="language-label" for="language-select">Dil seçin</label>
       <select id="language-select" class="header-select">
         <option value="tr">TR</option><option value="en">EN</option><option value="ru">RU</option><option value="az">AZ</option>
+        <option value="ar">AR</option><option value="ja">JA</option><option value="zh-CN">中文</option><option value="de">DE</option><option value="fr">FR</option>
       </select>
       <div class="clock-widget"><span id="clock-label">TÜRKİYE SAATİ</span><strong id="turkey-clock" aria-live="off">--:--:--</strong></div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Temayı değiştir" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☼</span></button>
@@ -313,10 +315,14 @@
       <section class="city-fact food-card">
         <h3 id="food-title">Yeme - İçme önerileri</h3>
         <div id="food-list"></div>
+        <p class="food-source" id="food-source"><span id="food-source-prefix">Yöresel lezzetler için</span> <a id="food-source-link" href="https://www.kulturportali.gov.tr/turkiye/genel/neyenir" target="_blank" rel="noopener noreferrer">Kültür Portalı kaynağını inceleyin</a>.</p>
       </section>
       <div class="stay-links"><a id="city-hotel-link" href="https://www.google.com/maps/search/otel+%C4%B0stanbul+T%C3%BCrkiye" target="_blank" rel="noopener noreferrer"><span id="city-hotel-label">Bu ilde otel ara</span> <span aria-hidden="true">↗</span></a><a id="city-event-link" href="https://www.google.com/search?q=%C4%B0stanbul+festival+etkinlik+resmi" target="_blank" rel="noopener noreferrer"><span id="city-event-label">Etkinlikleri ara</span> <span aria-hidden="true">↗</span></a></div>
       <h3 id="dialog-spots-title">Buradayken gör</h3>
       <p class="route-note" id="dialog-route-note">Bir durak için yol tarifini aç; Google Haritalar'da başlangıç noktanı ve ulaşım şeklini seçebilirsin.</p>
+      <label class="sr-only" id="spot-search-label" for="spot-search">Gezilecek yer ara</label>
+      <input class="spot-search" id="spot-search" type="search" autocomplete="off" placeholder="Bu ilde gezilecek yer ara…">
+      <p class="spot-search-empty" id="spot-search-empty" hidden>Eşleşen durak bulunamadı.</p>
       <ul class="spot-list" id="spot-list"></ul>
       <button class="dialog-save" id="dialog-save" type="button"></button>
     </div>

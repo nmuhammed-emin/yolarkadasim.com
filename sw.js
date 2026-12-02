@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "yolarkadasim-";
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v2`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v7`;
 const PAGE_CACHE = `${CACHE_PREFIX}pages-v2`;
 const MAX_PAGE_ENTRIES = 30;
 const APP_SHELL = [
@@ -12,6 +12,7 @@ const APP_SHELL = [
   "weather.js",
   "map.js",
   "official-attractions.js",
+  "city-foods.js",
   "manifest.webmanifest",
   "offline.html",
   "assets/favicon.svg",
@@ -88,15 +89,18 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request).then(async (response) => {
-      if (response.ok && response.type === "basic") {
-        try {
-          await saveVisitedResource(request, response.clone());
-        } catch (error) {
-          console.warn("Same-origin resource could not be cached.", error);
+    caches.open(SHELL_CACHE)
+      .then((shellCache) => shellCache.match(request))
+      .then((shellCached) => shellCached || caches.match(request))
+      .then((cached) => cached || fetch(request).then(async (response) => {
+        if (response.ok && response.type === "basic") {
+          try {
+            await saveVisitedResource(request, response.clone());
+          } catch (error) {
+            console.warn("Same-origin resource could not be cached.", error);
+          }
         }
-      }
-      return response;
-    }))
+        return response;
+      }))
   );
 });

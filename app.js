@@ -261,6 +261,10 @@ destinations.forEach((item) => {
   if (!landmarks) throw new Error(`Gezilecek yer bilgisi eksik: ${item.city}`);
   const officialPlaces = officialAttractions[item.city];
   if (!Array.isArray(officialPlaces)) throw new Error(`Resmî gezilecek yer listesi eksik: ${item.city}`);
+  const foodSuggestions = window.cityFoodSuggestions?.[item.city];
+  if (!Array.isArray(foodSuggestions) || foodSuggestions.length < 3 || foodSuggestions.some((dish) => typeof dish !== "string" || !dish.trim())) {
+    throw new Error(`Yöresel yeme-içme önerileri eksik: ${item.city}`);
+  }
   const seenPlaces = new Set();
   item.places = [...item.places, ...enrichment.places, ...landmarks, ...officialPlaces].filter((place) => {
     if (typeof place !== "string" || !place.trim()) throw new Error(`Geçersiz gezilecek yer kaydı: ${item.city}`);
@@ -273,7 +277,7 @@ destinations.forEach((item) => {
     if (seenPlaces.has(key)) return false;
     seenPlaces.add(key);
     return true;
-  });
+  }).sort((first, second) => first.localeCompare(second, "tr"));
   item.season = item.region;
 });
 
@@ -378,7 +382,7 @@ const uiText = {
     factEyebrow:"BİLİYOR MUYDUNUZ?", factIntro:"Türkiye'den bir şehir bilgisi", factMore:"Başka bir il", factTitle:"Biliyor muydunuz?",
     quoteEyebrow:"BİRAZ MERAK, BOLCA YOL", quoteTitle:"En güzel hikâyeler,<br><span>yola çıkınca başlar.</span>", quoteLink:"Yeni bir yer bul", footerTagline:"Güzel yollar, güzel hikâyeler.",
     footerSources:'Kaynaklar ve lisanslar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">T.C. Kültür ve Turizm Bakanlığı Kültür Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> ve <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts ve fotoğraf/harita sağlayıcılarına istek yapılır. Geri bildirim türü ve mesajı Google Forms'a iletilir; Google verileri kendi politikasına göre işler. Hassas bilgi paylaşmayın.",
+    privacyNote:"Gizlilik/KVKK: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts ve fotoğraf/harita sağlayıcılarına istek yapılır. Yeni dil seçildiğinde arayüz ve şehir tanıtım metinleri Google Çeviri'ye gönderilerek çevrilir; arama metniniz gönderilmez. Geri bildirim türü ve mesajı Google Forms'a iletilir; Google verileri kendi politikasına göre işler. Hassas bilgi paylaşmayın.",
     surprise:"Beni şaşırt", seasonTitle:"Ne zaman gidilmeli?", seasonMonths:"Öne çıkan aylar:", climateLabel:"İklim notu:", seasonDisclaimer:"Bölge geneli için yaklaşık öneri:",
     seasonRegions:{
       "Marmara":"Bölge geneli için ilkbahar ve sonbahar daha ılıman olabilir; hava kısa sürede değişebilir.",
@@ -398,6 +402,7 @@ const uiText = {
     ],
     feedbackEyebrow:"BİZE YAZIN", feedbackTitle:"Bir önerin ya da şikâyetin mi var?", feedbackCopy:"Öneri, şikâyet veya isteğini bu sayfadan doğrudan ilet.", feedbackFormIntro:"Mesajın doğrudan iletilir; kişisel veya özel bilgilerini ekleme.", feedbackType:"Mesaj türü", feedbackTypes:["Öneri","Şikâyet","İstek"], feedbackMessage:"Mesajın", feedbackPlaceholder:"Öneri, şikâyet veya isteğini yaz...", feedbackSubmit:"Mesajı gönder", feedbackEmail:"Mesaj Google Forms üzerinden iletilir; bu sayfadan ayrılmazsın.", feedbackSending:"Mesajın gönderiliyor…", feedbackSent:"Mesajın iletildi. Teşekkür ederiz.", feedbackError:"Mesaj gönderilemedi. Bağlantını kontrol edip yeniden dene.", feedbackRequired:"Lütfen mesajını yaz.",
     dialogFact:"Şehrin özelliği", dialogSpots:"Buradayken gör", routeNote:"Bir durak için yol tarifini aç; Google Haritalar'da başlangıç noktanı ve ulaşım şeklini seçebilirsin.", cityHotel:"Bu ilde otel ara", cityEvents:"Etkinlikleri ara", close:"Pencereyi kapat", previous:"Önceki fotoğraf", next:"Sonraki fotoğraf",
+    foodSourcePrefix:"Yöresel lezzetler için", foodSource:"Kültür Portalı kaynağını inceleyin", spotSearch:"Bu ilde gezilecek yer ara…", spotSearchLabel:"Gezilecek yer ara", spotSearchEmpty:"Eşleşen durak bulunamadı.",
     weatherCodes:["Açık","Az bulutlu","Kapalı","Sisli","Çisenti","Yağmurlu","Karlı","Gök gürültülü","Değişken"], cardWeatherError:"Hava bilgisi alınamadı", radarLabel:"Canlı yağış radarı", radarPlay:"▶ Oynat", radarPause:"⏸ Durdur", radarLoading:"Radar verisi yükleniyor…", radarNoData:"Radar verisi şu anda alınamıyor.", radarNote:"Kaynak: RainViewer · Radar yaklaşık 10 dakikada bir güncellenir."
   },
   en: {
@@ -414,7 +419,7 @@ const uiText = {
     factEyebrow:"DID YOU KNOW?", factIntro:"A fact about a city in Türkiye", factMore:"Another city", factTitle:"Did you know?",
     quoteEyebrow:"A LITTLE CURIOSITY, A LOT OF ROAD", quoteTitle:"The best stories<br><span>begin when you set out.</span>", quoteLink:"Find a new place", footerTagline:"Beautiful roads, beautiful stories.",
     footerSources:'Sources and licenses: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Ministry of Culture and Tourism Culture Portal</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> and <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Privacy: Requests go to Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, and photo/map providers. Feedback type and message are sent to Google Forms and handled under Google's privacy policy. Do not include sensitive information.",
+    privacyNote:"Privacy: Requests go to Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, and photo/map providers. When a new language is selected, interface and city-description text is sent to Google Translate; your searches are not. Feedback type and message are sent to Google Forms and handled under Google's privacy policy. Do not include sensitive information.",
     surprise:"Surprise me", seasonTitle:"When to visit?", seasonMonths:"Recommended months:", climateLabel:"Climate note:", seasonDisclaimer:"General regional guidance:",
     seasonRegions:{
       "Marmara":"Spring and autumn are generally milder across the region; weather can change quickly.",
@@ -434,6 +439,7 @@ const uiText = {
     ],
     feedbackEyebrow:"CONTACT US", feedbackTitle:"Have a suggestion or complaint?", feedbackCopy:"Send a suggestion, complaint or request directly from this page.", feedbackFormIntro:"Your message is sent directly. Do not include private or sensitive information.", feedbackType:"Message type", feedbackTypes:["Suggestion","Complaint","Request"], feedbackMessage:"Your message", feedbackPlaceholder:"Write your suggestion, complaint or request...", feedbackSubmit:"Send message", feedbackEmail:"Your message is sent through Google Forms; you will stay on this page.", feedbackSending:"Sending your message…", feedbackSent:"Your message was sent. Thank you.", feedbackError:"Your message could not be sent. Check your connection and try again.", feedbackRequired:"Please write a message.",
     dialogFact:"About this city", dialogSpots:"Places to see", routeNote:"Open directions for a stop, then choose your starting point and travel method in Google Maps.", cityHotel:"Search hotels in this province", cityEvents:"Search events", close:"Close dialog", previous:"Previous photo", next:"Next photo",
+    foodSourcePrefix:"For local specialties,", foodSource:"view the Culture Portal source", spotSearch:"Search this province's places…", spotSearchLabel:"Search places to visit", spotSearchEmpty:"No matching places found.",
     weatherCodes:["Clear","Partly cloudy","Overcast","Foggy","Drizzle","Rainy","Snowy","Thunderstorm","Variable"], cardWeatherError:"Weather unavailable", radarLabel:"Live rain radar", radarPlay:"▶ Play", radarPause:"⏸ Pause", radarLoading:"Loading radar data…", radarNoData:"Radar data is currently unavailable.", radarNote:"Source: RainViewer · Radar updates about every 10 minutes."
   },
   ru: {
@@ -450,7 +456,7 @@ const uiText = {
     factEyebrow:"ЗНАЛИ ЛИ ВЫ?", factIntro:"Факт о городе Турции", factMore:"Другой город", factTitle:"Знали ли вы?",
     quoteEyebrow:"НЕМНОГО ЛЮБОПЫТСТВА, МНОГО ДОРОГ", quoteTitle:"Лучшие истории<br><span>начинаются в пути.</span>", quoteLink:"Найти новое место", footerTagline:"Красивые дороги, красивые истории.",
     footerSources:'Источники и лицензии: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Культурный портал Министерства культуры и туризма Турции</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> и <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Конфиденциальность: запросы отправляются Open-Meteo, RainViewer, OpenStreetMap, Google Fonts и поставщикам карт/фотографий. Тип и текст отзыва передаются Google Forms и обрабатываются по политике Google. Не указывайте конфиденциальные данные.",
+    privacyNote:"Конфиденциальность: запросы отправляются Open-Meteo, RainViewer, OpenStreetMap, Google Fonts и поставщикам карт/фотографий. При выборе нового языка текст интерфейса и описание города передаются Google Translate; поисковые запросы не передаются. Тип и текст отзыва передаются Google Forms и обрабатываются по политике Google. Не указывайте конфиденциальные данные.",
     surprise:"Удивите меня", seasonTitle:"Когда лучше ехать?", seasonMonths:"Подходящие месяцы:", climateLabel:"Примечание о климате:", seasonDisclaimer:"Общая рекомендация для региона:",
     seasonRegions:{
       "Marmara":"В целом весной и осенью в регионе мягче; погода может быстро меняться.",
@@ -470,6 +476,7 @@ const uiText = {
     ],
     feedbackEyebrow:"НАПИШИТЕ НАМ", feedbackTitle:"Есть предложение или жалоба?", feedbackCopy:"Отправьте предложение, жалобу или запрос прямо с этой страницы.", feedbackFormIntro:"Сообщение отправляется напрямую. Не указывайте личные или конфиденциальные данные.", feedbackType:"Тип сообщения", feedbackTypes:["Предложение","Жалоба","Запрос"], feedbackMessage:"Ваше сообщение", feedbackPlaceholder:"Напишите предложение, жалобу или запрос...", feedbackSubmit:"Отправить сообщение", feedbackEmail:"Сообщение отправляется через Google Forms; страница не закрывается.", feedbackSending:"Отправка сообщения…", feedbackSent:"Сообщение отправлено. Спасибо.", feedbackError:"Не удалось отправить сообщение. Проверьте подключение и повторите попытку.", feedbackRequired:"Напишите сообщение.",
     dialogFact:"Об этом городе", dialogSpots:"Что посмотреть", routeNote:"Откройте маршрут до места и выберите начальную точку и способ передвижения в Google Картах.", cityHotel:"Найти отели в этой провинции", cityEvents:"Найти события", close:"Закрыть окно", previous:"Предыдущее фото", next:"Следующее фото",
+    foodSourcePrefix:"Местные блюда:", foodSource:"источник на портале культуры", spotSearch:"Поиск достопримечательностей…", spotSearchLabel:"Поиск мест для посещения", spotSearchEmpty:"Подходящих мест не найдено.",
     weatherCodes:["Ясно","Малооблачно","Пасмурно","Туман","Морось","Дождь","Снег","Гроза","Переменная погода"], cardWeatherError:"Погода недоступна", radarLabel:"Живой радар осадков", radarPlay:"▶ Воспроизвести", radarPause:"⏸ Пауза", radarLoading:"Загрузка данных радара…", radarNoData:"Данные радара сейчас недоступны.", radarNote:"Источник: RainViewer · Радар обновляется примерно каждые 10 минут."
   },
   az: {
@@ -486,7 +493,7 @@ const uiText = {
     factEyebrow:"BİLİRDİNİZ?", factIntro:"Türkiyənin bir şəhəri haqqında məlumat", factMore:"Başqa il", factTitle:"Bilirdinizmi?",
     quoteEyebrow:"BİRAZ MARAQ, ÇOX YOL", quoteTitle:"Ən gözəl hekayələr<br><span>yola çıxanda başlayır.</span>", quoteLink:"Yeni yer tap", footerTagline:"Gözəl yollar, gözəl hekayələr.",
     footerSources:'Mənbələr və lisenziyalar: <a href="https://www.kulturportali.gov.tr/turkiye/genel/gezilecekyer">Türkiyə Mədəniyyət və Turizm Nazirliyinin Mədəniyyət Portalı</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://leafletjs.com/">Leaflet</a>, <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rainviewer.com/">RainViewer</a> və <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.',
-    privacyNote:"Məxfilik: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, xəritə və foto provayderlərinə sorğular göndərilir. Rəy növü və mətni Google Forms-a ötürülür və Google-un siyasətinə əsasən emal edilir. Həssas məlumat yazmayın.",
+    privacyNote:"Məxfilik: Open-Meteo, RainViewer, OpenStreetMap, Google Fonts, xəritə və foto provayderlərinə sorğular göndərilir. Yeni dil seçildikdə interfeys və şəhər təsvirləri Google Translate-ə ötürülür; axtarış mətniniz ötürülmür. Rəy növü və mətni Google Forms-a ötürülür və Google-un siyasətinə əsasən emal edilir. Həssas məlumat yazmayın.",
     surprise:"Məni təəccübləndir", seasonTitle:"Nə vaxt getmək yaxşıdır?", seasonMonths:"Uyğun aylar:", climateLabel:"İqlim qeydi:", seasonDisclaimer:"Bölgə üçün ümumi tövsiyə:",
     seasonRegions:{
       "Marmara":"Ümumilikdə yaz və payız bölgədə daha mülayim keçir; hava tez dəyişə bilər.",
@@ -506,8 +513,36 @@ const uiText = {
     ],
     feedbackEyebrow:"BİZƏ YAZIN", feedbackTitle:"Təklif və ya şikayətiniz var?", feedbackCopy:"Təklif, şikayət və ya istəyinizi birbaşa bu səhifədən göndərin.", feedbackFormIntro:"Mesajınız birbaşa göndərilir. Şəxsi və ya həssas məlumat yazmayın.", feedbackType:"Mesaj növü", feedbackTypes:["Təklif","Şikayət","İstək"], feedbackMessage:"Mesajınız", feedbackPlaceholder:"Təklif, şikayət və ya istəyinizi yazın...", feedbackSubmit:"Mesajı göndər", feedbackEmail:"Mesaj Google Forms vasitəsilə göndərilir; bu səhifədə qalacaqsınız.", feedbackSending:"Mesaj göndərilir…", feedbackSent:"Mesajınız göndərildi. Təşəkkür edirik.", feedbackError:"Mesaj göndərilmədi. Bağlantını yoxlayıb yenidən cəhd edin.", feedbackRequired:"Zəhmət olmasa mesaj yazın.",
     dialogFact:"Şəhər haqqında", dialogSpots:"Görməli yerlər", routeNote:"Məkan üçün marşrutu açın, Google Xəritədə başlanğıc nöqtəsi və nəqliyyat növünü seçin.", cityHotel:"Bu il üçün otel axtar", cityEvents:"Tədbirləri axtar", close:"Pəncərəni bağla", previous:"Əvvəlki şəkil", next:"Növbəti şəkil",
+    foodSourcePrefix:"Yerli təamlar üçün", foodSource:"Mədəniyyət Portalı mənbəsinə baxın", spotSearch:"Bu il üzrə görməli yerləri axtar…", spotSearchLabel:"Görməli yerləri axtar", spotSearchEmpty:"Uyğun məkan tapılmadı.",
     weatherCodes:["Açıq","Az buludlu","Buludlu","Dumanlı","Çiskin","Yağışlı","Qarlı","Şimşəkli","Dəyişkən"], cardWeatherError:"Hava məlumatı yoxdur", radarLabel:"Canlı yağıntı radarı", radarPlay:"▶ Oynat", radarPause:"⏸ Dayandır", radarLoading:"Radar məlumatları yüklənir…", radarNoData:"Radar məlumatı hazırda əlçatan deyil.", radarNote:"Mənbə: RainViewer · Radar təxminən 10 dəqiqədən bir yenilənir."
   }
+};
+const languageProfiles = {
+  tr: { target: "tr", locale: "tr-TR", og: "tr_TR" },
+  en: { target: "en", locale: "en-GB", og: "en_GB" },
+  ru: { target: "ru", locale: "ru-RU", og: "ru_RU" },
+  az: { target: "az", locale: "az-AZ", og: "az_AZ" },
+  ar: { target: "ar", locale: "ar", og: "ar" },
+  ja: { target: "ja", locale: "ja-JP", og: "ja_JP" },
+  "zh-CN": { target: "zh-CN", locale: "zh-CN", og: "zh_CN" },
+  de: { target: "de", locale: "de-DE", og: "de_DE" },
+  fr: { target: "fr", locale: "fr-FR", og: "fr_FR" }
+};
+const regionLabels = {
+  tr: ["Tüm bölgeler","Marmara","Ege","Akdeniz","İç Anadolu","Karadeniz","Doğu Anadolu","Güneydoğu Anadolu"],
+  en: ["All regions","Marmara","Aegean","Mediterranean","Central Anatolia","Black Sea","Eastern Anatolia","Southeastern Anatolia"],
+  ru: ["Все регионы","Мраморный","Эгейский","Средиземноморский","Центральная Анатолия","Черноморский","Восточная Анатолия","Юго-Восточная Анатолия"],
+  az: ["Bütün bölgələr","Mərmərə","Egey","Aralıq dənizi","Mərkəzi Anadolu","Qara dəniz","Şərqi Anadolu","Cənub-Şərqi Anadolu"]
+};
+const menuLabels = {
+  tr: ["Menüyü aç", "Menüyü kapat"],
+  en: ["Open menu", "Close menu"],
+  ru: ["Открыть меню", "Закрыть меню"],
+  az: ["Menyunu aç", "Menyunu bağla"]
+};
+const installAppLabels = {
+  tr: "Uygulamayı yükle", en: "Install app", ru: "Установить приложение", az: "Tətbiqi quraşdır",
+  ar: "تثبيت التطبيق", ja: "アプリをインストール", "zh-CN": "安装应用", de: "App installieren", fr: "Installer l’application"
 };
 const translatedRegions = {
   en: { Ege: "Aegean", Akdeniz: "Mediterranean", "İç Anadolu": "Central Anatolia", Karadeniz: "Black Sea", "Doğu Anadolu": "Eastern Anatolia", "Güneydoğu Anadolu": "Southeastern Anatolia" },
@@ -687,6 +722,7 @@ const feedbackStatus = document.querySelector("#feedback-status");
 const feedbackSubmitButton = feedbackForm.querySelector('button[type="submit"]');
 const detailGallery = [];
 const translationCache = new Map();
+const languageDictionaryRequests = new Map();
 const weatherCache = new Map();
 const weatherRequests = new Map();
 const weatherQueue = [];
@@ -710,6 +746,7 @@ let tripDistanceRequestId = 0;
 let activeWeatherRequest = 0;
 let activeTextTranslationRequest = 0;
 let activeFactTranslationRequest = 0;
+let activeLanguageRequest = 0;
 let userTheme = null;
 let activeFactItem = null;
 let feedbackSubmitting = false;
@@ -770,16 +807,34 @@ try {
   console.warn("Hazırlık listesi yüklenemedi.", error);
 }
 
+function normalizeSearchText(value) {
+  return value.trim().toLocaleLowerCase("tr-TR").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[ıI]/g, "i").replace(/[.,!?]+/g, " ").trim();
+}
+
+function findMatchingPlace(item, value = query) {
+  const normalizedQuery = normalizeSearchText(value);
+  const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  if (!queryTokens.length) return null;
+  const normalizedCity = normalizeSearchText(item.city);
+  return item.places.find((place) => {
+    const normalizedPlace = normalizeSearchText(place);
+    const searchableTarget = `${normalizedCity} ${normalizedPlace}`;
+    return queryTokens.some((token) => normalizedPlace.includes(token))
+      && queryTokens.every((token) => searchableTarget.includes(token));
+  }) || null;
+}
+
 function getFilteredDestinations() {
-  const normalizedQuery = query.trim().toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[ıI]/g, "i").replace(/[.,!?]+/g, " ").trim();
+  const normalizedQuery = normalizeSearchText(query);
   const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
   const exactCityMatches = normalizedQuery
-    ? destinations.filter((item) => item.city.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i") === normalizedQuery)
+    ? destinations.filter((item) => normalizeSearchText(item.city) === normalizedQuery)
     : [];
   const citySearchPool = exactCityMatches.length ? exactCityMatches : destinations;
   const filtered = citySearchPool.filter((item) => {
-    const searchableCity = item.city.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
-    const searchablePlaces = item.places.map((place) => place.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i"));
+    const searchableCity = normalizeSearchText(item.city);
+    const searchablePlaces = item.places.map(normalizeSearchText);
     const exactCityMatch = normalizedQuery && searchableCity === normalizedQuery;
     const placeMatch = normalizedQuery && searchablePlaces.some((place) => place === normalizedQuery || place.includes(` ${normalizedQuery}`) || place.includes(`${normalizedQuery} `));
     const searchableRegion = item.region.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
@@ -809,22 +864,16 @@ function getDirectionsUrl(item, place) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 }
 
-function getWikipediaSearchUrl(subject, city) {
-  const query = city ? `${subject}, ${city} Vikipedi` : `${subject} Vikipedi`;
-  return `https://www.google.com/search?q=${encodeURIComponent(query)}&udm=14`;
+function getWikipediaSearchUrl(subject) {
+  return `https://tr.wikipedia.org/w/index.php?search=${encodeURIComponent(subject)}`;
 }
 
 function createCard(item, index) {
   const card = document.createElement("article");
   card.className = "destination-card";
   card.style.animationDelay = `${Math.min(index, 9) * 25}ms`;
-  const queryTokens = query.trim().toLocaleLowerCase("tr-TR").split(/\s+/).filter(Boolean);
-  const matchingPlace = item.places.find((place) => {
-    const normalizedPlace = place.toLocaleLowerCase("tr-TR");
-    const searchableTarget = `${item.city} ${place}`.toLocaleLowerCase("tr-TR");
-    return queryTokens.some((token) => normalizedPlace.includes(token))
-      && queryTokens.every((token) => searchableTarget.includes(token));
-  });
+  const matchingPlace = findMatchingPlace(item);
+  if (matchingPlace) card.classList.add("search-match");
   const discoverAction = matchingPlace
     ? `<a class="discover-link" data-directions href="${getDirectionsUrl(item, matchingPlace)}" target="_blank" rel="noopener noreferrer" aria-label="${matchingPlace} ${uiText[currentLanguage].directions}"> ${uiText[currentLanguage].directions} <span aria-hidden="true">↗</span></a>`
     : `<button class="discover-link" type="button" data-detail="${item.city}">${uiText[currentLanguage].discover} <span aria-hidden="true">→</span></button>`;
@@ -848,6 +897,12 @@ function createCard(item, index) {
         ${discoverAction}
       </div>
     </div>`;
+  if (matchingPlace) {
+    const matchingPlaceLabel = card.querySelector(".card-place");
+    const matchMark = document.createElement("mark");
+    matchMark.textContent = matchingPlace;
+    matchingPlaceLabel.replaceChildren(matchMark);
+  }
   card.addEventListener("click", (event) => {
     if (event.target.closest("[data-save]")) {
       event.stopPropagation();
@@ -977,12 +1032,12 @@ function haversineDistance(first, second) {
 }
 
 function formatApproximateDistance(distance) {
-  const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
+  const locale = languageProfiles[currentLanguage].locale;
   return `≈ ${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.round(distance))} km`;
 }
 
 function formatBestSeason(item) {
-  const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
+  const locale = languageProfiles[currentLanguage].locale;
   const formatter = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
   return (seasonMonthsByRegion[item.season] || [])
     .map((month) => formatter.format(new Date(Date.UTC(2020, month - 1, 1))))
@@ -1302,21 +1357,9 @@ function getCityPacking(item) {
 }
 
 function getCityFood(item) {
-  const localDishes = {
-    Adana:["Adana kebabı","Şalgam suyu","Bici bici"], Gaziantep:["Katmer","Baklava","Beyran"], Hatay:["Tepsi kebabı","Humus","Künefe"],
-    Kilis:["Kilis tava","Kilis katmeri","Kilis bademli helvası"], Şanlıurfa:["Çiğ köfte","Urfa kebabı","Sıra gecesi kebabı"],
-    Diyarbakır:["Ciğer kebabı","Kaburga dolması","Meftune"], Antalya:["Piyaz","Yanık dondurma","Hibeş"], Muğla:["Çökertme kebabı","Seferihisar kabak tatlısı","Zeytinyağlılar"],
-    İzmir:["Boyoz","Kumru","Enginar"], Bursa:["İskender","Kemalpaşa tatlısı","Pideli köfte"], İstanbul:["Balık ekmek","Boza","Saray tatlıları"],
-    Erzurum:["Cağ kebabı","Kadayıf dolması","Lavaş"], Trabzon:["Hamsi tava","Kuymak","Akçaabat köftesi"], Van:["Van kahvaltısı","Otlu peynir","Kavut"],
-    Urfa:["Urfa kebabı","Çiğ köfte","Künefe"], Konya:["Etli ekmek","Bamya çorbası","Mevlana şekerlemesi"], Amasya:["Amasya elması","Toyga çorbası","Amasya çöreği"]
-  };
-  const regionDishes = {
-    Marmara:["Mantı","Börek","Müsellim / zeytinyağlı mezeler"], Ege:["Zeytinyağlılar","İrmik helvası","Lokma"],
-    Akdeniz:["Girit usulü mezeler","Taze balık","Deniz börülcesi"], "İç Anadolu":["Tarhana çorbası","Mantı","Güveç"],
-    Karadeniz:["Mısır ekmeği","Karalahana çorbası","Taze balık"], "Doğu Anadolu":["Ayranlı çorba","Kavurma","Çörek"],
-    "Güneydoğu Anadolu":["Şıllık","Kebap","Ayran"]
-  };
-  return localDishes[item.city] || regionDishes[item.region] || ["Yöresel çorba","Mevsimlik sebze mezesi","Şehirdeki yerel tatlı"];
+  const suggestions = window.cityFoodSuggestions[item.city];
+  if (!Array.isArray(suggestions)) throw new Error(`Yöresel yeme-içme önerileri eksik: ${item.city}`);
+  return suggestions;
 }
 
 function renderPackingList(item = activeDestination) {
@@ -1356,7 +1399,37 @@ function renderPackingList(item = activeDestination) {
   container.replaceChildren(fragment);
 }
 
-function openDetails(item, updateAddress = true) {
+function renderSpotList(item, searchValue = "") {
+  const spotList = document.querySelector("#spot-list");
+  const normalizedSearch = normalizeSearchText(searchValue);
+  const places = item.places.filter((place) => !normalizedSearch || normalizeSearchText(place).includes(normalizedSearch));
+  spotList.replaceChildren(...places.map((place) => {
+    const li = document.createElement("li");
+    if (normalizedSearch) li.classList.add("is-match");
+    const name = document.createElement("span");
+    name.className = "spot-name";
+    name.textContent = place;
+    const wiki = document.createElement("a");
+    wiki.className = "spot-wiki";
+    wiki.href = getWikipediaSearchUrl(place);
+    wiki.target = "_blank";
+    wiki.rel = "noopener noreferrer";
+    wiki.textContent = "Viki";
+    wiki.setAttribute("aria-label", `${place} · Vikipedi`);
+    const directions = document.createElement("a");
+    directions.className = "spot-directions";
+    directions.href = getDirectionsUrl(item, place);
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+    directions.setAttribute("aria-label", `${place} · ${uiText[currentLanguage].directions}`);
+    directions.innerHTML = `${uiText[currentLanguage].directions} <span aria-hidden="true">↗</span>`;
+    li.append(name, wiki, directions);
+    return li;
+  }));
+  document.querySelector("#spot-search-empty").hidden = places.length !== 0;
+}
+
+function openDetails(item, updateAddress = true, placeSearch = "") {
   if (updateAddress) {
     const cityHash = `#sehir=${citySlug(item.city)}`;
     if (window.location.hash !== cityHash) window.location.hash = cityHash;
@@ -1380,7 +1453,7 @@ function openDetails(item, updateAddress = true) {
   document.querySelector("#dialog-fact").textContent = item.fact;
   document.querySelector("#dialog-description").textContent = item.blurb;
   const season = uiText[currentLanguage].seasonRegions[item.season];
-  const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
+  const locale = languageProfiles[currentLanguage].locale;
   const monthNames = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
   document.querySelector("#season-months").textContent = seasonMonthsByRegion[item.season]
     .map((month) => monthNames.format(new Date(Date.UTC(2020, month - 1, 1))))
@@ -1411,6 +1484,7 @@ function openDetails(item, updateAddress = true) {
     row.append(icon, text);
     return row;
   }));
+  document.querySelector("#food-source-link").href = `https://www.kulturportali.gov.tr/turkiye/${citySlug(item.city)}/neyenir`;
   document.querySelector("#dialog-emoji").textContent = item.emoji;
   document.querySelector("#dialog-visual").style.setProperty("--card-color", item.color);
   document.querySelector("#city-hotel-link").href = `https://www.google.com/maps/search/${encodeURIComponent(`otel ${item.city} Türkiye`)}`;
@@ -1421,29 +1495,9 @@ function openDetails(item, updateAddress = true) {
     updateCityLinks(item);
     loadCityWeather(item);
   }
-  const spotList = document.querySelector("#spot-list");
-  spotList.replaceChildren(...item.places.map((place) => {
-    const li = document.createElement("li");
-    const name = document.createElement("span");
-    name.className = "spot-name";
-    name.textContent = place;
-    const wiki = document.createElement("a");
-    wiki.className = "spot-wiki";
-    wiki.href = getWikipediaSearchUrl(place, item.city);
-    wiki.target = "_blank";
-    wiki.rel = "noopener noreferrer";
-    wiki.textContent = "Viki";
-    wiki.setAttribute("aria-label", `${place} · Wikimedia / Vikipedi`);
-    const directions = document.createElement("a");
-    directions.className = "spot-directions";
-    directions.href = getDirectionsUrl(item, place);
-    directions.target = "_blank";
-    directions.rel = "noopener noreferrer";
-    directions.setAttribute("aria-label", `${place} · ${uiText[currentLanguage].directions}`);
-    directions.innerHTML = `${uiText[currentLanguage].directions} <span aria-hidden="true">↗</span>`;
-    li.append(name, wiki, directions);
-    return li;
-  }));
+  const spotSearch = document.querySelector("#spot-search");
+  spotSearch.value = placeSearch;
+  renderSpotList(item, placeSearch);
   updateDialogSaveButton();
   if (!dialog.open) dialog.showModal();
   translateCityDetails(item);
@@ -1459,14 +1513,14 @@ function syncDetailsWithAddress() {
   }
 }
 
-async function translateText(text, language) {
-  if (language === "tr") return text;
-  const cacheKey = `${language}:${text}`;
+async function translateText(text, language, sourceLanguage = "tr") {
+  if (language === sourceLanguage) return text;
+  const cacheKey = `${sourceLanguage}:${language}:${text}`;
   if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=tr&tl=${language}&dt=t&q=${encodeURIComponent(text)}`;
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLanguage}&tl=${encodeURIComponent(language)}&dt=t&q=${encodeURIComponent(text)}`;
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`Çeviri servisi yanıt vermedi (${response.status}).`);
     const data = await response.json();
@@ -1476,6 +1530,81 @@ async function translateText(text, language) {
     return translated;
   } finally {
     clearTimeout(timeout);
+  }
+}
+
+function translateDictionaryTree(source, translations, path = []) {
+  if (typeof source === "string") {
+    translations.push({ path, value: source });
+    return "";
+  }
+  if (Array.isArray(source)) {
+    return source.map((value, index) => translateDictionaryTree(value, translations, [...path, index]));
+  }
+  if (source && typeof source === "object") {
+    return Object.fromEntries(Object.entries(source).map(([key, value]) => [
+      key,
+      translateDictionaryTree(value, translations, [...path, key])
+    ]));
+  }
+  return source;
+}
+
+function setDictionaryValue(target, path, value) {
+  const parent = path.slice(0, -1).reduce((current, key) => current[key], target);
+  parent[path[path.length - 1]] = value;
+}
+
+async function loadLanguageDictionaries(language) {
+  if (uiText[language]) return;
+  if (languageDictionaryRequests.has(language)) return languageDictionaryRequests.get(language);
+  const source = {
+    uiText: uiText.en,
+    plannerText: plannerText.en,
+    nearbyText: nearbyText.en,
+    translatedRegions: translatedRegions.en,
+    regionLabels: regionLabels.en,
+    menuLabels: menuLabels.en
+  };
+  const translations = [];
+  const translated = translateDictionaryTree(source, translations);
+  const request = (async () => {
+    for (let start = 0; start < translations.length;) {
+      let end = start;
+      let length = 0;
+      while (end < translations.length && length + translations[end].value.length + 1 <= 3000) {
+        length += translations[end].value.length + 1;
+        end++;
+      }
+      if (end === start) end++;
+      const batch = translations.slice(start, end);
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(language)}&dt=t&q=${encodeURIComponent(batch.map(({ value }) => value).join("\n"))}`, { signal: controller.signal });
+        if (!response.ok) throw new Error(`Çeviri servisi yanıt vermedi (${response.status}).`);
+        const data = await response.json();
+        const translatedLines = Array.isArray(data[0]) ? data[0].map((part) => part[0]).join("").split("\n") : [];
+        if (translatedLines.length !== batch.length) throw new Error("Çeviri servisi arayüz metinlerini eksik döndürdü.");
+        batch.forEach(({ path }, index) => setDictionaryValue(translated, path, translatedLines[index]));
+      } finally {
+        clearTimeout(timeout);
+      }
+      start = end;
+    }
+    uiText[language] = translated.uiText;
+    plannerText[language] = translated.plannerText;
+    nearbyText[language] = translated.nearbyText;
+    translatedRegions[language] = translated.translatedRegions;
+    regionLabels[language] = translated.regionLabels;
+    menuLabels[language] = translated.menuLabels;
+  })();
+  languageDictionaryRequests.set(language, request);
+  try {
+    await request;
+  } catch (error) {
+    languageDictionaryRequests.delete(language);
+    throw error;
   }
 }
 
@@ -1873,7 +2002,7 @@ function updateRadarFrame(index) {
   if (document.querySelector("#rain-radar-toggle").checked) activeRadarLayer.addTo(activeMap);
   document.querySelector("#radar-timeline").max = String(radarFrames.length - 1);
   document.querySelector("#radar-timeline").value = String(activeRadarIndex);
-  const locale = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" }[currentLanguage];
+  const locale = languageProfiles[currentLanguage].locale;
   document.querySelector("#radar-time").textContent = new Intl.DateTimeFormat(locale, {
     hour: "2-digit", minute: "2-digit"
   }).format(new Date(frame.time * 1000));
@@ -1946,8 +2075,7 @@ function refreshVisibleWeather() {
 
 function updateClockAndTheme() {
   const now = new Date();
-  const clockLocales = { tr: "tr-TR", en: "en-GB", ru: "ru-RU", az: "az-AZ" };
-  document.querySelector("#turkey-clock").textContent = new Intl.DateTimeFormat(clockLocales[currentLanguage], {
+  document.querySelector("#turkey-clock").textContent = new Intl.DateTimeFormat(languageProfiles[currentLanguage].locale, {
     timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", second: "2-digit"
   }).format(now);
   if (userTheme) return;
@@ -2018,14 +2146,8 @@ function applyLanguage(language) {
     const element = document.querySelector(selector);
     if (element) element.innerHTML = value;
   };
-  const menuLabels = {
-    tr: ["Menüyü aç", "Menüyü kapat"],
-    en: ["Open menu", "Close menu"],
-    ru: ["Открыть меню", "Закрыть меню"],
-    az: ["Menyunu aç", "Menyunu bağla"]
-  };
-
   document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
   document.title = currentLanguage === "tr"
     ? "Yol Arkadaşım - Türkiye'yi Keşfedelim ve Rotalasınığız"
     : `${text.brand} — ${text.nav[0]}`;
@@ -2033,7 +2155,7 @@ function applyLanguage(language) {
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = localizeCount(text.metaDescription);
   document.querySelector('meta[property="og:url"]').content = document.querySelector('link[rel="canonical"]').href;
-  document.querySelector('meta[property="og:locale"]').content = { tr: "tr_TR", en: "en_GB", ru: "ru_RU", az: "az_AZ" }[currentLanguage];
+  document.querySelector('meta[property="og:locale"]').content = languageProfiles[currentLanguage].og;
   setText("#brand-name", text.brand);
   setText("#footer-brand-name", text.brand);
   document.querySelectorAll(".brand").forEach((brand) => brand.setAttribute("aria-label", text.brand));
@@ -2045,9 +2167,7 @@ function applyLanguage(language) {
   setText("#language-label", text.language);
   document.querySelector("#theme-toggle").setAttribute("aria-label", text.theme);
   mobileMenuButton.setAttribute("aria-label", menuLabels[currentLanguage][Number(mobileMenuButton.getAttribute("aria-expanded") === "true")]);
-  document.querySelector("#install-app").textContent = ({
-    tr: "Uygulamayı yükle", en: "Install app", ru: "Установить приложение", az: "Tətbiqi quraşdır"
-  })[currentLanguage];
+  document.querySelector("#install-app").textContent = installAppLabels[currentLanguage];
   document.querySelector("#city-search").setAttribute("aria-label", text.search);
   setText("#nearby-button-label", nearbyText[currentLanguage].button);
   nearbyButton.setAttribute("aria-label", nearbyText[currentLanguage].button);
@@ -2080,13 +2200,7 @@ function applyLanguage(language) {
   document.querySelectorAll("#sort-select option").forEach((option, index) => { option.textContent = text.sortOptions[index]; });
   const regionLabel = document.querySelector("#region-label");
   regionLabel.firstChild.textContent = `${text.region} `;
-  const regionNames = {
-    tr:["Tüm bölgeler","Marmara","Ege","Akdeniz","İç Anadolu","Karadeniz","Doğu Anadolu","Güneydoğu Anadolu"],
-    en:["All regions","Marmara","Aegean","Mediterranean","Central Anatolia","Black Sea","Eastern Anatolia","Southeastern Anatolia"],
-    ru:["Все регионы","Мраморный","Эгейский","Средиземноморский","Центральная Анатолия","Черноморский","Восточная Анатолия","Юго-Восточная Анатолия"],
-    az:["Bütün bölgələr","Mərmərə","Egey","Aralıq dənizi","Mərkəzi Anadolu","Qara dəniz","Şərqi Anadolu","Cənub-Şərqi Anadolu"]
-  };
-  document.querySelectorAll("#region-select option").forEach((option, index) => { option.textContent = regionNames[currentLanguage][index]; });
+  document.querySelectorAll("#region-select option").forEach((option, index) => { option.textContent = regionLabels[currentLanguage][index]; });
   setText("#empty-title", text.noResults);
   setText("#empty-copy", text.noResultsHelp);
   setText("#load-more-label", localizeCount(text.showAll));
@@ -2176,6 +2290,11 @@ function applyLanguage(language) {
   setText("#dialog-fact-title", text.dialogFact);
   setText("#dialog-spots-title", text.dialogSpots);
   setText("#dialog-route-note", text.routeNote);
+  setText("#food-source-prefix", text.foodSourcePrefix);
+  setText("#food-source-link", text.foodSource);
+  setText("#spot-search-label", text.spotSearchLabel);
+  setText("#spot-search-empty", text.spotSearchEmpty);
+  document.querySelector("#spot-search").placeholder = text.spotSearch;
   setText("#dialog-season-title", text.seasonTitle);
   setText("#season-months-label", text.seasonMonths);
   setText("#season-climate-label", text.climateLabel);
@@ -2197,17 +2316,29 @@ function applyLanguage(language) {
     const item = destinations.find((destination) => destination.city === weatherCitySelect.value);
     if (item) loadCityWeather(item);
   }
-  if (dialog.open && activeDestination) openDetails(activeDestination);
+  if (dialog.open && activeDestination) openDetails(activeDestination, false, document.querySelector("#spot-search").value);
   if (activeFactItem) translateFactOfDay(activeFactItem);
   if (document.querySelector("#recommendation-result").childElementCount) recommendCities();
 }
 
-document.querySelector("#language-select").addEventListener("change", (event) => {
-  applyLanguage(event.target.value);
+document.querySelector("#language-select").addEventListener("change", async (event) => {
+  const language = event.target.value;
+  const requestId = ++activeLanguageRequest;
+  const previousLanguage = currentLanguage;
   try {
-    writeStorage("yolarkadasim-language", currentLanguage);
+    await loadLanguageDictionaries(language);
+    if (requestId !== activeLanguageRequest) return;
+    applyLanguage(language);
+    try {
+      writeStorage("yolarkadasim-language", currentLanguage);
+    } catch (error) {
+      console.warn("Dil tercihi saklanamadı.", error);
+    }
   } catch (error) {
-    console.warn("Dil tercihi saklanamadı.", error);
+    console.warn("Seçilen dil yüklenemedi.", error);
+    if (requestId !== activeLanguageRequest) return;
+    event.target.value = previousLanguage;
+    document.querySelector("#language-content-note").textContent = uiText[previousLanguage].translationFallback;
   }
 });
 
@@ -2284,11 +2415,15 @@ searchInput.addEventListener("input", () => {
   render();
 });
 
+document.querySelector("#spot-search").addEventListener("input", (event) => {
+  if (activeDestination) renderSpotList(activeDestination, event.target.value);
+});
+
 document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const matches = getFilteredDestinations();
   if (matches.length === 1) {
-    openDetails(matches[0]);
+    openDetails(matches[0], true, findMatchingPlace(matches[0], query) || "");
   } else {
     document.querySelector("#rotalar").scrollIntoView({ behavior: "smooth" });
   }
@@ -2442,12 +2577,6 @@ document.querySelector("#theme-toggle").addEventListener("click", () => {
 
 function setMobileMenuOpen(open, returnFocus = false) {
   mobileMenuButton.setAttribute("aria-expanded", String(open));
-  const menuLabels = {
-    tr: ["Menüyü aç", "Menüyü kapat"],
-    en: ["Open menu", "Close menu"],
-    ru: ["Открыть меню", "Закрыть меню"],
-    az: ["Menyunu aç", "Menyunu bağla"]
-  };
   mobileMenuButton.setAttribute("aria-label", menuLabels[currentLanguage][Number(open)]);
   mobileMenu.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
@@ -2545,12 +2674,13 @@ savedCount.textContent = savedCities.size;
 let initialLanguage = "tr";
 try {
   const storedLanguage = readStorage("yolarkadasim-language");
-  if (uiText[storedLanguage]) initialLanguage = storedLanguage;
+  if (languageProfiles[storedLanguage]) initialLanguage = storedLanguage;
 } catch (error) {
   console.warn("Dil tercihi yüklenemedi.", error);
 }
-document.querySelector("#language-select").value = initialLanguage;
-applyLanguage(initialLanguage);
+const languageSelect = document.querySelector("#language-select");
+languageSelect.value = "tr";
+applyLanguage("tr");
 fillCitySelectors();
 weatherCitySelect.value = sharedRoute?.[0]?.city || "İstanbul";
 initializeMap();
@@ -2565,6 +2695,24 @@ updateCityLinks(destinations.find((item) => item.city === weatherCitySelect.valu
 loadCityWeather(destinations.find((item) => item.city === weatherCitySelect.value));
 showNextFact();
 setInterval(showNextFact, 10000);
+if (initialLanguage !== "tr") {
+  const requestId = ++activeLanguageRequest;
+  loadLanguageDictionaries(initialLanguage).then(() => {
+    if (requestId !== activeLanguageRequest) return;
+    languageSelect.value = initialLanguage;
+    applyLanguage(initialLanguage);
+    try {
+      writeStorage("yolarkadasim-language", initialLanguage);
+    } catch (error) {
+      console.warn("Dil tercihi saklanamadı.", error);
+    }
+  }).catch((error) => {
+    console.warn("Kaydedilen dil yüklenemedi.", error);
+    if (requestId === activeLanguageRequest) {
+      document.querySelector("#language-content-note").textContent = uiText.tr.translationFallback;
+    }
+  });
+}
 render();
 syncDetailsWithAddress();
 if (sharedRoute?.length === 1) {
